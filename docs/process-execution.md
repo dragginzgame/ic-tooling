@@ -156,6 +156,13 @@ also passed on native Apple Silicon. See the
 [release receipt](release-ownership.md#process-0816-release).
 [#21 — Support interactive child stderr capture with inherited foreground input](https://github.com/dragginzgame/ic-tooling/issues/21).
 
+Process 0.81.7 preserves the caller's configured stdout destination, so Canic
+can send the signer's stdout to its diagnostic stream and reserve CLI stdout
+for the JSON result. Unconfigured stdout still inherits. An anonymous stdout
+pipe opened by `Stdio::piped()` is drained and discarded within the execution
+deadline. Only stderr reaches the observer.
+[#22 — Honor configured child stdout in ic-host-process run_foreground](https://github.com/dragginzgame/ic-tooling/issues/22).
+
 ## Other source-availability findings
 
 The maintainer confirmed Profiler is retired on 2026-11-16. Its process-observation

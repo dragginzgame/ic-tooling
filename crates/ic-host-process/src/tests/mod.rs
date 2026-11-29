@@ -218,6 +218,59 @@ fn foreground_terminal_input_survives_direct_child_ownership() {
 }
 
 #[test]
+fn foreground_preserves_configured_stdout() {
+    let destination = tempfile::NamedTempFile::new().unwrap();
+    let mut command = Command::new("/bin/sh");
+    command
+        .args(["-c", "printf 'child-stdout'; printf 'child-stderr' >&2"])
+        .stdout(destination.reopen().unwrap());
+    let mut transcript = Vec::new();
+    let report = run_foreground(
+        &mut command,
+        b"child-stderr".len(),
+        Duration::from_secs(5),
+        &AtomicBool::new(false),
+        |bytes| {
+            transcript.extend_from_slice(bytes);
+
+            Ok(())
+        },
+    );
+    assert!(report.failure.is_none(), "{report:?}");
+    assert!(report.status.unwrap().success(), "{report:?}");
+    assert!(report.cleanup.is_empty(), "{report:?}");
+    assert_eq!(std::fs::read(destination.path()).unwrap(), b"child-stdout");
+    assert_eq!(transcript, b"child-stderr");
+}
+
+#[test]
+fn foreground_drains_piped_stdout_without_observing_it() {
+    let mut command = Command::new("/bin/sh");
+    command
+        .args([
+            "-c",
+            "head -c 262144 /dev/zero && printf 'child-stderr' >&2",
+        ])
+        .stdout(Stdio::piped());
+    let mut transcript = Vec::new();
+    let report = run_foreground(
+        &mut command,
+        b"child-stderr".len(),
+        Duration::from_secs(5),
+        &AtomicBool::new(false),
+        |bytes| {
+            transcript.extend_from_slice(bytes);
+
+            Ok(())
+        },
+    );
+    assert!(report.failure.is_none(), "{report:?}");
+    assert!(report.status.unwrap().success(), "{report:?}");
+    assert!(report.cleanup.is_empty(), "{report:?}");
+    assert_eq!(transcript, b"child-stderr");
+}
+
+#[test]
 fn observable_foreground_stderr_relays_prompt_before_input() {
     let (mut terminal, slave) = terminal_pair().unwrap();
     let harness = Command::new(std::env::current_exe().unwrap())

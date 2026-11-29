@@ -276,20 +276,22 @@ pub fn run(
             Ownership::Group => 0,
             Ownership::Direct => getpgrp().as_raw_pid(),
         });
-    run_configured(command, policy, None, cancelled, observe)
+    run_configured(command, policy, true, None, cancelled, observe)
 }
 
-/// Execute a direct child with inherited stdin and stdout and bounded stderr.
+/// Execute a direct child with inherited stdin and bounded stderr.
 ///
 /// The child stays in the caller's process group. If the caller's stderr is a
 /// terminal, the child's stderr is a separate pseudoterminal with byte-preserving
 /// output. Otherwise stderr is piped. Stdin is inherited without being read or
-/// configured by this executor. Only the stderr observer receives output.
+/// configured by this executor. Stdout uses the command's configured destination
+/// and inherits by default. A pipe created by `Stdio::piped()` for stdout is
+/// drained and discarded. Only stderr reaches the observer.
 ///
 /// Output arrives incrementally, including prompts without newlines. The same
 /// deadline, limits, cancellation and cleanup rules as [`run`] apply. Callers
 /// own terminal policy, such as relaying and flushing prompts or filtering
-/// transcripts. This overwrites the command's standard streams and process group
+/// transcripts. This overwrites the command's stdin, stderr and process group
 /// configuration. Terminal allocation failure is reported before spawn.
 #[must_use]
 pub fn run_foreground(
@@ -315,7 +317,6 @@ pub fn run_foreground(
     };
     command
         .stdin(Stdio::inherit())
-        .stdout(Stdio::inherit())
         .process_group(getpgrp().as_raw_pid());
     let policy = Policy {
         ownership: Ownership::Direct,
@@ -325,9 +326,14 @@ pub fn run_foreground(
         elapsed,
     };
 
-    run_configured(command, policy, terminal_stderr, cancelled, |_, bytes| {
-        observe(bytes)
-    })
+    run_configured(
+        command,
+        policy,
+        false,
+        terminal_stderr,
+        cancelled,
+        |_, bytes| observe(bytes),
+    )
 }
 
 fn terminal_pair() -> io::Result<(File, OwnedFd)> {
@@ -356,6 +362,7 @@ fn start_failed(error: io::Error) -> Report {
 fn run_configured(
     command: &mut Command,
     policy: Policy,
+    observe_stdout: bool,
     terminal_stderr: Option<File>,
     cancelled: &AtomicBool,
     mut observe: impl FnMut(Stream, &[u8]) -> io::Result<()>,
@@ -377,6 +384,7 @@ fn run_configured(
     let failure = communicate(
         &mut session,
         policy,
+        observe_stdout,
         terminal_stderr,
         cancelled,
         &mut observe,
@@ -400,6 +408,7 @@ fn nonblocking(fd: &impl AsFd) -> io::Result<()> {
 fn communicate(
     session: &mut Session,
     policy: Policy,
+    observe_stdout: bool,
     terminal_stderr: Option<File>,
     cancelled: &AtomicBool,
     observe: &mut impl FnMut(Stream, &[u8]) -> io::Result<()>,
@@ -436,6 +445,11 @@ fn communicate(
     let mut eof = [stdout.is_none(), stderr.is_none()];
     let mut count = [0_usize; 2];
     let mut buffer = [0_u8; 8192];
+    let stdout_cap = observe_stdout.then_some(policy.stdout_bytes);
+    let stderr_cap = match policy.stderr {
+        Stderr::Capture(cap) => Some(cap),
+        Stderr::Inherit => None,
+    };
 
     loop {
         if cancelled.load(Ordering::Relaxed) {
@@ -466,15 +480,11 @@ fn communicate(
                 Err(error) => return Err(Failure::Io(error)),
             }
         }
-        let stderr_cap = match policy.stderr {
-            Stderr::Capture(cap) => cap,
-            Stderr::Inherit => 0,
-        };
         for (index, stream, cap, pipe) in [
             (
                 0,
                 Stream::Stdout,
-                policy.stdout_bytes,
+                stdout_cap,
                 stdout.as_mut().map(|p| p as &mut dyn Read),
             ),
             (
@@ -493,6 +503,7 @@ fn communicate(
                 Ok(0) => eof[index] = true,
                 Ok(n) => {
                     progress = true;
+                    let Some(cap) = cap else { continue };
                     count[index] = count[index]
                         .checked_add(n)
                         .filter(|total| *total <= cap)

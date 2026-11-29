@@ -2,6 +2,14 @@
 
 Package: `ic-host-process`. Earlier unreleased headings retain development history.
 
+## [0.81.7] - 2026-11-29
+
+### 🩹 Fixed
+
+- Preserve the child stdout destination configured by callers of
+  `run_foreground`. Stdout still inherits by default and the observer receives
+  only stderr. [#22 — Honor configured child stdout in ic-host-process run_foreground](https://github.com/dragginzgame/ic-tooling/issues/22).
+
 ## [0.81.6] - 2026-11-29
 
 ### ➕ Added

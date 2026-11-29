@@ -68,6 +68,14 @@ Source and cross-Clippy logs are in `target/issue-21/`. Extracted archive
 evidence is in `target/build-release.frdJ9FDq/`. The packaged tests passed
 on native Apple Silicon.
 
+Process 0.81.7 preserves Canic's configured signer stdout destination so
+signer output stays out of the JSON stream. Linux source and archive tests
+verified stdout routing, stderr-only observation and the existing prompt and
+pipe cases. Apple Silicon cross-Clippy passed. Native Apple Silicon
+execution of the new tests is pending. Evidence is in `target/issue-22/`
+and `target/build-release.RPczR4OQ/`.
+[#22 — Honor configured child stdout in ic-host-process run_foreground](https://github.com/dragginzgame/ic-tooling/issues/22).
+
 ## PocketIC setup progress
 
 Setup reports download and verification activity on stderr and ends with one
