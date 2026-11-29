@@ -84,6 +84,21 @@ That audit handoff left product versions unchanged. The 2026-11-18 authorized
 delivery selected patches because the packaged sources and development-tool
 requirements differed from their published archives.
 
+### Testkit 0.110.7 release
+
+[597af2b](https://github.com/dragginzgame/ic-tooling/commit/597af2b255620ceca5dd89d4fc8b5f4ae4e654a3)
+shipped Testkit 0.110.7 with live PocketIC setup progress and explicit terminal
+status. The release tag resolves to that commit on GitHub. The repository
+adopted Toko Tooling 0.46.10 through the same GitHub delivery.
+
+Linux archive qualification passed, including slow-download and failure
+fixtures, managed CLI cleanup, held replies, and the adjusted real-server
+expiry fixture. Scheduling's current host drivers passed against local Testkit
+0.110.7. The crates.io download matched the qualified archive byte for byte,
+with SHA-256 `5463264da5b8f41e3074e337f995348e08e2d450a380538cd6d75e7e96925167`.
+Evidence is in `target/deploy-testkit-01107/`. Hosted macOS validation runs
+asynchronously.
+
 ### Toko 0.46.8 release
 
 [6239de7](https://github.com/dragginzgame/ic-tooling/commit/6239de7bd2e3ad688dc1715ecaa0498deea1ab57)

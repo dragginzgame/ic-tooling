@@ -60,6 +60,11 @@ and failure fixtures, and the managed run regression passed. Evidence is in
 
 ## Latest delivery
 
+Testkit 0.110.7 shipped with live PocketIC setup progress. Linux archive
+qualification passed, including the adjusted installed expiry fixture. The
+GitHub tag and registry archive were verified. See the
+[release receipt](../release-ownership.md#testkit-01107-release).
+
 Sign 0.1.6 and Testkit 0.110.6 shipped with Toko 0.46.8. Linux archive
 qualification passed, including installed PocketIC and disposable keyring
 checks. Both tags and registry archives were verified. See the
@@ -79,7 +84,7 @@ The preceding nine-crate release shipped from `297c304`. See the
 [verified publication receipts](../release-ownership.md#toko-04521-hygiene-releases).
 The previous hygiene and CI review used
 [Toko 0.46.0](../reports/audits/2026/11/21/toko-0.46.0-hygiene-and-ci/01/report.md).
-The revised Intel archive timeout awaits hosted verification. The
+The corrected Intel expiry fixture awaits hosted confirmation. The
 [HTTP adapter](../http-body.md) has the only Rust Wasm target guard. The
 unguarded compile reproduced the missing Reqwest method. Artifacts, Text and
 the qualification probe build for wasm32; Testkit's generated WAT export test
