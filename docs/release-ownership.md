@@ -99,6 +99,12 @@ their qualified archives and the crates.io index checksums.
 Evidence is in `target/deploy-toko-0470/`. Native Apple Silicon validation
 runs asynchronously.
 
+The signer-provider jobs on `ab89df2` both installed and verified the catalog's
+ICP CLI 1.9.0, then passed the disposable credential-provider checks with
+`SIGNER_TEST_ICP` set to the installed `.tools/ic/bin/icp` path.
+[Linux x86-64 provider job](https://github.com/dragginzgame/ic-tooling/actions/runs/46281290152/job/141404215674)
+and [Apple Silicon provider job](https://github.com/dragginzgame/ic-tooling/actions/runs/46281290152/job/141404215655).
+
 | Published archive | Verified registry SHA-256 |
 | --- | --- |
 | `ic-host-sign-0.1.8` | `3dd5dfd27e2e066e020f82f677dd31ba2ad2f0df6b74e545352107e399d6fade` |

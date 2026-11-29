@@ -15,16 +15,22 @@ mod macos;
 pub use handoff::{Completion, launch};
 
 use std::{
-    io::{self, Read, Write},
-    os::{fd::AsFd, unix::process::CommandExt},
+    fs::File,
+    io::{self, IsTerminal, Read, Write},
+    os::{
+        fd::{AsFd, OwnedFd},
+        unix::process::CommandExt,
+    },
     process::{Child, Command, ExitStatus, Stdio},
     sync::atomic::{AtomicBool, Ordering},
     time::{Duration, Instant},
 };
 
 use rustix::{
-    fs::{OFlags, fcntl_getfl, fcntl_setfl},
+    fs::{Mode, OFlags, fcntl_getfl, fcntl_setfl, open},
     process::{Pid, Signal, WaitId, WaitIdOptions, getpgrp, kill_process_group, waitid},
+    pty::{grantpt, ptsname, unlockpt},
+    termios::{OptionalActions, OutputModes, tcgetattr, tcsetattr},
 };
 
 ///
@@ -103,7 +109,7 @@ pub struct Policy {
 
 ///
 /// Stream
-/// A captured pipe; output limits and observer failures identify their stream.
+/// Captured output; limits and observer failures identify their stream.
 ///
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -253,7 +259,7 @@ pub fn run(
     command: &mut Command,
     policy: Policy,
     cancelled: &AtomicBool,
-    mut observe: impl FnMut(Stream, &[u8]) -> io::Result<()>,
+    observe: impl FnMut(Stream, &[u8]) -> io::Result<()>,
 ) -> Report {
     command
         .stdin(match &policy.input {
@@ -270,21 +276,112 @@ pub fn run(
             Ownership::Group => 0,
             Ownership::Direct => getpgrp().as_raw_pid(),
         });
-    let child = match command.spawn() {
-        Ok(child) => child,
-        Err(error) => {
-            return Report {
-                status: None,
-                failure: Some(Failure::Io(error)),
-                cleanup: vec![],
-            };
+    run_configured(command, policy, None, cancelled, observe)
+}
+
+/// Execute a direct child with inherited stdin and stdout and bounded stderr.
+///
+/// The child stays in the caller's process group. If the caller's stderr is a
+/// terminal, the child's stderr is a separate pseudoterminal with byte-preserving
+/// output. Otherwise stderr is piped. Stdin is inherited without being read or
+/// configured by this executor. Only the stderr observer receives output.
+///
+/// Output arrives incrementally, including prompts without newlines. The same
+/// deadline, limits, cancellation and cleanup rules as [`run`] apply. Callers
+/// own terminal policy, such as relaying and flushing prompts or filtering
+/// transcripts. This overwrites the command's standard streams and process group
+/// configuration. Terminal allocation failure is reported before spawn.
+#[must_use]
+pub fn run_foreground(
+    command: &mut Command,
+    stderr_bytes: usize,
+    elapsed: Duration,
+    cancelled: &AtomicBool,
+    mut observe: impl FnMut(&[u8]) -> io::Result<()>,
+) -> Report {
+    let terminal_stderr = if io::stderr().is_terminal() {
+        match terminal_pair() {
+            Ok((master, slave)) => {
+                command.stderr(Stdio::from(slave));
+
+                Some(master)
+            }
+            Err(error) => return start_failed(error),
         }
+    } else {
+        command.stderr(Stdio::piped());
+
+        None
+    };
+    command
+        .stdin(Stdio::inherit())
+        .stdout(Stdio::inherit())
+        .process_group(getpgrp().as_raw_pid());
+    let policy = Policy {
+        ownership: Ownership::Direct,
+        input: Input::Inherit,
+        stdout_bytes: 0,
+        stderr: Stderr::Capture(stderr_bytes),
+        elapsed,
+    };
+
+    run_configured(command, policy, terminal_stderr, cancelled, |_, bytes| {
+        observe(bytes)
+    })
+}
+
+fn terminal_pair() -> io::Result<(File, OwnedFd)> {
+    // Both Linux and Darwin provide /dev/ptmx. Open both ends with atomic
+    // close-on-exec so unrelated children cannot retain either descriptor.
+    let flags = OFlags::RDWR | OFlags::NOCTTY | OFlags::CLOEXEC;
+    let master = open("/dev/ptmx", flags, Mode::empty())?;
+    grantpt(&master)?;
+    unlockpt(&master)?;
+    let slave = open(ptsname(&master, Vec::new())?, flags, Mode::empty())?;
+    let mut settings = tcgetattr(&slave)?;
+    settings.output_modes.remove(OutputModes::OPOST);
+    tcsetattr(&slave, OptionalActions::Now, &settings)?;
+
+    Ok((File::from(master), slave))
+}
+
+fn start_failed(error: io::Error) -> Report {
+    Report {
+        status: None,
+        failure: Some(Failure::Io(error)),
+        cleanup: vec![],
+    }
+}
+
+fn run_configured(
+    command: &mut Command,
+    policy: Policy,
+    terminal_stderr: Option<File>,
+    cancelled: &AtomicBool,
+    mut observe: impl FnMut(Stream, &[u8]) -> io::Result<()>,
+) -> Report {
+    let spawned = command.spawn();
+    if terminal_stderr.is_some() {
+        // Command keeps its Stdio after spawn. Release the parent's slave so
+        // the master observes closure when the last child-side writer exits.
+        command.stderr(Stdio::inherit());
+    }
+    let child = match spawned {
+        Ok(child) => child,
+        Err(error) => return start_failed(error),
     };
     let mut session = Session {
         child: Some(child),
         ownership: policy.ownership,
     };
-    let failure = communicate(&mut session, policy, cancelled, &mut observe).err();
+    let failure = communicate(
+        &mut session,
+        policy,
+        terminal_stderr,
+        cancelled,
+        &mut observe,
+    )
+    .err();
     let (status, cleanup) = session.close();
 
     Report {
@@ -303,6 +400,7 @@ fn nonblocking(fd: &impl AsFd) -> io::Result<()> {
 fn communicate(
     session: &mut Session,
     policy: Policy,
+    terminal_stderr: Option<File>,
     cancelled: &AtomicBool,
     observe: &mut impl FnMut(Stream, &[u8]) -> io::Result<()>,
 ) -> Result<(), Failure> {
@@ -310,11 +408,10 @@ fn communicate(
         .child
         .as_mut()
         .ok_or_else(|| Failure::Io(io::Error::other("missing child owner")))?;
-    let mut stdout = child
-        .stdout
-        .take()
-        .ok_or_else(|| Failure::Io(io::Error::other("missing stdout")))?;
-    let mut stderr = child.stderr.take();
+    let mut stdout = child.stdout.take();
+    let stderr_is_terminal = terminal_stderr.is_some();
+    let mut stderr =
+        terminal_stderr.or_else(|| child.stderr.take().map(OwnedFd::from).map(File::from));
     let input = match policy.input {
         Input::Bytes(bytes) => bytes,
         Input::Null | Input::Inherit => Vec::new(),
@@ -329,12 +426,14 @@ fn communicate(
         stdin.take();
     }
     let mut written = 0_usize;
-    nonblocking(&stdout).map_err(Failure::Io)?;
+    if let Some(pipe) = &stdout {
+        nonblocking(pipe).map_err(Failure::Io)?;
+    }
     if let Some(pipe) = &stderr {
         nonblocking(pipe).map_err(Failure::Io)?;
     }
     let started = Instant::now();
-    let mut eof = [false, stderr.is_none()];
+    let mut eof = [stdout.is_none(), stderr.is_none()];
     let mut count = [0_usize; 2];
     let mut buffer = [0_u8; 8192];
 
@@ -376,7 +475,7 @@ fn communicate(
                 0,
                 Stream::Stdout,
                 policy.stdout_bytes,
-                Some(&mut stdout as &mut dyn Read),
+                stdout.as_mut().map(|p| p as &mut dyn Read),
             ),
             (
                 1,
@@ -400,6 +499,14 @@ fn communicate(
                         .ok_or(Failure::Limit(stream))?;
                     observe(stream, &buffer[..n])
                         .map_err(|cause| Failure::Observer { stream, cause })?;
+                }
+                // Linux reports EIO at PTY master EOF. Darwin can report zero.
+                Err(error)
+                    if stream == Stream::Stderr
+                        && stderr_is_terminal
+                        && error.raw_os_error() == Some(rustix::io::Errno::IO.raw_os_error()) =>
+                {
+                    eof[index] = true;
                 }
                 Err(error)
                     if matches!(

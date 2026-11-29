@@ -1,6 +1,6 @@
 [package]
 name = "ic-host-process"
-version = "0.81.5"
+version = "0.81.6"
 description = "Owned native process execution with bounded communication and reaping"
 edition.workspace = true
 rust-version.workspace = true
@@ -17,7 +17,7 @@ libproc.workspace = true
 ignored = ["toko-tooling"]
 
 [dependencies]
-rustix = { workspace = true, features = ["process"] }
+rustix = { workspace = true, features = ["process", "pty", "termios"] }
 thiserror.workspace = true
 
 [dev-dependencies]

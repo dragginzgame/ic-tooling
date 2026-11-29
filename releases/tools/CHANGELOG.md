@@ -19,6 +19,7 @@ in [checkpoint history](../history.md), not a prior release of this group.
 - Adopt Toko Tooling 0.47.0 in both workspaces, the installed snapshot and CI.
   Prepare ICP CLI 1.9.0 through the shared catalog and qualify Linux x86-64 and
   Apple Silicon.
+  [#20 — Align signer-provider CI installation with the ICP CLI 1.9.0 minimum](https://github.com/dragginzgame/ic-tooling/issues/20).
 - List product package versions by default and include qualification packages
   when explicitly selected.
 - Audit inherited and package-local lint settings across both workspaces.

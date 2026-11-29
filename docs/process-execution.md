@@ -132,6 +132,30 @@ selection after shared-core adoption. Linux checks do not establish native macOS
 acceptance. No performance improvement, publication or sibling migration follows
 from this review.
 
+## Observable foreground stderr
+
+Canic's quiet signer needs prompt bytes while the child waits on inherited
+input. Process 0.81.6 adds `run_foreground` for direct-child execution in the
+caller's process group. The child inherits stdin and stdout. Stderr uses a
+separate pseudoterminal with output translation disabled when the caller's
+stderr is a terminal, or a pipe when redirected. Process only reads the
+captured output. The caller still relays prompts, filters the transcript and
+sets the signing policy.
+
+The new entry point uses the existing bounded observer loop and owned-child
+cleanup. Linux PTY closure can surface as `EIO`; zero-length reads also count
+as EOF. Observer refusal retains the original error and the child's reaped
+status.
+
+The package tests drive a PTY child that requires terminal stderr. The fixture
+sends input only after the observer relays a prompt without a newline. Tests
+also cover redirected stderr, exact newline bytes, nonzero exit and reaping on
+observer failure. Linux source and extracted archive tests passed. Apple
+Silicon all-target Clippy passed by cross-compilation. The native Apple
+Silicon test is included in the existing archive job and awaits execution on
+this source revision.
+[#21 — Support interactive child stderr capture with inherited foreground input](https://github.com/dragginzgame/ic-tooling/issues/21).
+
 ## Other source-availability findings
 
 The maintainer confirmed Profiler is retired on 2026-11-16. Its process-observation

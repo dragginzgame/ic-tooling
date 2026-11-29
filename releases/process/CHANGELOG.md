@@ -2,6 +2,15 @@
 
 Package: `ic-host-process`. Earlier unreleased headings retain development history.
 
+## [0.81.6] - 2026-11-29
+
+### ➕ Added
+
+- Observe bounded foreground child stderr through a pseudoterminal when the
+  caller's stderr is a terminal, or through a pipe when redirected. Deliver
+  partial-line prompts while stdin and stdout stay inherited.
+  [#21 — Support interactive child stderr capture with inherited foreground input](https://github.com/dragginzgame/ic-tooling/issues/21).
+
 ## [0.81.5] - 2026-11-25
 
 ### 🔧 Changed

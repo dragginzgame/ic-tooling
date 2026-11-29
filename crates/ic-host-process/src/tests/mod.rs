@@ -1,5 +1,7 @@
 mod stdin;
 
+use std::os::unix::process::ExitStatusExt as _;
+
 use super::*;
 
 fn policy(ownership: Ownership) -> Policy {
@@ -213,6 +215,139 @@ fn foreground_terminal_input_survives_direct_child_ownership() {
     assert!(report.status.unwrap().success(), "{report:?}");
     assert!(report.cleanup.is_empty(), "{report:?}");
     assert_eq!(output, b"foreground-ok");
+}
+
+#[test]
+fn observable_foreground_stderr_relays_prompt_before_input() {
+    let (mut terminal, slave) = terminal_pair().unwrap();
+    let harness = Command::new(std::env::current_exe().unwrap())
+        .args([
+            "--ignored",
+            "--exact",
+            "--nocapture",
+            "tests::observable_stderr_child",
+        ])
+        .stdin(Stdio::from(slave.try_clone().unwrap()))
+        .stdout(Stdio::piped())
+        .stderr(Stdio::from(slave))
+        .spawn()
+        .unwrap();
+    nonblocking(&terminal).unwrap();
+    let mut prompt = Vec::new();
+    let started = Instant::now();
+    while prompt.len() < b"fixture-prompt: ".len() && started.elapsed() < Duration::from_secs(5) {
+        let mut chunk = [0; 32];
+        match terminal.read(&mut chunk) {
+            Ok(0) => break,
+            Ok(count) => prompt.extend_from_slice(&chunk[..count]),
+            Err(error) if error.kind() == io::ErrorKind::WouldBlock => {
+                std::thread::sleep(Duration::from_millis(2));
+            }
+            Err(_) => break,
+        }
+    }
+    // Send input only after the observer has relayed the incomplete line.
+    let answer = (prompt == b"fixture-prompt: ").then(|| terminal.write_all(b"fixture-answer\n"));
+    let output = harness.wait_with_output().unwrap();
+    assert_eq!(
+        prompt,
+        b"fixture-prompt: ",
+        "{:?}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+    answer.unwrap().unwrap();
+    assert!(
+        output.status.success(),
+        "{:?}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+    assert!(
+        output
+            .stdout
+            .windows(b"stdout-inherited".len())
+            .any(|part| part == b"stdout-inherited")
+    );
+}
+
+#[test]
+fn observable_foreground_stderr_uses_a_pipe_when_redirected() {
+    let output = Command::new(std::env::current_exe().unwrap())
+        .args([
+            "--ignored",
+            "--exact",
+            "--nocapture",
+            "tests::observable_stderr_child",
+        ])
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{:?}\n{:?}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr),
+    );
+}
+
+#[test]
+#[ignore = "run in an isolated harness with controlled standard streams"]
+fn observable_stderr_child() {
+    let terminal = io::stderr().is_terminal();
+    let mut command = Command::new("/bin/sh");
+    let mut transcript = Vec::new();
+    let mut shown = io::stderr().lock();
+    command.args([
+        "-c",
+        if terminal {
+            "test -t 2 || exit 41; test -t 0 || exit 42; printf 'fixture-prompt: ' >&2; read -r answer && test \"$answer\" = fixture-answer || exit 43; printf 'stdout-inherited'; printf '\nfinished\n' >&2; exit 23"
+        } else {
+            "test ! -t 2 || exit 41; printf 'redirected\n' >&2; exit 23"
+        },
+    ]);
+    let report = run_foreground(
+        &mut command,
+        128,
+        Duration::from_secs(5),
+        &AtomicBool::new(false),
+        |bytes| {
+            // The outer terminal fixture cannot supply input until it receives the prompt.
+            if terminal && transcript.len() < b"fixture-prompt: ".len() {
+                shown.write_all(bytes)?;
+                shown.flush()?;
+            }
+            transcript.extend_from_slice(bytes);
+
+            Ok(())
+        },
+    );
+    assert!(report.failure.is_none(), "{report:?}");
+    assert_eq!(report.status.unwrap().code(), Some(23), "{report:?}");
+    assert!(report.cleanup.is_empty(), "{report:?}");
+    assert_eq!(
+        transcript,
+        if terminal {
+            b"fixture-prompt: \nfinished\n".as_slice()
+        } else {
+            b"redirected\n".as_slice()
+        }
+    );
+
+    // The consumer refuses output while the direct child is still running.
+    // Check that cleanup reclaimed its wait status and kept the sink error.
+    let mut blocked = Command::new("/bin/sh");
+    blocked.args(["-c", "printf 'blocked' >&2; exec sleep 30"]);
+    let report = run_foreground(
+        &mut blocked,
+        128,
+        Duration::from_secs(5),
+        &AtomicBool::new(false),
+        |_| Err(io::ErrorKind::BrokenPipe.into()),
+    );
+    assert!(
+        matches!(&report.failure, Some(Failure::Observer { stream: Stream::Stderr, cause }) if cause.kind() == io::ErrorKind::BrokenPipe)
+    );
+    assert_eq!(report.status.unwrap().signal(), Some(Signal::KILL.as_raw()));
+    assert!(report.cleanup.is_empty(), "{report:?}");
 }
 
 #[test]

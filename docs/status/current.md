@@ -36,6 +36,8 @@ admission, prepared-tool checks, formatting, locked metadata, CI workflow
 syntax, disposable Linux keyring qualification and the installed Testkit
 expiry fixture passed. The Sign fixture refused ICP CLI 1.7.0. Logs are in
 `target/adopt-toko-0470/` and `target/sign-keyring.jNMmhCnI/`.
+Both hosted signer-provider jobs passed with the managed ICP CLI 1.9.0 path.
+See the [provider receipts](../release-ownership.md#toko-0470-release).
 
 The old Canic signer patch refused the read-only capture at
 `fab34358b50bc9039db3f5661e4f63ffdd82633d` in
@@ -54,6 +56,17 @@ keyring signing, cancellation and locked refusal passed against the selected
 lock. The Linux keyring test dependency still selects Secret Service 5.2.0
 through the Keyring backend. Native-run evidence is in
 `target/ss.9zsVPp/target/sign-keyring.YAvAcGGk/`.
+
+## Foreground stderr capture
+
+Process now owns the direct-child stderr transport needed by Canic's quiet
+signer. The Linux PTY test receives an incomplete prompt before sending
+input, then checks stderr bytes, exit status and cleanup. The redirected
+path and observer refusal also pass. See the
+[execution contract](../process-execution.md#observable-foreground-stderr).
+Source and cross-Clippy logs are in `target/issue-21/`. Extracted archive
+evidence is in `target/build-release.frdJ9FDq/`. Native Apple Silicon
+acceptance remains open.
 
 ## PocketIC setup progress
 
