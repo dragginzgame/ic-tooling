@@ -65,8 +65,8 @@ input, then checks stderr bytes, exit status and cleanup. The redirected
 path and observer refusal also pass. See the
 [execution contract](../process-execution.md#observable-foreground-stderr).
 Source and cross-Clippy logs are in `target/issue-21/`. Extracted archive
-evidence is in `target/build-release.frdJ9FDq/`. Native Apple Silicon
-acceptance remains open.
+evidence is in `target/build-release.frdJ9FDq/`. The packaged tests passed
+on native Apple Silicon.
 
 ## PocketIC setup progress
 
@@ -79,6 +79,10 @@ and failure fixtures, and the managed run regression passed. Evidence is in
 [#19 — Show live progress while preparing PocketIC with ic-testkit-server setup](https://github.com/dragginzgame/ic-tooling/issues/19).
 
 ## Latest delivery
+
+Process 0.81.6 shipped with foreground stderr capture. GitHub tag and
+crates.io archive verification passed. See the
+[release receipt](../release-ownership.md#process-0816-release).
 
 Sign 0.1.8 and Testkit 0.111.0 shipped with Toko Tooling 0.47.0. Linux archive
 qualification passed, including installed PocketIC and disposable ICP CLI 1.9.0

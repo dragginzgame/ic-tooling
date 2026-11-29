@@ -151,9 +151,9 @@ The package tests drive a PTY child that requires terminal stderr. The fixture
 sends input only after the observer relays a prompt without a newline. Tests
 also cover redirected stderr, exact newline bytes, nonzero exit and reaping on
 observer failure. Linux source and extracted archive tests passed. Apple
-Silicon all-target Clippy passed by cross-compilation. The native Apple
-Silicon test is included in the existing archive job and awaits execution on
-this source revision.
+Silicon all-target Clippy passed by cross-compilation. The packaged tests
+also passed on native Apple Silicon. See the
+[release receipt](release-ownership.md#process-0816-release).
 [#21 — Support interactive child stderr capture with inherited foreground input](https://github.com/dragginzgame/ic-tooling/issues/21).
 
 ## Other source-availability findings

@@ -84,6 +84,20 @@ That audit handoff left product versions unchanged. The 2026-11-18 authorized
 delivery selected patches because the packaged sources and development-tool
 requirements differed from their published archives.
 
+### Process 0.81.6 release
+
+Process 0.81.6 shipped foreground stderr capture from
+[`5a67adf`](https://github.com/dragginzgame/ic-tooling/commit/5a67adfa336d44af87900a0b8964f67ec42a1402).
+The packaged prompt and pipe fixtures passed on
+[Linux x86-64](https://github.com/dragginzgame/ic-tooling/actions/runs/46283041724/job/141409758322) and
+[Apple Silicon](https://github.com/dragginzgame/ic-tooling/actions/runs/46283041724/job/141409758350).
+The GitHub tag `process-v0.81.6` resolves to the release commit.
+
+The crates.io archive matches the clean release archive and registry index.
+The SHA-256 is `729e56f93d892a7de9e5acfb9dd2477d73b96cbf63ae634196bd48da7ca1d1c3`.
+Evidence is in `target/deploy-process-0816/` and
+`target/build-release.frdJ9FDq/`.
+
 ### Toko 0.47.0 release
 
 [53a2735](https://github.com/dragginzgame/ic-tooling/commit/53a27351ec9ecf6c8fbbb486355ab79946d7dd46)
