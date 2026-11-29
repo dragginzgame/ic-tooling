@@ -45,9 +45,11 @@ impl Disposable {
         assert!(cli.is_absolute());
         let version = Command::new(&cli).arg("--version").output().unwrap();
         assert!(version.status.success());
+        let report = std::str::from_utf8(&version.stdout).unwrap().trim_end();
+        let cli_version = semver::Version::parse(report.strip_prefix("icp ").unwrap()).unwrap();
         assert!(
-            matches!(version.stdout.as_slice(), b"icp 1.7.0\n" | b"icp 1.9.0\n"),
-            "select prepared ICP CLI 1.7.0 or 1.9.0"
+            cli_version.pre.is_empty() && (cli_version.major, cli_version.minor) >= (1, 9),
+            "expected ICP CLI 1.9.0 or newer, got {report}"
         );
         let name = format!(
             "tooling-disposable-{}-{}",

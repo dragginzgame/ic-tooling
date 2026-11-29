@@ -6,11 +6,15 @@ uses the workspace Rust version with the minimal profile. The native archive
 job uses that version with Clippy, rustfmt and `wasm32-unknown-unknown`. These
 steps use the jq and yq supplied by the Ubuntu and macOS runner images.
 
+The native, library and Sign provider jobs select Linux x86-64 and Apple
+Silicon. The Sign provider job prepares and verifies ICP CLI 1.9.0 through
+`make install-ic-tools` and `make ic-tools-check`.
+
 The `repository` and `secrets` jobs in `build-release-candidate.yml` wrap compiler,
 common-tool and secret-scanner setup with `scripts/ci/setup-diagnostics.pl`.
 This removes dependence on an
 ephemeral runner's console or a raw log path when setup fails before tests start.
-Toko Tooling 0.46.10 supplies the selected `SetupDiagnostics.pm` module for command
+Toko Tooling 0.47.0 supplies the selected `SetupDiagnostics.pm` module for command
 capture, exit/signal status, redaction and bounded excerpts. It includes the
 original redaction corrections from
 [Toko Tooling #393](https://github.com/dragginzgame/toko-tooling/issues/393),
@@ -110,15 +114,15 @@ not a performance claim or a statistical latency guarantee.
 | Repository | 1m30s | 20m | 18m |
 | Secrets | 8s | 13m | 11m |
 | Libraries, Linux and ARM macOS | 10m41s (original matrix maximum) | 45m | 42m |
-| Libraries, Intel macOS | Archive step exhausted 12m | 53m | 50m |
-| Native, all three hosts | 2m25s before Sign checks | 30m | 26m |
-| Sign provider, all three hosts | All three pass in run 44178285784 | 30m | 24m |
+| Libraries, former Intel macOS job | Archive step exhausted 12m | 53m | 50m |
+| Native, original three-host matrix | 2m25s before Sign checks | 30m | 26m |
+| Sign provider, original three-host matrix | All three pass in run 44178285784 | 30m | 24m |
 
 Library setup took up to 6m50s on Intel macOS; its step gets 15m. Library archive
 qualification originally took up to 4m23s. Linux and ARM macOS retain 12m.
 The [Intel job log](https://github.com/dragginzgame/ic-tooling/actions/runs/44749271521/job/136333461398)
 records a 12-minute step timeout after packaged tests and CLI lifecycle checks
-passed. Intel now gets 20 minutes for archive qualification, with the same
+passed. The Intel job then received 20 minutes for archive qualification, with the same
 three-minute job reserve beyond the sum of its step budgets. The
 [next Intel run](https://github.com/dragginzgame/ic-tooling/actions/runs/45880123414/job/140117905152)
 reached the installed Testkit cases and failed after 18m18s. The lifetime

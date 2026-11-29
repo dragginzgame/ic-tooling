@@ -140,13 +140,16 @@ authentication with exact/over caps and changed ID/sender/expiry/signature refus
 Shell fixtures prove
 lifecycle/refusal, not native keyring behavior.
 
-`make test-sign-keyring` requires an absolute `SIGNER_TEST_ICP` path. The native
-fixture accepts verified ICP CLI 1.7.0 or 1.9.0. CI selects 1.7.0 through the
-shared catalog. Both versions passed the disposable Linux keyring checks.
-Evidence is in `target/sign-keyring.HJbwIHfi/` for 1.7.0 and
-`target/sign-keyring.wp4Vkfac/` for 1.9.0. ICP CLI 1.9.0 dropped its Intel macOS
-archive. [Toko Tooling #407 — Adopt ICP CLI 1.9.0 for supported hosts and resolve Intel macOS selection](https://github.com/dragginzgame/toko-tooling/issues/407)
-tracks the shared selection.
+`make install-ic-tools` prepares ICP CLI 1.9.0 on Linux x86-64 and Apple Silicon.
+`make ic-tools-check` verifies the installed selection. Use the absolute
+`.tools/ic/bin/icp` path as `SIGNER_TEST_ICP` for `make test-sign-keyring`. The
+fixture accepts stable ICP CLI 1.9.0 or newer, and CI uses the exact shared
+catalog selection.
+
+The earlier dual-version Linux checks are recorded in
+`target/sign-keyring.HJbwIHfi/` for 1.7.0 and `target/sign-keyring.wp4Vkfac/`
+for 1.9.0. See
+[Toko Tooling #407 — Adopt ICP CLI 1.9.0 for supported hosts and resolve Intel macOS selection](https://github.com/dragginzgame/toko-tooling/issues/407).
 
 Linux runs the locked-collection case in its own private D-Bus session
 and temporary Secret Service. Signing and cancellation share a second disposable

@@ -136,7 +136,7 @@ failure and secondary diagnostic failures, independently checking endpoint closu
 
 The archive gate installs the CLI from the extracted candidate with Cargo, then
 uses that installed executable for these checks and both existing held-reply tests.
-The native workflow runs the same gate on Linux and both macOS architectures.
+The native workflow runs the same gate on Linux x86-64 and Apple Silicon.
 Local evidence and remaining host/delivery limits are recorded in the
 [current handoff](status/current.md). Earlier private-runner evidence remains under
 `target/debt-held/` and `target/simulator-owner.g7XjBr1S/`; it is not product release

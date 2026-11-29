@@ -83,7 +83,7 @@ No Canic/Auth source is edited by this supplier slice.
 
 Official archive digests come from the PocketIC 16.1.0 GitHub release metadata;
 executable digests were measured after verifying and decompressing those archives.
-Linux x86-64 and macOS x86-64/ARM64 have explicit selections. Unsupported hosts
+Linux x86-64 and Apple Silicon have explicit selections. Unsupported hosts
 refuse. Native macOS execution, publication and consumer migration are separate
 from local implementation evidence.
 

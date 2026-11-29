@@ -3,7 +3,7 @@ set -euo pipefail
 printf '%s\0' "$@" >> "$0.calls"
 printf '\n' >> "$0.calls"
 if [[ "${1:-}" == --version ]]; then
-  if [[ "$0" == *bad-version ]]; then printf 'icp 0.0.0\n'; else printf 'icp 1.7.0\n'; fi
+  if [[ "$0" == *bad-version ]]; then printf 'icp 0.0.0\n'; else printf 'icp 1.9.0\n'; fi
   exit 0
 fi
 [[ "$#" == 4 && "$1" == identity && "$2" == principal && "$3" == --identity ]]

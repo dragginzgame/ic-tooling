@@ -2,6 +2,13 @@
 
 Package: `ic-host-sign`.
 
+## [0.1.8] - 2026-11-29
+
+### 🧪 Testing
+
+- Require stable ICP CLI 1.9.0 or newer for disposable keyring qualification
+  on Linux x86-64 and Apple Silicon.
+
 ## [0.1.7] - 2026-11-29
 
 ### 🧪 Testing

@@ -27,7 +27,7 @@ for group in "$@"; do
   selection+=(-p "$package")
 done
 if [[ "$sign" == true ]]; then
-  : "${SIGNER_TEST_ICP:?select the absolute prepared ICP 1.7.0 executable}"
+  : "${SIGNER_TEST_ICP:?select the absolute prepared ICP CLI 1.9.0 or newer executable}"
   [[ "$SIGNER_TEST_ICP" == /* && -f "$SIGNER_TEST_ICP" && -x "$SIGNER_TEST_ICP" ]] || exit 2
 fi
 if [[ "$testkit" == true ]]; then

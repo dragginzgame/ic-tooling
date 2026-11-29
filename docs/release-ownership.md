@@ -49,7 +49,7 @@ Its verified first-publication receipt is below.
 
 ## Development, CI and delivery entrypoints
 
-The selected Toko 0.46.10 snapshot supplies common setup, formatting and selection
+The selected Toko 0.47.0 snapshot supplies common setup, formatting and selection
 admission. Consumer-owned product checks remain in the Makefile and qualification
 runners. The current command boundaries are:
 
@@ -61,7 +61,7 @@ runners. The current command boundaries are:
 | Changed source: focused targets from `make help` | Product owners select the affected package, features, runtime and refusal guarantees; use its linked implementation contract. |
 | Changed tooling: `make check`, `make tools-check`, `make fmt-check`, workflow validation | Consumer wiring admits the selected snapshot, actual Make callers, formatting inputs and CI syntax. Reuse unchanged helper/action evidence; generic tooling regressions stay upstream. |
 | Push/PR: `build-release-candidate.yml` repository and secrets jobs | Consumer CI admits snapshot/formatting and setup failure handling, then scans history once with redacted output. |
-| Push/PR: that workflow's native, libraries and signer-provider jobs | Consumer CI qualifies product archives, installed simulator fixtures and disposable native keyring behavior on Linux and both macOS architectures. See [budgets and retained failure evidence](qualification/ci-setup.md). |
+| Push/PR: that workflow's native, libraries and signer-provider jobs | Consumer CI qualifies product archives, installed simulator fixtures and disposable native keyring behavior on Linux x86-64 and Apple Silicon. See [budgets and retained failure evidence](qualification/ci-setup.md). |
 | Selected release: `make test-build-release-candidate` or `make test-library-release-candidate RELEASE_GROUPS="…"` | Consumer runners admit captured source, extracted archives, selected dependency graphs, tests/docs and required prepared tools. Build's current runner checks all four core packages; library selection reaches leaf package/feature commands. |
 | Authorized publication: canonical `cargo publish`, source-bound tags and registry readback | Delivery admits clean final source, archive identity and destination, uploads in supplier order and compares fresh registry bytes. Reuse qualified unchanged product evidence; record changed provenance explicitly. |
 | Failed publication: inspect the selected `.git/release-state/` attempt and remote/registry state | Delivery resolves uncertain effects before retrying. Preserve original intent, status and archives; published versions/tags are immutable. |
@@ -88,8 +88,7 @@ requirements differed from their published archives.
 
 [39b0c81](https://github.com/dragginzgame/ic-tooling/commit/39b0c8149ad1d08b50a2c9b9ff8c7c7d6848db90)
 shipped Sign 0.1.7 with disposable keyring qualification for ICP CLI 1.9.0.
-The release tag resolves to that commit on GitHub. The shared CI selection
-remains ICP CLI 1.7.0 while the Intel macOS selection is being resolved.
+The release tag resolves to that commit on GitHub. At release time, shared CI still selected ICP CLI 1.7.0.
 
 The packaged Linux suite passed all 12 library tests and the disposable
 keyring checks with ICP CLI 1.7.0 and 1.9.0. The cancellation test returned

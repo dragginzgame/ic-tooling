@@ -16,7 +16,9 @@ in [checkpoint history](../history.md), not a prior release of this group.
   command sequence, error and destination-preservation evidence for each refusal.
 - Extend the Intel macOS library archive step to 20 minutes after the previous
   12-minute timeout. Preserve the evidence-upload reserve.
-- Adopt Toko Tooling 0.46.10 in both workspaces, the installed snapshot and CI.
+- Adopt Toko Tooling 0.47.0 in both workspaces, the installed snapshot and CI.
+  Prepare ICP CLI 1.9.0 through the shared catalog and qualify Linux x86-64 and
+  Apple Silicon.
 - List product package versions by default and include qualification packages
   when explicitly selected.
 - Audit inherited and package-local lint settings across both workspaces.

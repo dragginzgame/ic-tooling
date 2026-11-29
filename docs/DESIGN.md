@@ -80,7 +80,7 @@ HTTP body reading, terminal rendering and Wire calls are small adapters used by 
 
 Preserve persisted application formats, exact hash inputs, application Wire schemas, required terminal/CLI outputs, caller identities, destination semantics and recovery information unless a separately designed consumer migration explicitly changes them. Preserve upstream type identity when values cross an upstream API. **Rust source compatibility, old helper names, old crate boundaries and existing internal error nesting are not requirements.**
 
-Required host behavior remains Linux x86-64 and native macOS Intel/ARM for launch. Portable code must not acquire native dependencies accidentally. Do not add a PocketIC transport fork, handwritten cryptography, general plugin framework, universal operation executor, lifecycle registry or generic transaction framework.
+Required host behavior remains Linux x86-64 and Apple Silicon for launch. Portable code must not acquire native dependencies accidentally. Do not add a PocketIC transport fork, handwritten cryptography, general plugin framework, universal operation executor, lifecycle registry or generic transaction framework.
 
 The first launch scope includes the required behaviors of the previously observed Backup, Scheduling, Canic, Auth, Storage and DB consumers, subject to the maintainer's current hold/freeze directions. Profiler was explicitly retired on 2026-11-16. This is a workload list, not a commitment to reproduce all of their current imports. Resolve the Platform/Query evidence gaps and any additional supported callers during contract freeze. Moving a capability to a different owner requires its own migration; omission from the new tree is not proof that the workload has been retired.
 
@@ -383,7 +383,7 @@ Evaluate HTTP/Text reuse individually. Profiler observation and native acceptanc
 
 ## Stage 6 Qualify and cut over
 
-Use one product qualification roster through the selected Toko runner. Until focused equivalence is demonstrated, release gates use complete required validation. Package artifacts, remove path overrides and execute actual consumers against the candidate archives. Run Linux x86-64 and both native macOS architectures.
+Use one product qualification roster through the selected Toko runner. Until focused equivalence is demonstrated, release gates use complete required validation. Package artifacts, remove path overrides and execute actual consumers against the candidate archives. Run Linux x86-64 and native Apple Silicon.
 
 Select new incompatible release lines where API changes require them. Publish dependency-ordered packages through one canonical authority, verify registry readback and only then switch the supported consumer cohort. Explicitly handle partially published cohorts; publication is not atomic.
 

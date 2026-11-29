@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := check
 
 FORMAT_RUST_ARGS := --extra-workspace qualification
+IC_TOOLS := icp
 include vendor/toko-tooling/make/consumer.mk
 include vendor/toko-tooling/make/cargo-dependencies.mk
 
@@ -14,6 +15,7 @@ help:
 	  '  make test-process-terminal Linux foreground PTY fixture' \
 	  '  make test-sign         Signer admission and cancellation tests (OpenSSL required)' \
 	  '  make test-sign-keyring Real disposable keyring qualification (SIGNER_TEST_ICP required)' \
+	  '  make install-ic-tools  Prepare the pinned ICP CLI (verify with make ic-tools-check)' \
 	  '  make test-canic-process Current Canic process capture, viewer and build checks' \
 	  '  make test-testkit-module Installed module test (externally owned server)' \
 	  '  make test-testkit-control Installed controller/clock refusals (externally owned server)' \

@@ -1496,7 +1496,7 @@ dependencies = [
 
 [[package]]
 name = "ic-host-sign"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "clap",
  "ic-host-artifacts",
@@ -1506,6 +1506,7 @@ dependencies = [
  "keyring",
  "secret-service 6.0.0",
  "security-framework",
+ "semver",
  "serde",
  "serde_json",
  "tempfile",
@@ -1576,7 +1577,7 @@ dependencies = [
 
 [[package]]
 name = "ic-testkit"
-version = "0.110.7"
+version = "0.111.0"
 dependencies = [
  "clap",
  "ctrlc",
@@ -3358,9 +3359,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.46.10"
+version = "0.47.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "695c663167c3cc8fcf8bb3dacb431899ccb9bfe685c67474b1a5f3dd827eb606"
+checksum = "acd5426e8fe16b4e8c36ae3134a807f29d2b6a245ef06bae1b4efb39a3a7149a"
 
 [[package]]
 name = "toml"

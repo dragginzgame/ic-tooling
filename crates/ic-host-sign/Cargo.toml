@@ -1,6 +1,6 @@
 [package]
 name = "ic-host-sign"
-version = "0.1.7"
+version = "0.1.8"
 description = "Bounded offline IC signing through an existing OS-keyring identity"
 edition.workspace = true
 rust-version.workspace = true
@@ -49,6 +49,7 @@ thiserror.workspace = true
 zeroize = { workspace = true, optional = true }
 
 [dev-dependencies]
+semver.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["rt", "time", "macros"] }
 toko-tooling.workspace = true

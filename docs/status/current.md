@@ -29,11 +29,18 @@ See the [workload dispositions](../workloads.md#legacy-capability-disposition).
 
 ## Current dependency adoption
 
-Both workspaces, the installed snapshot and CI select Toko Tooling 0.46.10.
-The snapshot refresh changes the baseline guidance on tooling languages and
-Wasm size reporting. Snapshot admission, prepared-tool checks, formatting,
-locked metadata for both workspaces and CI workflow syntax passed. Logs are
-in `target/adopt-toko-04610/`.
+Both workspaces, the installed snapshot and CI select Toko Tooling 0.47.0.
+Linux x86-64 and Apple Silicon are the host selections. The Sign CI job uses
+the shared Make installer and receipt check for ICP CLI 1.9.0. Snapshot
+admission, prepared-tool checks, formatting, locked metadata, CI workflow
+syntax, disposable Linux keyring qualification and the installed Testkit
+expiry fixture passed. The Sign fixture refused ICP CLI 1.7.0. Logs are in
+`target/adopt-toko-0470/` and `target/sign-keyring.jNMmhCnI/`.
+
+The old Canic signer patch refused the read-only capture at
+`fab34358b50bc9039db3f5661e4f63ffdd82633d` in
+`target/canic-signer.ljXUCF6o/`. The current Canic source owns its stable ICP
+CLI version admission.
 
 The
 [Platform adoption](../qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption)
@@ -84,7 +91,7 @@ The preceding nine-crate release shipped from `297c304`. See the
 [verified publication receipts](../release-ownership.md#toko-04521-hygiene-releases).
 The previous hygiene and CI review used
 [Toko 0.46.0](../reports/audits/2026/11/21/toko-0.46.0-hygiene-and-ci/01/report.md).
-The corrected Intel expiry fixture awaits hosted confirmation. The
+The updated Apple Silicon jobs await hosted confirmation. The
 [HTTP adapter](../http-body.md) has the only Rust Wasm target guard. The
 unguarded compile reproduced the missing Reqwest method. Artifacts, Text and
 the qualification probe build for wasm32; Testkit's generated WAT export test

@@ -45,11 +45,6 @@ pub fn host_asset() -> Result<Asset, Error> {
             archive_sha256: "131219d90dcf9bf6f3ed8ee02d8f55504ea24a6db382f5680675b7bd6b7ed3bf",
             binary_sha256: "b44e1eccd66e02328146b3e209e3403e3a3428a25d25555aca2f67500e5ae9db",
         }),
-        ("macos", "x86_64") => Ok(Asset {
-            url: "https://github.com/dfinity/pocketic/releases/download/16.1.0/pocket-ic-x86_64-darwin.gz",
-            archive_sha256: "af9ad2d781530a43556ef2d1c8f93db99a2425c6cabdc78520f61922399ed530",
-            binary_sha256: "a2ad872a5d84778b25a254c4eb4a8df99917b5792edaa7702d730de2d7de664d",
-        }),
         ("macos", "aarch64") => Ok(Asset {
             url: "https://github.com/dfinity/pocketic/releases/download/16.1.0/pocket-ic-arm64-darwin.gz",
             archive_sha256: "9ae843fbb7ae6c6eb30137671c8629a80ef53b3a3652eb85b344847ac39f9fcd",

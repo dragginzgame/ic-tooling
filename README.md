@@ -1,7 +1,7 @@
 # IC Tooling
 
-The development and qualification workspaces select Toko Tooling 0.46.10.
-Testkit 0.110.7 shipped with this selection. See the
+The development and qualification workspaces select Toko Tooling 0.47.0.
+Testkit 0.110.7 shipped with Toko Tooling 0.46.10. See the
 [release receipt](docs/release-ownership.md#testkit-01107-release).
 
 The preceding feature delivery, Testkit 0.110.0, adopts Process 0.81's public report identity and

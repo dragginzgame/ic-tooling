@@ -3,6 +3,13 @@
 Package: `ic-testkit`. Consumer adoption remains separate from publication;
 each qualification record identifies its actual supplier and source capture.
 
+## [0.111.0] - 2026-11-29
+
+### ⚠️ Breaking
+
+- Managed PocketIC preparation supports Linux x86-64 and Apple Silicon. Intel
+  macOS callers must move their managed-server workflow to a supported host.
+
 ## [0.110.7] - 2026-11-29
 
 ### 🩹 Fixed
