@@ -84,6 +84,21 @@ That audit handoff left product versions unchanged. The 2026-11-18 authorized
 delivery selected patches because the packaged sources and development-tool
 requirements differed from their published archives.
 
+### Sign 0.1.7 release
+
+[39b0c81](https://github.com/dragginzgame/ic-tooling/commit/39b0c8149ad1d08b50a2c9b9ff8c7c7d6848db90)
+shipped Sign 0.1.7 with disposable keyring qualification for ICP CLI 1.9.0.
+The release tag resolves to that commit on GitHub. The shared CI selection
+remains ICP CLI 1.7.0 while the Intel macOS selection is being resolved.
+
+The packaged Linux suite passed all 12 library tests and the disposable
+keyring checks with ICP CLI 1.7.0 and 1.9.0. The cancellation test returned
+early once in source preflight and passed in isolation and in the archive
+suite. The crates.io download matched the qualified archive byte for byte,
+with SHA-256 `3cbd8e7a450710a4190f44979825137f72883addc1c9b1bc8dc9308441ae3c37`.
+Evidence is in `target/deploy-sign-017/`. Hosted native validation runs
+asynchronously.
+
 ### Testkit 0.110.7 release
 
 [597af2b](https://github.com/dragginzgame/ic-tooling/commit/597af2b255620ceca5dd89d4fc8b5f4ae4e654a3)
