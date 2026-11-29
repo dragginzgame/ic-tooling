@@ -84,6 +84,20 @@ That audit handoff left product versions unchanged. The 2026-11-18 authorized
 delivery selected patches because the packaged sources and development-tool
 requirements differed from their published archives.
 
+### Process 0.81.7 release
+
+Process 0.81.7 shipped from
+[`2df23bc`](https://github.com/dragginzgame/ic-tooling/commit/2df23bc16922ee599d1036e8f7c9320dfb12ce4f).
+The packaged stdout-routing, PTY prompt and redirected stderr cases passed on
+[Linux x86-64](https://github.com/dragginzgame/ic-tooling/actions/runs/46300546661/job/141464615273) and
+[Apple Silicon](https://github.com/dragginzgame/ic-tooling/actions/runs/46300546661/job/141464615345).
+The GitHub tag `process-v0.81.7` resolves to the release commit.
+
+The crates.io archive matches the clean release archive and registry index.
+The SHA-256 is `92393f64a4b627e2365e9f5a32bfab21738465a4a704206613a085f215265414`.
+Evidence is in `target/deploy-process-0817/` and
+`target/build-release.RPczR4OQ/`.
+
 ### Process 0.81.6 release
 
 Process 0.81.6 shipped foreground stderr capture from

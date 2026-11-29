@@ -71,9 +71,8 @@ on native Apple Silicon.
 Process 0.81.7 preserves Canic's configured signer stdout destination so
 signer output stays out of the JSON stream. Linux source and archive tests
 verified stdout routing, stderr-only observation and the existing prompt and
-pipe cases. Apple Silicon cross-Clippy passed. Native Apple Silicon
-execution of the new tests is pending. Evidence is in `target/issue-22/`
-and `target/build-release.RPczR4OQ/`.
+pipe cases. The packaged tests also passed on native Apple Silicon. Evidence is in
+`target/issue-22/` and `target/build-release.RPczR4OQ/`.
 [#22 — Honor configured child stdout in ic-host-process run_foreground](https://github.com/dragginzgame/ic-tooling/issues/22).
 
 ## PocketIC setup progress
@@ -87,6 +86,10 @@ and failure fixtures, and the managed run regression passed. Evidence is in
 [#19 — Show live progress while preparing PocketIC with ic-testkit-server setup](https://github.com/dragginzgame/ic-tooling/issues/19).
 
 ## Latest delivery
+
+Process 0.81.7 shipped with configured foreground stdout. GitHub tag and
+crates.io archive verification passed. See the
+[release receipt](../release-ownership.md#process-0817-release).
 
 Process 0.81.6 shipped with foreground stderr capture. GitHub tag and
 crates.io archive verification passed. See the
