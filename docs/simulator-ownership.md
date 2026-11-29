@@ -56,7 +56,8 @@ mkdir -p target/simulator
 `setup DIRECTORY NEW_EVIDENCE_DIRECTORY ABSOLUTE_CURL ABSOLUTE_GZIP` is the only
 network operation. Directory/evidence/tool arguments must be absolute without
 CR/LF. Evidence must be new; the destination is created with private permissions
-if absent, and its parent must exist. Curl configuration files are disabled;
+if absent, and its parent must exist. Setup creates a private download file.
+Curl configuration files are disabled;
 HTTPS redirects, a 120-second curl deadline, 130-second Process deadline, 64 MiB
 body limit and 128 KiB per captured output stream bound the download. Testkit
 verifies its selected archive, bounds decompression, and publishes the executable
@@ -64,8 +65,14 @@ create-only. A separate offline check admits it again before success. Existing
 invalid assets are refused, never repaired or overwritten. No automatic retry.
 
 `check DIRECTORY` downloads nothing and prints only the admitted executable path
-on stdout. Setup has the same success stdout. Diagnostics go to stderr; the gzip
-archive stays in the new evidence directory. `POCKET_IC_BIN` and upstream server
+on stdout. Setup has the same success stdout. Setup announces download and
+verification on stderr. While either stage is active, it reports elapsed time
+about once a second and includes downloaded bytes when the partial archive is
+available. Stage and progress messages are plain text in both interactive and
+redirected use. Setup ends with `PocketIC setup complete` and the verified path
+on success, or `PocketIC setup failed` with the failed stage, error and evidence
+location when available. The gzip archive stays in the new evidence directory.
+`POCKET_IC_BIN` and upstream server
 search/download are not alternative sources. Tooling qualification selects
 `TESTKIT_SERVER_DIRECTORY`, `TESTKIT_SERVER_ARCHIVE` and `TESTKIT_GZIP` explicitly;
 Scheduling selects `SCHEDULING_SERVER_DIRECTORY`.
@@ -118,10 +125,12 @@ CI uploads named setup evidence with seven-day retention, excluding archives and
 partial downloads. Evidence starts in an exclusive private directory; existing
 or linked evidence is refused. Namespace writers must remain excluded.
 
-`make test-pocketic-setup` uses a fake curl and real CLI: exit 56, escaped/raw
-bytes, output overflow, checksum refusal, offline missing-asset refusal, invalid
-TTL and stale/link refusal. With an existing `TESTKIT_SERVER_ARCHIVE`, it also
-checks gzip exit 43 and successful preparation. `make test-testkit-server-cli`
+`make test-pocketic-setup` uses a fake curl and the real CLI to check exit 56,
+plain stderr status, escaped/raw bytes, output overflow, checksum refusal,
+offline missing-asset refusal, invalid TTL and stale/link refusal. With an
+existing `TESTKIT_SERVER_ARCHIVE`, it also checks gzip exit 43 and a successful
+download that waits for live byte progress before completing.
+`make test-testkit-server-cli`
 uses a real prepared server for command IO, nonzero exit, timeout, SIGTERM, spawn
 failure and secondary diagnostic failures, independently checking endpoint closure.
 

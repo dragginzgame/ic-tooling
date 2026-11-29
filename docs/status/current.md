@@ -1,4 +1,4 @@
-# Current implementation — 2026-11-26
+# Current implementation — 2026-11-29
 
 ## Decisions and scope
 
@@ -29,8 +29,13 @@ See the [workload dispositions](../workloads.md#legacy-capability-disposition).
 
 ## Current dependency adoption
 
-Both workspaces, the installed snapshot and CI select Toko Tooling 0.46.8.
-`make check`, formatting and both package-list selections pass. The
+Both workspaces, the installed snapshot and CI select Toko Tooling 0.46.10.
+The snapshot refresh changes the baseline guidance on tooling languages and
+Wasm size reporting. Snapshot admission, prepared-tool checks, formatting,
+locked metadata for both workspaces and CI workflow syntax passed. Logs are
+in `target/adopt-toko-04610/`.
+
+The
 [Platform adoption](../qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption)
 qualifies Protocol 0.3.11 and Types 0.21.6 with Sign, held-reply fixtures and
 the Scheduling replacement drivers. The replacement verifies the captured
@@ -42,6 +47,16 @@ keyring signing, cancellation and locked refusal passed against the selected
 lock. The Linux keyring test dependency still selects Secret Service 5.2.0
 through the Keyring backend. Native-run evidence is in
 `target/ss.9zsVPp/target/sign-keyring.YAvAcGGk/`.
+
+## PocketIC setup progress
+
+Setup reports download and verification activity on stderr and ends with one
+success or failure status. Stdout still supplies the verified executable path.
+The CLI creates its download file privately so verification succeeds under a
+group-write umask. Linux Clippy, a fresh pinned download, the slow-download
+and failure fixtures, and the managed run regression passed. Evidence is in
+`target/issue-19/`. See
+[#19 — Show live progress while preparing PocketIC with ic-testkit-server setup](https://github.com/dragginzgame/ic-tooling/issues/19).
 
 ## Latest delivery
 

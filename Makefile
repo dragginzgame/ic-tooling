@@ -20,7 +20,7 @@ help:
 	  '  make test-testkit-server Offline assets and bounded startup refusal checks' \
 	  '  make test-testkit-server-installed Prepared-archive lifecycle/gateway/held checks (explicit archive and gzip)' \
 	  '  make prepare-testkit-server-cli Build the product server CLI (cached dependencies)' \
-	  '  make test-pocketic-setup Failed-download diagnostics (TESTKIT_SERVER_CLI; no network)' \
+	  '  make test-pocketic-setup Setup progress and failure status (TESTKIT_SERVER_CLI; no network)' \
 	  '  make test-library-release-candidate RELEASE_GROUPS="testkit sign" Archive readiness (prepared server/ICP tools required)' \
 	  '  make test-text         Terminal escaping and Unicode table contracts' \
 	  '  make test-cargo-metadata Renderer lint and document/command boundary tests' \

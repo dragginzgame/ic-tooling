@@ -1576,7 +1576,7 @@ dependencies = [
 
 [[package]]
 name = "ic-testkit"
-version = "0.110.6"
+version = "0.110.7"
 dependencies = [
  "clap",
  "ctrlc",
@@ -3358,9 +3358,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.46.8"
+version = "0.46.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ca949d2e86d8c3c6e208e744ae2a807e038afcac0145d148adb8b44bf42cf885"
+checksum = "695c663167c3cc8fcf8bb3dacb431899ccb9bfe685c67474b1a5f3dd827eb606"
 
 [[package]]
 name = "toml"

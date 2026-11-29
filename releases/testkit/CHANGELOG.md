@@ -3,6 +3,14 @@
 Package: `ic-testkit`. Consumer adoption remains separate from publication;
 each qualification record identifies its actual supplier and source capture.
 
+## [0.110.7] - 2026-11-29
+
+### 🩹 Fixed
+
+- Show live download and verification progress on stderr during PocketIC setup
+  and finish with a clear success or failure status. Stdout retains the prepared
+  executable path. [#19 — Show live progress while preparing PocketIC with ic-testkit-server setup](https://github.com/dragginzgame/ic-tooling/issues/19)
+
 ## [0.110.6] - 2026-11-26
 
 ### 🔧 Changed

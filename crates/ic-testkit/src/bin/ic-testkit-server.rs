@@ -14,6 +14,9 @@ use clap::{Parser, Subcommand};
 use ic_host_process::{Failure, Input, Ownership, Policy, Report, Stderr, Stream};
 use ic_testkit::server::{self, Limits, PreparedServer, Server, Stopped};
 
+#[path = "ic-testkit-server/setup.rs"]
+mod setup;
+
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 static CANCELLED: AtomicBool = AtomicBool::new(false);
 
@@ -61,12 +64,18 @@ enum Operation {
 }
 
 fn main() -> ExitCode {
-    let cli = Cli::parse();
-    let result = ctrlc::set_handler(|| CANCELLED.store(true, Ordering::Relaxed))
-        .map_err(Into::into)
-        .and_then(|()| execute(cli.operation));
+    let cli = Cli::try_parse().unwrap_or_else(|error| {
+        if error.use_stderr() && std::env::args_os().nth(1).as_deref() == Some("setup".as_ref()) {
+            let _ = error.print();
+            eprintln!(
+                "PocketIC setup failed during argument parsing. Check the setup usage above."
+            );
+            std::process::exit(error.exit_code());
+        }
+        error.exit()
+    });
 
-    match result {
+    match execute(cli.operation) {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
             eprintln!(
@@ -80,82 +89,16 @@ fn main() -> ExitCode {
 }
 
 fn execute(operation: Operation) -> Result<u8> {
+    let handler = ctrlc::set_handler(|| CANCELLED.store(true, Ordering::Relaxed));
     match operation {
         Operation::Setup {
             directory,
             evidence,
             curl,
             gzip,
-        } => {
-            for path in [&directory, &evidence, &curl, &gzip] {
-                absolute(path)?;
-            }
-            new_evidence(&evidence)?;
-            if !directory.try_exists()? {
-                DirBuilder::new().mode(0o700).create(&directory)?;
-            }
-            let archive = evidence.join("archive.gz");
-            let asset = server::host_asset()?;
-            let mut command = Command::new(curl);
-            command
-                .args([
-                    "--disable",
-                    "--fail",
-                    "--location",
-                    "--silent",
-                    "--show-error",
-                    "--proto",
-                    "=https",
-                    "--proto-redir",
-                    "=https",
-                    "--max-time",
-                    "120",
-                    "--max-filesize",
-                    "67108864",
-                    "--output",
-                ])
-                .arg(&archive)
-                .arg(asset.url);
-            let report = capture(&mut command, &evidence, "download", 130, 131_072, false)?;
-            let code = status(&report);
-            if code != 0 {
-                return Ok(code);
-            }
-            // Only the library admits archive/executable bytes and publishes them.
-            let prepared = server::prepare(&archive, &directory, &gzip)
-                .and_then(|_| PreparedServer::check(&directory));
-            if let Err(error) = fs::write(evidence.join("prepare.txt"), format!("{prepared:?}\n")) {
-                eprintln!(
-                    "preparation evidence failed: {}",
-                    display(error.to_string().as_bytes())
-                );
-
-                if prepared.is_ok() {
-                    return Err(error.into());
-                }
-            }
-            if let Err(server::Error::Decompression(stopped)) = &prepared {
-                if let Err(error) = retain_server(&evidence, stopped) {
-                    eprintln!(
-                        "decompression evidence failed: {}",
-                        display(error.to_string().as_bytes())
-                    );
-                }
-                eprintln!(
-                    "decompression stderr: {}",
-                    display_prefix(&stopped.output.stderr)
-                );
-
-                return Ok(status(&stopped.process));
-            }
-            if CANCELLED.load(Ordering::Relaxed) {
-                return Err("setup cancelled; inspect retained preparation evidence".into());
-            }
-            println!("{}", prepared?.path().display());
-
-            Ok(0)
-        }
+        } => Ok(setup::run(&directory, &evidence, &curl, &gzip, handler)),
         Operation::Check { directory } => {
+            handler?;
             absolute(&directory)?;
             println!("{}", PreparedServer::check(&directory)?.path().display());
 
@@ -167,6 +110,7 @@ fn execute(operation: Operation) -> Result<u8> {
             ttl,
             command,
         } => {
+            handler?;
             absolute(&directory)?;
             new_evidence(&evidence)?;
             let prepared = PreparedServer::check(&directory)?;
@@ -227,7 +171,7 @@ fn execute(operation: Operation) -> Result<u8> {
                     false
                 }
             };
-            let code = status(&result?);
+            let code = status(&result?.report);
             if !clean {
                 eprintln!(
                     "server did not report clean intentional shutdown; see retained evidence"
@@ -272,6 +216,16 @@ fn new_evidence(path: &Path) -> Result<()> {
     Ok(())
 }
 
+///
+/// Captured
+/// Pairs the process report with the bounded stderr excerpt for CLI diagnostics.
+///
+
+struct Captured {
+    report: Report,
+    diagnostic: Vec<u8>,
+}
+
 fn capture(
     command: &mut Command,
     evidence: &Path,
@@ -279,7 +233,7 @@ fn capture(
     seconds: u64,
     limit: usize,
     passthrough: bool,
-) -> Result<Report> {
+) -> Result<Captured> {
     let mut stdout = File::create(evidence.join(format!("{name}.stdout")))?;
     let mut stderr = File::create(evidence.join(format!("{name}.stderr")))?;
     let mut diagnostic = Vec::new();
@@ -337,7 +291,7 @@ fn capture(
             display(error.to_string().as_bytes())
         );
     }
-    if status(&report) != 0 {
+    if passthrough && status(&report) != 0 {
         eprintln!(
             "{name} failed (exit {}, {}): {}",
             status(&report),
@@ -346,7 +300,7 @@ fn capture(
         );
     }
 
-    Ok(report)
+    Ok(Captured { report, diagnostic })
 }
 
 fn status(report: &Report) -> u8 {
