@@ -67,6 +67,11 @@ and failure fixtures, and the managed run regression passed. Evidence is in
 
 ## Latest delivery
 
+Sign 0.1.8 and Testkit 0.111.0 shipped with Toko Tooling 0.47.0. Linux archive
+qualification passed, including installed PocketIC and disposable ICP CLI 1.9.0
+keyring checks. Both GitHub tags and registry archives were verified. See the
+[release receipts](../release-ownership.md#toko-0470-release).
+
 Testkit 0.110.7 shipped with live PocketIC setup progress. Linux archive
 qualification passed, including the adjusted installed expiry fixture. The
 GitHub tag and registry archive were verified. See the

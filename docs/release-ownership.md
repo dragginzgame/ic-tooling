@@ -84,6 +84,26 @@ That audit handoff left product versions unchanged. The 2026-11-18 authorized
 delivery selected patches because the packaged sources and development-tool
 requirements differed from their published archives.
 
+### Toko 0.47.0 release
+
+[53a2735](https://github.com/dragginzgame/ic-tooling/commit/53a27351ec9ecf6c8fbbb486355ab79946d7dd46)
+adopted Toko Tooling 0.47.0 and shipped Sign 0.1.8 and Testkit 0.111.0.
+Sign's keyring qualification uses the shared ICP CLI 1.9.0 selection.
+Managed Testkit supports Linux x86-64 and Apple Silicon.
+
+Both release tags resolve to the same GitHub commit. Linux archive
+qualification passed for the packaged Sign keyring fixture and the Testkit
+setup, cleanup, held-reply and expiry cases. The current Scheduling host
+drivers passed against local Testkit 0.111.0. Both registry downloads matched
+their qualified archives and the crates.io index checksums.
+Evidence is in `target/deploy-toko-0470/`. Native Apple Silicon validation
+runs asynchronously.
+
+| Published archive | Verified registry SHA-256 |
+| --- | --- |
+| `ic-host-sign-0.1.8` | `3dd5dfd27e2e066e020f82f677dd31ba2ad2f0df6b74e545352107e399d6fade` |
+| `ic-testkit-0.111.0` | `5ff89efd9284a1408db549e53ae1068c5dbc6a79f753d953ea20c670508f6176` |
+
 ### Sign 0.1.7 release
 
 [39b0c81](https://github.com/dragginzgame/ic-tooling/commit/39b0c8149ad1d08b50a2c9b9ff8c7c7d6848db90)
