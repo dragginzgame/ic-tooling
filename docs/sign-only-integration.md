@@ -140,8 +140,15 @@ authentication with exact/over caps and changed ID/sender/expiry/signature refus
 Shell fixtures prove
 lifecycle/refusal, not native keyring behavior.
 
-`make test-sign-keyring` requires absolute `SIGNER_TEST_ICP` selecting prepared ICP
-1.7.0. Linux runs the locked-collection case in its own private D-Bus session
+`make test-sign-keyring` requires an absolute `SIGNER_TEST_ICP` path. The native
+fixture accepts verified ICP CLI 1.7.0 or 1.9.0. CI selects 1.7.0 through the
+shared catalog. Both versions passed the disposable Linux keyring checks.
+Evidence is in `target/sign-keyring.HJbwIHfi/` for 1.7.0 and
+`target/sign-keyring.wp4Vkfac/` for 1.9.0. ICP CLI 1.9.0 dropped its Intel macOS
+archive. [Toko Tooling #407 — Adopt ICP CLI 1.9.0 for supported hosts and resolve Intel macOS selection](https://github.com/dragginzgame/toko-tooling/issues/407)
+tracks the shared selection.
+
+Linux runs the locked-collection case in its own private D-Bus session
 and temporary Secret Service. Signing and cancellation share a second disposable
 session so test order cannot make them request an unlock. ICP creates
 disposable keyring identities under isolated `ICP_HOME` paths. A test-only password

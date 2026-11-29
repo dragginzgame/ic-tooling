@@ -40,12 +40,15 @@ struct Disposable {
 impl Disposable {
     fn create() -> Self {
         let directory = tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap();
-        let cli = PathBuf::from(
-            std::env::var_os("SIGNER_TEST_ICP").expect("select prepared ICP CLI 1.7.0"),
-        );
+        let cli =
+            PathBuf::from(std::env::var_os("SIGNER_TEST_ICP").expect("select prepared ICP CLI"));
         assert!(cli.is_absolute());
         let version = Command::new(&cli).arg("--version").output().unwrap();
-        assert_eq!(version.stdout, b"icp 1.7.0\n");
+        assert!(version.status.success());
+        assert!(
+            matches!(version.stdout.as_slice(), b"icp 1.7.0\n" | b"icp 1.9.0\n"),
+            "select prepared ICP CLI 1.7.0 or 1.9.0"
+        );
         let name = format!(
             "tooling-disposable-{}-{}",
             std::process::id(),
@@ -144,7 +147,7 @@ fn create_identity(directory: &Path, cli: &Path, name: &str) {
 }
 
 #[tokio::test]
-#[ignore = "requires prepared ICP 1.7.0 and a disposable native OS-keyring session"]
+#[ignore = "requires prepared ICP CLI and a disposable native OS-keyring session"]
 async fn native_icp_keyring_update() {
     let fixture = Disposable::create();
     let mut signer = fixture.signer();

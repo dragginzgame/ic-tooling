@@ -2,6 +2,13 @@
 
 Package: `ic-host-sign`.
 
+## [0.1.7] - 2026-11-29
+
+### 🧪 Testing
+
+- Qualify the disposable Linux keyring fixture with ICP CLI 1.9.0 and retain
+  coverage for the shared 1.7.0 selection.
+
 ## [0.1.6] - 2026-11-26
 
 ### 🔧 Changed

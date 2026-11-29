@@ -5,7 +5,7 @@ set -euo pipefail
 umask 077
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd -P)
 cd "$repo"
-: "${SIGNER_TEST_ICP:?select an absolute prepared ICP CLI 1.7.0 path}"
+: "${SIGNER_TEST_ICP:?select an absolute prepared ICP CLI executable}"
 manifest=${SIGNER_TEST_MANIFEST:-$repo/Cargo.toml}
 [[ "$manifest" == /* && -f "$manifest" && ! -L "$manifest" ]] || exit 2
 
@@ -90,7 +90,7 @@ if [[ ${1:-} == --linux-session ]]; then
         defined($count) && $count == 16 && $header eq "GnomeKeyring\n\r\0\n"
             or die "disposable keyring did not retain the encrypted binary format\n";' \
         "$XDG_DATA_HOME/keyrings/login.keyring"
-    echo "Encrypted ICP 1.7.0 keyring tests passed in the $3 session; no prompts or external sockets."
+    echo "Encrypted ICP keyring tests passed in the $3 session; no prompts or external sockets."
     exit
 fi
 
