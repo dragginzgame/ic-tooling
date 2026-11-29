@@ -221,17 +221,19 @@ fn installed_decompression_failure_abandonment_and_expiry() {
         .unwrap();
     assert!(TcpStream::connect_timeout(&address, Duration::from_millis(100)).is_err());
 
+    // Readiness is a precondition here. The assertion below checks expiry.
+    let expiry_limits = Limits {
+        startup: Duration::from_secs(10),
+        lifetime: Duration::from_secs(10),
+        stdout_bytes: 1_048_576,
+        stderr_bytes: 1_048_576,
+    };
     let mut server = Server::start(
         PreparedServer::check(destination.path()).unwrap(),
-        Limits {
-            startup: Duration::from_secs(1),
-            lifetime: Duration::from_secs(1),
-            stdout_bytes: 1_048_576,
-            stderr_bytes: 1_048_576,
-        },
+        expiry_limits,
     )
     .unwrap();
-    std::thread::sleep(Duration::from_millis(1300));
+    std::thread::sleep(expiry_limits.lifetime + Duration::from_millis(300));
     let stopped = server.stop().unwrap();
     assert!(matches!(
         stopped.process.failure,

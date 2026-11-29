@@ -119,8 +119,13 @@ qualification originally took up to 4m23s. Linux and ARM macOS retain 12m.
 The [Intel job log](https://github.com/dragginzgame/ic-tooling/actions/runs/44749271521/job/136333461398)
 records a 12-minute step timeout after packaged tests and CLI lifecycle checks
 passed. Intel now gets 20 minutes for archive qualification, with the same
-three-minute job reserve beyond the sum of its step budgets. The new Intel
-budget awaits its first hosted run. CLI lifetime checks get 4m
+three-minute job reserve beyond the sum of its step budgets. The
+[next Intel run](https://github.com/dragginzgame/ic-tooling/actions/runs/45880123414/job/140117905152)
+reached the installed Testkit cases and failed after 18m18s. The lifetime
+expiry fixture's second PocketIC startup exceeded its one-second readiness
+deadline. The fixture now gives that startup the same ten-second budget as
+the other real PocketIC fixtures and still requires a process deadline
+and clean reaping. CLI lifetime checks get 4m
 against an observed 1m32s maximum. Native archive qualification gets 8m against
 1m49s. These budgets allow uncached preparation and host variation independently
 of the local archive cache. Revisit them when the selected workload changes.

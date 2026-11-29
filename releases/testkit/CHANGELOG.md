@@ -11,6 +11,11 @@ each qualification record identifies its actual supplier and source capture.
   and finish with a clear success or failure status. Stdout retains the prepared
   executable path. [#19 — Show live progress while preparing PocketIC with ic-testkit-server setup](https://github.com/dragginzgame/ic-tooling/issues/19)
 
+### 🧪 Testing
+
+- Give the installed lifetime-expiry fixture the same readiness budget as the
+  other real PocketIC fixtures.
+
 ## [0.110.6] - 2026-11-26
 
 ### 🔧 Changed
