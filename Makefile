@@ -16,7 +16,7 @@ help:
 	  '  make test-sign         Signer admission and cancellation tests (OpenSSL required)' \
 	  '  make test-sign-keyring Real disposable keyring qualification (SIGNER_TEST_ICP required)' \
 	  '  make install-ic-tools  Prepare the pinned ICP CLI (verify with make ic-tools-check)' \
-	  '  make test-canic-process Current Canic process capture, viewer and build checks' \
+	  '  make test-canic-process Current Canic process, signer transcript and viewer checks' \
 	  '  make test-testkit-module Installed module test (externally owned server)' \
 	  '  make test-testkit-control Installed controller/clock refusals (externally owned server)' \
 	  '  make test-testkit-server Offline assets and bounded startup refusal checks' \
@@ -39,7 +39,6 @@ help:
 	  '  make test-canic-sidecar-lock Qualify Store/config locks and filesystem callers' \
 	  '  make test-canic-parent-preparation Qualify held preparation, staging and recovery' \
 	  '  make test-canic-runtime Qualify Host Foundation callers, CLI publication and viewer tests' \
-	  '  make test-canic-process Qualify current Canic Process callers and installed fixtures' \
 	  '  make test-canic-text   Current Canic CLI presentation qualification' \
 	  '  make test-query-text   Current Query presentation and output qualification' \
 	  '  make test-http-body    Bounded HTTP body fixtures (loopback required)' \
