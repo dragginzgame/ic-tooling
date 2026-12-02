@@ -1,5 +1,9 @@
 # Auth external-lock qualification
 
+Auth owns package admission. Tooling retains its independent external-lock
+validator and exercises it through current consumers. The record below describes
+earlier captures.
+
 Selected consumer: Auth commit `e52a40be75dd9809d0528189d84b43fe96952ad9`.
 Storage `d2762f2dc7db339a88446e9c7c620ab95785711b` independently requires the same
 external-selection rule in its archive admission. Both are read-only references;
@@ -32,14 +36,14 @@ unmigrated bootstrap dependencies; no compatibility API enters new Build.
 
 ## Reproduction and evidence
 
-Run `make test-auth-consumer` after explicitly preparing Rust 1.100.0, its Wasm
+The retired `make test-auth-consumer` recipe ran after explicitly preparing Rust 1.100.0, its Wasm
 target and the pinned consumer's registry dependencies. The runner exports only
-the selected commit, applies [the script patch](package-check.patch), builds this
+the selected commit, applies [the script patch](https://github.com/dragginzgame/ic-tooling/blob/bbfb33a5f96de1cc8ca83572456804ca46770a27/qualification/auth/package-check.patch), builds this
 workspace's qualification executable and selects it from Cargo's artifact record.
 It runs Auth's original graph/lock refusal fixtures, creates the three real Cargo
 archives, and admits a separate consumer through Auth's original local-graph policy
 plus the new external-lock executable. Native and Wasm checks enable all library
-features. Canonical principal type identity is checked by [consumer.rs](consumer.rs).
+features. Canonical principal type identity is checked by [consumer.rs](https://github.com/dragginzgame/ic-tooling/blob/bbfb33a5f96de1cc8ca83572456804ca46770a27/qualification/auth/consumer.rs).
 
 The run records archive/unpacked-input identities before and after resolution,
 then all consumer input identities around compilation. All remain unchanged apart

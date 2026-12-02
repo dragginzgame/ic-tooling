@@ -10,12 +10,27 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 🩹 Fixed
 
+- Test the current Query presentation and topology callers against the local
+  Text candidate through Cargo dependency selection.
+  [#26 — Replace the broken Query text migration fixture with a current caller check](https://github.com/dragginzgame/ic-tooling/issues/26).
+- Run Scheduling's release check through its own editor setup and retain the
+  coordinated and multi-lock transaction checks.
+  [#27 — Remove the stale Scheduling editor patch from metadata qualification](https://github.com/dragginzgame/ic-tooling/issues/27).
 - Select current Canic observation, stored-fleet, slot-mapping and config tests
   while retaining failure on missing exact selectors.
   [#24 — Remove stale Canic host test selectors from consumer qualification](https://github.com/dragginzgame/ic-tooling/issues/24).
 
 ### 🔧 Changed
 
+- Run Canic's current Process checks and retire the injected fixtures and old
+  migration paths.
+  [#25 — Retire four Canic process migration patches](https://github.com/dragginzgame/ic-tooling/issues/25).
+- Retire the frozen Auth package-check recipe and preserve the independent
+  lock admission checks.
+  [#28 — Retire the on-hold historical Auth package-check recipe](https://github.com/dragginzgame/ic-tooling/issues/28).
+- Retire the four historical Backup qualification targets and migration patches.
+  Keep Tooling's independent HTTP, filesystem and commitment checks.
+  [#29 — Resolve the support status of the four Backup qualification targets](https://github.com/dragginzgame/ic-tooling/issues/29).
 - Adopt Toko Tooling 0.47.1 across both workspaces, the installed snapshot
   and the pinned CI cache action.
 - Qualify Scheduling's locked registry Testkit through its own Once, executor

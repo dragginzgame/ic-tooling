@@ -4,12 +4,30 @@ set -euo pipefail
 repo="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 mode=${1:-consumer}
 case $mode in
-  consumer|custody|records|filesystem|config|starter|trees|locks|parents|runtime) ;;
+  consumer|custody|records|filesystem|config|starter|trees|locks|parents|runtime|process) ;;
   *) echo "Unknown Canic foundation selection: $mode" >&2; exit 2 ;;
 esac
 capture_name=consumer
 packages=(ic-host-fs ic-host-artifacts)
+if [[ $mode == process ]]; then packages+=(ic-host-process); fi
 source "$repo/scripts/qualification/canic-host-source.sh"
+source "$repo/scripts/qualification/consumer-cases.sh"
+
+if [[ $mode == process ]]; then
+  jq -e --arg manifest "$supplier/crates/ic-host-process/Cargo.toml" '
+    . as $m | [.packages[] | select(.name == "ic-host-process")] as $process |
+    ($process | length == 1) and $process[0].manifest_path == $manifest and
+    any(.packages[] | select(.name == "canic-cli"); .id as $id |
+      any($m.resolve.nodes[] | select(.id == $id) | .deps[]; .pkg == $process[0].id))
+  ' "$scratch/metadata.json" >/dev/null
+  run_cases canic-host --lib process::tests:: artifact::tests:: artifact::supplier_source::tests:: \
+    signed::transcript::tests:: signed::tests::signer_version_requires_a_stable_release_at_or_above_the_floor
+  run_cases canic-cli --bin=canic view::tests:: fleet::terminal::tests:: placements::tests:: \
+    status::tests:: subnet_comparison::tests:: artifacts::tests::
+  supplier_inputs > "$scratch/supplier-after.sha256"
+  cmp "$scratch/supplier-before.sha256" "$scratch/supplier-after.sha256"
+  exit
+fi
 
 read_cases=(
   store::tests::read::exact_bytes_limits_and_original_missing_cause
@@ -93,7 +111,6 @@ case $mode in
     if [[ $mode == parents || $mode == runtime ]]; then cases+=("${parent_cases[@]}"); fi ;;
 esac
 
-source "$repo/scripts/qualification/canic-cases.sh"
 run_cases canic-host --lib "${cases[@]}"
 if [[ $mode == runtime ]]; then
   run_cases canic-cli --bin=canic fleet::tests::report_escapes_untrusted_text_and_labels_partial_inventory \

@@ -39,19 +39,14 @@ help:
 	  '  make test-canic-sidecar-lock Qualify Store/config locks and filesystem callers' \
 	  '  make test-canic-parent-preparation Qualify held preparation, staging and recovery' \
 	  '  make test-canic-runtime Qualify Host Foundation callers, CLI publication and viewer tests' \
-	  '  make test-canic-foreground Harmless foreground client/PTY migration checks' \
+	  '  make test-canic-process Qualify current Canic Process callers and installed fixtures' \
 	  '  make test-canic-text   Current Canic CLI presentation qualification' \
 	  '  make test-query-text   Current Query presentation and output qualification' \
 	  '  make test-http-body    Bounded HTTP body fixtures (loopback required)' \
-	  '  make test-backup-http  Current Backup HTTP policy and body qualification' \
 	  '  make test-custody      Byte and publication/custody failure acceptance' \
-	  '  make test-backup-commitments Compare completed Backup byte commitments' \
-	  '  make test-backup-assembly Compare current Backup assembly commitments' \
-	  '  make test-backup-custody Local Backup filesystem and metadata custody (loopback required)' \
 	  '  make test-scheduling-consumer Check locked rewrite graphs and host drivers' \
 	  '  make test-scheduling-installed Run Scheduling Once, executor and metrics checks (prepared server)' \
 	  '  make test-canic-consumer Local Canic retained-record admission' \
-	  '  make test-auth-consumer Historical Auth recipe (on hold)' \
 	  '  make test-owned-build  Stage 1 byte/custody/process/protocol and real Wasm acceptance' \
 	  '  make test-build-release-candidate Package four release crates and qualify archives/current consumer' \
 	  '  make lint-owned-build  Stage 1 library/tests with warnings denied' \
@@ -100,25 +95,9 @@ test-build-release-candidate: toko-tooling-check
 test-library-release-candidate: toko-tooling-check
 	bash scripts/qualification/library-release-candidate.sh $(RELEASE_GROUPS)
 
-.PHONY: test-canic-signer
-test-canic-signer: toko-tooling-check
-	bash scripts/qualification/canic-signer.sh
-
 .PHONY: test-canic-process
 test-canic-process: toko-tooling-check
-	bash scripts/qualification/canic-build.sh process
-
-.PHONY: test-canic-viewer
-test-canic-viewer: toko-tooling-check
-	bash scripts/qualification/canic-viewer.sh
-
-.PHONY: test-canic-viewer-replacement
-test-canic-viewer-replacement: toko-tooling-check
-	bash scripts/qualification/canic-viewer.sh replacement
-
-.PHONY: test-canic-lock
-test-canic-lock: toko-tooling-check
-	bash scripts/qualification/canic-lock.sh
+	bash scripts/qualification/canic-consumer.sh process
 
 # Focused on the first workflow; not a complete product or release gate.
 test-owned-build: toko-tooling-check
@@ -130,20 +109,9 @@ lint-owned-build: toko-tooling-check
 doc-owned-build: toko-tooling-check
 	RUSTDOCFLAGS='-D warnings' cargo doc -p ic-build --no-deps --locked
 
-.PHONY: test-custody test-backup-custody
-.PHONY: test-backup-commitments
-test-backup-commitments: toko-tooling-check
-	bash scripts/qualification/backup-commitments.sh
-
-.PHONY: test-backup-assembly
-test-backup-assembly: toko-tooling-check
-	bash scripts/qualification/backup-commitments.sh assembly
-
+.PHONY: test-custody
 test-custody: toko-tooling-check
 	cargo test -p ic-host-artifacts -p ic-host-fs --lib --locked
-
-test-backup-custody: toko-tooling-check
-	bash scripts/qualification/backup-consumer.sh
 
 .PHONY: test-scheduling-consumer test-scheduling-installed
 test-scheduling-consumer: toko-tooling-check
@@ -152,20 +120,13 @@ test-scheduling-consumer: toko-tooling-check
 test-scheduling-installed: toko-tooling-check
 	bash scripts/qualification/scheduling-consumer.sh installed
 
-.PHONY: test-auth-consumer
-test-auth-consumer: toko-tooling-check
-	bash scripts/qualification/auth-consumer.sh
-
 .PHONY: test-canic-consumer
 test-canic-consumer: toko-tooling-check
 	bash scripts/qualification/canic-consumer.sh
 
-.PHONY: test-http-body test-backup-http
+.PHONY: test-http-body
 test-http-body: toko-tooling-check
 	cargo test -p ic-host-http --lib --locked
-
-test-backup-http: toko-tooling-check
-	bash scripts/qualification/backup-consumer.sh http
 
 .PHONY: test-text test-query-text
 test-text: toko-tooling-check
@@ -228,10 +189,6 @@ test-canic-build-metadata: toko-tooling-check
 
 .PHONY: test-testkit-catalog
 .PHONY: test-process test-process-terminal
-.PHONY: test-canic-foreground
-test-canic-foreground: toko-tooling-check
-	bash scripts/qualification/canic-foreground.sh
-
 test-process: toko-tooling-check
 	cargo test -p ic-host-process -p ic-build --lib --locked
 

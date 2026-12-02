@@ -93,6 +93,22 @@ pressure, held-upgrade refusal and Jobs recovery. See the
 [Scheduling capture](../../qualification/scheduling/README.md).
 [#23 — Retire the historical Scheduling/Testkit comparison matrix](https://github.com/dragginzgame/ic-tooling/issues/23).
 
+## Consumer fixture retirement
+
+Query's source capture `target/query-consumer.K09OSA9Z/` selected the local
+Text crate via Cargo, preserved the external lock and passed 22 presentation
+and topology tests. Scheduling's native editor setup and both release group
+transactions passed alongside Toko's coordinated and multi-lock fixtures in
+`target/cargo-metadata-consumer.gj134Ocw/`.
+
+The current Canic process runner selected local Process for Host and CLI and
+passed 21 Host and 44 CLI cases in `target/canic-consumer.UvrJ5AFw/`.
+Canic owns transcript policy and viewer tests. Tooling owns the real PTY
+fixture and independent HTTP, filesystem and byte-commitment checks.
+The Auth package and Backup migration fixtures were retired. Auth's migration
+hold remains in effect. Current Query exercised external-lock admission and
+the independent validator tests passed. Logs are in `target/issues-25-29/`.
+
 ## PocketIC setup progress
 
 Setup reports download and verification activity on stderr and ends with one
@@ -104,6 +120,10 @@ and failure fixtures, and the managed run regression passed. Evidence is in
 [#19 — Show live progress while preparing PocketIC with ic-testkit-server setup](https://github.com/dragginzgame/ic-tooling/issues/19).
 
 ## Latest delivery
+
+The Canic, Query and Scheduling cutovers and the Auth and Backup fixture
+retirements ship through Git. See the
+[delivery receipt](../release-ownership.md#consumer-qualification-hard-cut).
 
 Toko Tooling 0.47.1, the Canic selector fixes and Scheduling comparison
 retirement ship through Git. Package comparison found no public release

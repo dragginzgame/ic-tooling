@@ -57,10 +57,8 @@ The Canic migration results below describe earlier captured exports; reassess
 their recipes before running them against the rewritten consumer.
 
 The byte owner also supplies [complete producer commitments](docs/byte-commitments.md).
-Independent tests pass; `make test-backup-commitments` compares the selected
-consumer migration, currently blocked by failures in the unchanged Backup baseline.
-`make test-backup-assembly` passes four current fixed-capture completion/refusal
-tests with both suppliers and Clippy, without selecting the restore migration.
+Run `make test-custody` for the producer contract. Earlier Backup comparisons
+remain in the [qualification record](qualification/backup/README.md).
 
 Filesystem [directory preparation](docs/directory-preparation.md) returns a held
 leaf after explicit child creation, preserving partial failures. Independent Linux
@@ -111,8 +109,7 @@ Scheduling callers with an explicitly prepared executable.
 
 `ic-host-http` 0.80.0 is a native [complete-body adapter](docs/http-body.md).
 Consumers select Reqwest directly and own TLS/request policy.
-`make test-http-body` and `make test-backup-http` check the adapter and current
-Backup HTTP behavior using local loopback fixtures.
+`make test-http-body` checks the adapter with local loopback fixtures.
 
 `ic-host-process` 0.80.3 owns [bounded native execution](docs/process-execution.md).
 Its [handoff/reaping API](docs/process-handoff.md) passes independent Linux tests
@@ -120,21 +117,10 @@ and current Canic viewer qualification, including reaping after observer drop.
 Existing 0.80.1 consumer evidence remains tied to that version.
 Build uses its group lifecycle and stream delivery. `make test-process` checks
 the core and Build failures; `make test-process-terminal` runs the Linux PTY case.
-`make test-canic-foreground` qualifies the current foreground client with a harmless
-tool fixture, including terminal interaction and refusal without retry.
-`make test-canic-signer` checks version/principal admission and bounded group
-capture in a current Canic export, using harmless local signer fixtures.
-`make test-canic-lock` checks Cargo lock initialization, diagnostic refusal and
-existing-lock preservation with local Process 0.80.2 in a current Canic export.
-On Linux, `make test-canic-process` combines Build, Text, lock initialization,
-signer capture and the foreground client's real PTY fixture on one current export.
-It includes the loopback viewer and opener reaping, requiring local socket access.
-It also migrates metadata capture and checks subprocess, selection and prepared-tool
-refusals before compilation; Host and foreground-client direct legacy Process edges are absent.
-`make test-canic-viewer` checks the retained desktop-opener baseline
-with a harmless child fixture and local loopback viewer tests; it launches no browser.
-`make test-canic-viewer-replacement` selects local Process 0.80.2 and also checks
-Linux reaping after the completion observer is dropped.
+`make test-canic-process` runs Canic-owned process, signer transcript, artifact
+and opener tests against the candidate Process package in a read-only source
+capture. The loopback viewer case requires local socket access. Run
+`make test-canic-sidecar-lock` for filesystem lock behavior.
 
 `ic-host-text` 0.77.2 supplies pure [escaping and table layouts](docs/text-presentation.md).
 `make test-text` and `make test-query-text` qualify the leaf and current Query’s
@@ -175,15 +161,13 @@ Read [AGENTS.md](AGENTS.md), [TOKO-TOOLING.md](TOKO-TOOLING.md), and
 The [first-slice contract](docs/build-owned-artifact.md) defines acceptance and
 [the workload register](docs/workloads.md) records later migration obligations.
 The [filesystem contract](docs/filesystem-custody.md) defines Stage 2. Run
-`make test-custody` for its focused tests and `make test-backup-custody` for the
-[local Backup migration](qualification/backup/README.md) in an isolated export.
+`make test-custody` for its focused tests.
 Use `make test-scheduling-consumer` to check the Scheduling rewrite's locked
 Testkit graph and host drivers. Use `make test-scheduling-installed` with an
 absolute `SCHEDULING_POCKET_IC_BIN` path to run Scheduling's Once, executor and
 metrics checks from the captured rewrite. See
 [Scheduling qualification](qualification/scheduling/README.md).
-The frozen `make test-auth-consumer` recipe reproduces historical [Auth's pinned package admission](qualification/auth/README.md)
-and checks exact archives on native and Wasm targets.
+[Auth package-admission evidence](qualification/auth/README.md) records the historical capture.
 
 `make test-canic-build` runs current Canic’s artifact builder against a real
 Wasm probe. It checks content-addressed output, replacement and preservation

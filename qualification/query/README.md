@@ -1,19 +1,13 @@
-# Current Query Text qualification
+# Query Text qualification
 
-`make test-query-text` snapshots the current local `../ic-query` working tree,
-including dirty and new source, without modifying it. `QUERY_SOURCE` can select
-another local checkout. Capture drift and stale patches refuse. `text.patch`
-selects unpublished `ic-host-text` 0.77.2 and changes the nine presentation
-callers to `escape` / `bordered_table`; it preserves report implementation, raw
-values and JSON. This replaces the legacy Text supplier for this consumer, not
-Query's report logic or Platform dependencies. There are no live network queries.
+`make test-query-text` captures the current local Query working tree, including
+tracked edits and non-ignored source. `QUERY_SOURCE` can name another local
+checkout. The runner selects the candidate Text crate through Cargo, verifies
+the CLI's resolved dependency edge and checks the external lock before running
+Query's own presentation and topology tests. The tests cover escaping, precision,
+labels, partial outcomes, JSON and terminal injection refusal.
 
-The runner admits the selected local Text identity, lists tests to refuse empty
-filters, then runs the ten presentation tests and ten topology output tests.
-These check escaping, precision, evidence labels, partial outcomes, JSON and
-terminal injection refusal. The [Text contract](../../docs/text-presentation.md)
-has separate exact Unicode/ragged-table and control-character tests. Other old
-Text operations remain unqualified; no progress or clipping facade was added.
+## Historical evidence
 
 Earlier GitHub-checkpoint evidence (Text 0.77.0) on 2026-11-15: source HEAD
 `263a8e92da873543825c25e7dd6530c4db5ab673` plus current edits, source tar SHA-256
@@ -25,7 +19,7 @@ and Rustdoc, formatting and Toko admission passed. Registry source/version/check
 identity is unchanged for retained external dependencies. No publication or
 production consumer migration occurred. No performance improvement is claimed.
 
-Current next-version evidence: HEAD `6649ef9e43c8153f733c45c513098a5a3f50abe6`
+Earlier next-version evidence: HEAD `6649ef9e43c8153f733c45c513098a5a3f50abe6`
 plus current edits, source tar SHA-256
 `999a05edc4b8f5dea74a206896118c65e6435dcfa62e7a4175f922a4be0d9026`.
 The old patch correctly refused new manifest and presenter context. The refreshed

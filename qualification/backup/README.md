@@ -1,12 +1,15 @@
 # Backup byte, filesystem and HTTP qualification
 
+The four historical Backup targets and migration patches are retired.
+Use `make test-custody` and `make test-http-body` for Tooling-owned checks.
+The record below describes earlier captures.
+
 ## Complete producer commitments
 
-`make test-backup-commitments` is a separate current-source comparison for the
-new [complete producer operation](../../docs/byte-commitments.md). It first runs
-unchanged restore and current fixed-capture completion tests, then applies
-`commitments.patch` only if that baseline passes. It does not compose the older
-filesystem/HTTP migration or silently reuse historical source.
+The former `make test-backup-commitments` target compared the
+[complete producer operation](../../docs/byte-commitments.md). It ran restore
+and fixed-capture completion tests, then applied `commitments.patch` after
+the baseline passed.
 
 `make test-backup-assembly` selects only the assembled-payload adapter and four
 unchanged fixed-runtime tests: complete multi-extent capture/cold replay, partial
@@ -59,7 +62,7 @@ its current baseline passes; prior custody/HTTP results below are not refreshed.
 
 `make test-backup-custody` snapshots the current `BACKUP_SOURCE` working tree
 (default `../ic-backup`) under `target/`, including local edits and non-ignored
-additions, without modifying the sibling. It applies [the migration patch](migration.patch),
+additions, without modifying the sibling. It applies [the migration patch](https://github.com/dragginzgame/ic-tooling/blob/bbfb33a5f96de1cc8ca83572456804ca46770a27/qualification/backup/migration.patch),
 admits its locked graph and runs selected store/capture tests. See
 [source selection](../../docs/qualification/local-sources.md). The refreshed patch preserves current local metadata and transfer-binding work,
 including its 13-entry record budget and new retained evidence. The earlier

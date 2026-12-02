@@ -1,5 +1,14 @@
 # Canic retained-record admission
 
+## Current Process qualification
+
+`make test-canic-process` captures the current Canic workspace and admits the
+candidate Process dependency of both Host and CLI. It runs Canic-owned artifact,
+process, signer transcript and viewer tests. Use `make test-canic-sidecar-lock`
+for filesystem lock behavior and `make test-process-terminal` for Tooling's
+controlling-terminal fixture on Linux. The earlier patched Process recipes and
+injected tests below are historical.
+
 ## Current Foundation qualification
 
 Run `make test-canic-consumer` for retained records, `make test-canic-filesystem`

@@ -33,8 +33,14 @@ bash "$shared/test-cargo-release-metadata.sh" > "$scratch/coordinated.log" 2>&1
 bash "$shared/test-cargo-qualification-release.sh" --case release > "$scratch/multi-lock.log" 2>&1
 export GIT_CEILING_DIRECTORIES="$repo/target"
 consumer="$scratch/ic-scheduling/source"
-git -C "$consumer" apply --check "$repo/qualification/cargo-metadata/scheduling-editor.patch"
-git -C "$consumer" apply "$repo/qualification/cargo-metadata/scheduling-editor.patch"
-(CDPATH='' cd -- "$consumer" && node qualification/release-check.mjs) > "$scratch/scheduling.log" 2>&1
+(
+  CDPATH='' cd -- "$consumer"
+  export TOKO_TOOLING_STORE="${TOKO_TOOLING_STORE:-$repo/target/scheduling-metadata-tools}"
+  bash ci/metadata-editor.sh > "$scratch/scheduling-editor-path"
+  editor="$(bash ci/metadata-editor.sh --check)"
+  shasum -a 256 "$editor" > "$scratch/scheduling-editor.sha256"
+  node qualification/release-check.mjs
+  shasum -a 256 -c "$scratch/scheduling-editor.sha256"
+) > "$scratch/scheduling.log" 2>&1
 shasum -a 256 -c "$scratch/editor.sha256"
 printf 'Current Toko coordinated/multi-lock transactions and Scheduling release checks pass.\n'

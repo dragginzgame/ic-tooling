@@ -84,6 +84,22 @@ That audit handoff left product versions unchanged. The 2026-11-18 authorized
 delivery selected patches because the packaged sources and development-tool
 requirements differed from their published archives.
 
+### Consumer qualification hard cut
+
+The fixes for [#25](https://github.com/dragginzgame/ic-tooling/issues/25),
+[#26](https://github.com/dragginzgame/ic-tooling/issues/26),
+[#27](https://github.com/dragginzgame/ic-tooling/issues/27),
+[#28](https://github.com/dragginzgame/ic-tooling/issues/28) and
+[#29](https://github.com/dragginzgame/ic-tooling/issues/29) ship through Git.
+The Canic, Query and Scheduling checks run their current consumer entrypoints.
+The historical Auth and Backup migration fixtures are retired.
+
+All nine public package payloads, including normalized manifests and locks,
+match the verified Toko 0.47.1 delivery after excluding Git provenance. The
+batch needs no public version or registry upload. Packaging and final checks
+are recorded in `target/deploy-hard-cut-25-29/`. Focused Linux runtime and
+consumer evidence is in `target/issues-25-29/`.
+
 ### Toko 0.47.1 delivery
 
 Both Cargo workspaces, the managed snapshot and the six CI cache-action

@@ -134,6 +134,11 @@ from this review.
 
 ## Observable foreground stderr
 
+Current Canic uses the published Process contract directly. The
+[consumer qualification](../qualification/canic/README.md#current-process-qualification)
+selects the candidate crate and runs Canic's tests. The earlier migration
+recipes in this document describe their recorded captures.
+
 Canic's quiet signer needs prompt bytes while the child waits on inherited
 input. Process 0.81.6 adds `run_foreground` for direct-child execution in the
 caller's process group. The child inherits stdin and stdout. Stderr uses a

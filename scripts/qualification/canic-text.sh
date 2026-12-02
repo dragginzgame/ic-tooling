@@ -27,7 +27,7 @@ jq -e --arg manifest "$repo/crates/ic-host-text/Cargo.toml" '
 ' "$scratch/metadata.json" >/dev/null
 cargo run --manifest-path "$repo/Cargo.toml" -p ic-cargo-qualification --quiet --locked -- \
   verify-external-lock "$scratch/consumer.lock" Cargo.lock 1048576
-source "$repo/scripts/qualification/canic-cases.sh"
+source "$repo/scripts/qualification/consumer-cases.sh"
 run_cases canic-cli --bin=canic status::tests:: fleet::terminal::tests:: placements::tests:: \
   subnet_comparison::tests:: artifacts::tests:: \
   tests::config::canister_declarations_retain_roles_and_parents_without_effect_authority \

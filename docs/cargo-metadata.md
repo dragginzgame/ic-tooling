@@ -102,8 +102,10 @@ Installation and registry evidence is under `target/deploy-metadata-libproc/`.
 Build with `cargo build --locked --offline -p ic-cargo-metadata`. Run
 `make test-cargo-metadata` for the document/command boundary and select an absolute
 prepared executable through `CARGO_RELEASE_METADATA_EDITOR` for
-`make test-cargo-metadata-consumer`. The latter captures current Toko and Scheduling
-source, runs their selected release fixtures and performs no delivery effects.
+`make test-cargo-metadata-consumer`. The latter uses the prepared executable for
+Toko's coordinated and multi-lock fixtures. It runs Scheduling's own editor setup
+and release check in a current source capture. Scheduling's setup can access the
+registry on a cold cache. The fixtures perform no delivery effects.
 
 For example, `group-manifest` accepts a selection file containing:
 

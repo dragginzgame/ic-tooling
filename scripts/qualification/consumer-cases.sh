@@ -15,14 +15,14 @@ run_cases() {
       fi
     done < "$scratch/$package.list"
     if [[ ${#names[@]} == "$count" ]]; then
-      echo "Required Canic test selector missing from Cargo listing: $selector" >&2
+      echo "Required consumer test selector missing from Cargo listing: $selector" >&2
       return 1
     fi
   done
   "${command[@]}" --exact --color never "${names[@]}" | tee "$scratch/$package.log"
   for name in "${names[@]}"; do
     grep -Fxq "test $name ... ok" "$scratch/$package.log" || {
-      echo "Required Canic test did not pass: $name" >&2; return 1
+      echo "Required consumer test did not pass: $name" >&2; return 1
     }
   done
 }
