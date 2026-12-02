@@ -16,17 +16,12 @@ fi
 
 repo="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 source_checkout="${SCHEDULING_SOURCE:-$repo/../ic-scheduling}"
-rewrite_checkpoint=f382bacac5461ea965e5813b56f15bd4757bf596
 mkdir -p "$repo/target"
 scratch="$(mktemp -d "$repo/target/scheduling-new.XXXXXXXX")"
 trap 'printf "Scheduling rewrite export: %s\n" "$scratch"' EXIT
 mkdir "$scratch/source"
 source "$repo/scripts/qualification/local-source.sh"
 export_local_source
-git -C "$source_checkout" merge-base --is-ancestor "$rewrite_checkpoint" "$(cat "$scratch/source-head")" || {
-  echo 'Scheduling source must descend from the qualified rewrite checkpoint' >&2
-  exit 1
-}
 cd "$scratch/source"
 export GIT_CEILING_DIRECTORIES="$repo/target"
 export RUSTUP_AUTO_INSTALL=0

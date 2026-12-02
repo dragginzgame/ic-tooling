@@ -59,7 +59,7 @@ tokio = { version = "1.54.1", default-features = false }
 wasmparser = "0.263.0"
 
 # Tests and tooling
-toko-tooling = "=0.47.1"
+toko-tooling = "=0.47.3"
 
 [workspace.lints.cargo]
 unused_dependencies = "deny"

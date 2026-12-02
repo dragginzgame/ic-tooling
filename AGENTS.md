@@ -32,8 +32,8 @@ Read it, [README.md](README.md), [the current design](docs/DESIGN.md) and
   owning repository; local patches are qualification adapters, not product code.
   Canic is being rewritten: current requirements, not its older implementation,
   determine whether further Tooling capabilities are needed.
-- Scheduling qualification targets the rewrite now at `../ic-scheduling` (formerly
-  `../ic-scheduling-new`); the runner verifies its qualified rewrite ancestry.
+- Scheduling qualification targets the rewrite at `../ic-scheduling` (formerly
+  `../ic-scheduling-new`) and admits its current graph and release entrypoints.
   Legacy source is excluded; installed checks require explicit prepared tool paths.
   Preserve its Testkit client/held-reply-fixture boundary; dependency removal alone
   is not an architecture improvement. Old Scheduling experiments are historical.

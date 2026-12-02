@@ -18,11 +18,6 @@ trap 'if [[ ${repo+x} ]]; then
   exit 0
 fi' DEBUG
 PROBE
-cat > "$fixture/editor" <<'EDITOR'
-#!/usr/bin/env bash
-printf 'ic-cargo-metadata 0.1.0\n'
-EDITOR
-chmod +x "$fixture/editor"
 count=0
 for script in "$repo"/scripts/qualification/*.sh; do
   [[ "$script" != "$repo/scripts/qualification/test-cdpath.sh" ]] || continue
@@ -36,7 +31,6 @@ for script in "$repo"/scripts/qualification/*.sh; do
       (
         CDPATH='' cd -- "$repo"
         env CDPATH="$search" BASH_ENV="$fixture/probe.sh" EXPECTED_REPO="$repo" \
-          CARGO_RELEASE_METADATA_EDITOR="$fixture/editor" \
           TESTKIT_SERVER_CLI=/bin/true TESTKIT_SERVER_DIRECTORY="$fixture" \
           bash "$prefix/$name" "${args[@]}"
       ) > "$fixture/result" 2>&1 || {

@@ -1,8 +1,9 @@
 # Current local consumer sources
 
-Active Canic, Backup, Scheduling and DB qualification uses current local sibling
+Active Canic, Query, Scheduling and DB qualification uses current local sibling
 working trees. Scheduling's rewrite moved from `../ic-scheduling-new` to
-`../ic-scheduling`; its runner verifies ancestry from a qualified rewrite commit.
+`../ic-scheduling`. Both Scheduling runners also accept `SCHEDULING_SOURCE`
+and qualify the captured tree, including shallow checkouts.
 `../ic-scheduling-legacy` is excluded as a consumer source. Historical pinned exports
 remain historical evidence, not the
 source selection for new runs. Auth remains on hold; Storage, Observability and

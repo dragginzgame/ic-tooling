@@ -56,8 +56,8 @@ Current read-only Scheduling capture: HEAD
 Current Toko capture: HEAD `08d63df7661910554ef72980037f55edd914aba0`, tar SHA-256
 `8047f6a37f0b2946d42a82ebf651b81ee1648c7e9fbf791c6f92335a2587220f`.
 Both include current tracked edits and non-ignored files, with repeated capture
-agreement. The runner verifies Scheduling's captured rewrite ancestry and refuses
-stale binding patches. Scheduling's qualification adapter only selects the new
+agreement. That historical runner verified Scheduling's captured rewrite ancestry
+and refused stale binding patches. Its qualification adapter only selected the new
 executable; no sibling source or consumer assertion is changed.
 
 Linux acceptance uses the extracted `ic-cargo-metadata` 0.1.0 archive with SHA-256
@@ -102,10 +102,13 @@ Installation and registry evidence is under `target/deploy-metadata-libproc/`.
 Build with `cargo build --locked --offline -p ic-cargo-metadata`. Run
 `make test-cargo-metadata` for the document/command boundary and select an absolute
 prepared executable through `CARGO_RELEASE_METADATA_EDITOR` for
-`make test-cargo-metadata-consumer`. The latter uses the prepared executable for
-Toko's coordinated and multi-lock fixtures. It runs Scheduling's own editor setup
-and release check in a current source capture. Scheduling's setup can access the
-registry on a cold cache. The fixtures perform no delivery effects.
+`make test-cargo-metadata-consumer`. The prepared executable must report the
+workspace package name and version. Toko's coordinated and multi-lock fixtures
+exercise that candidate. Scheduling's release check separately prepares and tests
+its own pinned editor. The runner records both identities and hashes.
+`SCHEDULING_SOURCE` can select a shallow checkout of the current rewrite.
+Scheduling's setup can access the registry on a cold cache. The fixtures perform
+no delivery effects.
 
 For example, `group-manifest` accepts a selection file containing:
 

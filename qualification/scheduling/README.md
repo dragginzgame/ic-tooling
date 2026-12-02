@@ -2,9 +2,8 @@
 
 `make test-scheduling-consumer` checks the locked Once and executor host-driver
 graphs and compiles both drivers. It captures the current `../ic-scheduling`
-working tree, including tracked edits and non-ignored new source, verifies the
-captured HEAD descends from rewrite checkpoint
-`f382bacac5461ea965e5813b56f15bd4757bf596` and refuses capture drift. Both
+working tree, including tracked edits and non-ignored new source, and refuses
+capture drift. `SCHEDULING_SOURCE` can select a shallow checkout of that source. Both
 drivers use the same registry Testkit through the consumer lock. Once enables
 held-reply fixtures. The executor uses the default Testkit dependency graph.
 

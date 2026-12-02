@@ -10,6 +10,11 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 🩹 Fixed
 
+- Qualify the current workspace metadata editor through Toko's actual
+  transactions and record Scheduling's independent selection.
+  [#30 — Qualify the selected Cargo metadata editor](https://github.com/dragginzgame/ic-tooling/issues/30).
+- Admit shallow current Scheduling checkouts through both qualification runners.
+  [#31 — Remove the Scheduling rewrite ancestry gate](https://github.com/dragginzgame/ic-tooling/issues/31).
 - Test the current Query presentation and topology callers against the local
   Text candidate through Cargo dependency selection.
   [#26 — Replace the broken Query text migration fixture with a current caller check](https://github.com/dragginzgame/ic-tooling/issues/26).
@@ -22,6 +27,7 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 🔧 Changed
 
+- Adopt Toko Tooling 0.47.3 in both workspaces, the installed snapshot and CI.
 - Run Canic's current Process checks and retire the injected fixtures and old
   migration paths.
   [#25 — Retire four Canic process migration patches](https://github.com/dragginzgame/ic-tooling/issues/25).

@@ -1,6 +1,6 @@
 # IC Tooling
 
-The development and qualification workspaces select Toko Tooling 0.47.1.
+The development and qualification workspaces select Toko Tooling 0.47.3.
 Testkit 0.110.7 shipped with Toko Tooling 0.46.10. See the
 [release receipt](docs/release-ownership.md#testkit-01107-release).
 

@@ -29,10 +29,10 @@ See the [workload dispositions](../workloads.md#legacy-capability-disposition).
 
 ## Current dependency adoption
 
-Both workspaces, the installed snapshot and CI select Toko Tooling 0.47.1.
+Both workspaces, the installed snapshot and CI select Toko Tooling 0.47.3.
 Snapshot admission, locked metadata, prepared-tool admission, formatting,
-workflow syntax and setup diagnostic tests passed. The selected executable
-and catalog bytes match 0.47.0. See `target/adopt-toko-0471/`.
+workflow syntax and setup diagnostic tests passed. The selected executable,
+catalog and cache action bytes match 0.47.2. See `target/adopt-toko-0473/`.
 
 The 0.47.0 delivery selected Linux x86-64 and Apple Silicon. The Sign CI job uses
 the shared Make installer and receipt check for ICP CLI 1.9.0. Snapshot
@@ -108,6 +108,31 @@ fixture and independent HTTP, filesystem and byte-commitment checks.
 The Auth package and Backup migration fixtures were retired. Auth's migration
 hold remains in effect. Current Query exercised external-lock admission and
 the independent validator tests passed. Logs are in `target/issues-25-29/`.
+
+## Current metadata and Testkit checks
+
+Toko's coordinated and multi-lock fixtures passed against the workspace
+`ic-cargo-metadata` 0.1.4 binary. The runner rejected wrong and unusable
+executables. Scheduling's own release fixtures passed against its pinned
+0.1.0 editor and recorded a separate binary identity and hash. The capture
+used a shallow clone of Scheduling's current source. See
+`target/cargo-metadata-consumer.yi15r6ax/`.
+
+Scheduling graph admission and the installed Once, executor and metrics
+checks also passed on that shallow source. All three Scheduling captures
+matched byte for byte. Evidence is in `target/scheduling-new.qukziWIN/`
+and `target/scheduling-new.Up1XErSB/`.
+
+The Testkit 0.111.1 candidate archive contains both the binary's `main.rs`
+and its ordinary `setup` module. The extracted CLI built and passed
+the existing setup progress, status and refusal fixture on Linux.
+See `target/issues-30-32/`.
+
+The Testkit release gate exercises the packaged CLI, its owned PocketIC
+server, and Testkit's own held-reply fixtures. The current Scheduling
+qualification continues to exercise its locked Testkit 0.111.0 selection.
+Protocol 0.3.12 is deferred to the next Platform dependency update. This
+release retains the qualified Protocol 0.3.11 lock.
 
 ## PocketIC setup progress
 

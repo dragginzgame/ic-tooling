@@ -3,6 +3,14 @@
 Package: `ic-testkit`. Consumer adoption remains separate from publication;
 each qualification record identifies its actual supplier and source capture.
 
+## [0.111.1] - 2026-12-02
+
+### 🔧 Changed
+
+- Use Cargo's binary directory layout for `ic-testkit-server` and discover its
+  setup module through ordinary Rust module resolution.
+  [#32 — Use ordinary module discovery for the Testkit server binary](https://github.com/dragginzgame/ic-tooling/issues/32).
+
 ## [0.111.0] - 2026-11-29
 
 ### ⚠️ Breaking

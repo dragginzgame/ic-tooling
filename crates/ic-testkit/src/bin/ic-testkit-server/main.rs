@@ -1,4 +1,7 @@
 //! Explicit simulator setup, offline admission and command-scoped lifetime.
+
+mod setup;
+
 use std::{
     ffi::OsString,
     fs::{self, DirBuilder, File},
@@ -13,9 +16,6 @@ use std::{
 use clap::{Parser, Subcommand};
 use ic_host_process::{Failure, Input, Ownership, Policy, Report, Stderr, Stream};
 use ic_testkit::server::{self, Limits, PreparedServer, Server, Stopped};
-
-#[path = "ic-testkit-server/setup.rs"]
-mod setup;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 static CANCELLED: AtomicBool = AtomicBool::new(false);
