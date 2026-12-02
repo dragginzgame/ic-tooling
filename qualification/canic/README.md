@@ -12,7 +12,16 @@ edges from Canic Host to the selected local manifests. Every named test must
 report a pass. The capture, lock, graph, supplier hashes and test output remain
 under `target/canic-consumer.*/`.
 
-On Linux the runtime selection passed 54 Host and three CLI tests, published a
+The updated Linux runtime selection passed 53 Host and three CLI tests, Wasm
+publication and symlink refusal. It uses the current observation and stored-fleet
+contracts, retains approval identity and rejects child-slot reassignment. The
+capture at `target/canic-consumer.8o81UKmt/` records Canic HEAD
+`feee737ea92405e1fda60ee6589d0c24d1531135` and source tar SHA-256
+`52095b9116ad3899ea129e60277fa35fabfcb6f43096cefea8dac1656f76300b`.
+The exact-selector refusal passed in `target/canic-selector-refusal.0DTBOpUM/`.
+[#24 — Remove stale Canic host test selectors from consumer qualification](https://github.com/dragginzgame/ic-tooling/issues/24).
+
+The earlier Linux runtime selection passed 54 Host and three CLI tests, published a
 Wasm artifact with its verified digest and permissions, and refused a symlinked
 parent without creating the destination. Canic HEAD was
 `dd44ddcf2ffcc3f8ba693237ea176c3ad14eff18` including local edits, with source

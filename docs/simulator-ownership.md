@@ -74,8 +74,9 @@ on success, or `PocketIC setup failed` with the failed stage, error and evidence
 location when available. The gzip archive stays in the new evidence directory.
 `POCKET_IC_BIN` and upstream server
 search/download are not alternative sources. Tooling qualification selects
-`TESTKIT_SERVER_DIRECTORY`, `TESTKIT_SERVER_ARCHIVE` and `TESTKIT_GZIP` explicitly;
-Scheduling selects `SCHEDULING_SERVER_DIRECTORY`.
+`TESTKIT_SERVER_DIRECTORY`, `TESTKIT_SERVER_ARCHIVE` and `TESTKIT_GZIP` explicitly.
+[Scheduling qualification](../qualification/scheduling/README.md) runs the
+consumer's own server-binary entrypoints.
 
 ## Execution, output and failure
 

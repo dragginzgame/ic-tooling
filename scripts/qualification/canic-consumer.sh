@@ -26,17 +26,17 @@ record_cases=(
   signed::tests::exact_attempt_binding_rejects_changed_authority_argument_network_and_id
   signed::tests::status_authority_must_bind_the_same_request
   signed::tests::observation_authority_cannot_dispatch_effects_after_approval_expiry
-  signed::tests::scoped_observation_rejects_sibling_and_legacy_payloads_before_signing
+  signed::tests::stored_observation_rejects_other_contracts_before_signing
   signed::tests::publication_read_authority_survives_effect_expiry_without_renewing_mutations
   signed::tests::store_readiness_authority_cannot_change_target_or_renew_handover
 )
 config_cases=(
-  config::tests::nested_unknown_fields_refuse_edits_without_changing_config
-  config::tests::concurrent_first_app_initializers_cannot_replace_a_winner
-  config::tests::fleet_initialization_does_not_follow_config_symlinks
-  config::tests::app_and_fleet_initialization_preserve_evidence_and_refuse_conflicts
-  config::tests::app_definition_bounds_apply_to_resolved_fleets_before_publication
-  config::tests::initialization_is_local_bounded_and_preserves_existing_files
+  config::edit::tests::nested_unknown_fields_refuse_edits_without_changing_config
+  config::edit::tests::concurrent_first_app_initializers_cannot_replace_a_winner
+  config::edit::tests::fleet_initialization_does_not_follow_config_symlinks
+  config::edit::tests::app_and_fleet_initialization_preserve_evidence_and_refuse_conflicts
+  config::edit::tests::app_definition_bounds_apply_to_resolved_fleets_before_publication
+  config::edit::tests::initialization_is_local_bounded_and_preserves_existing_files
 )
 tree_cases=(
   starter::tests::concurrent_initializers_publish_one_complete_project
@@ -47,16 +47,15 @@ tree_cases=(
   starter::tests::app_build_refuses_output_aliases_before_creating_a_lock_or_output
 )
 fleet_cases=(
-  fleet_plan::tests::stored_fleet_admits_full_manifests_and_keeps_retained_inline_delivery
+  fleet_plan::tests::stored_fleet_admits_full_manifests_and_rejects_retained_inline_delivery
   fleet_plan::tests::fleet_store_is_an_independent_output_binding_and_debit
   fleet_plan::tests::fleet_upgrade_requires_completion_and_never_reopens_or_substitutes_authority
   fleet_plan::tests::fleet_authority_is_retained_before_outputs_and_replanning_never_renews_it
   fleet_plan::tests::fleet_refuses_unsupported_trees_conflicts_and_tampered_artifacts
   fleet_plan::tests::expired_unsubmitted_fleet_cannot_start_root_or_renew_its_schedule
   fleet_plan::tests::cancellation_retains_evidence_and_permanently_revokes_only_unprepared_work
-  fleet_plan::tests::existing_fleet_approval_keeps_its_original_digest
   fleet_plan::tests::two_child_approval_retains_slot_mapping_and_cancels_only_before_preparation
-  fleet_plan::tests::retained_two_child_approval_preserves_digest_and_rejects_slot_reassignment
+  fleet_plan::tests::two_child_approval_rejects_slot_reassignment
 )
 lock_cases=(
   store::tests::lock::sidecar_preserves_inode_bytes_modes_and_legacy_contention

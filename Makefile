@@ -48,21 +48,8 @@ help:
 	  '  make test-backup-commitments Compare completed Backup byte commitments' \
 	  '  make test-backup-assembly Compare current Backup assembly commitments' \
 	  '  make test-backup-custody Local Backup filesystem and metadata custody (loopback required)' \
-	  '  make test-scheduling-held Focused rewrite held-reply baseline (prepared server)' \
-	  '  make test-scheduling-replacement Rewrite held replies with replacement Testkit' \
-	  '  make test-scheduling-pressure Watchdog/Jobs held pressure with replacement Testkit' \
-	  '  make test-scheduling-pressure-baseline Same selection with released Testkit' \
-	  '  make test-scheduling-lifecycle Compare watchdog/lifecycle on one source capture' \
-	  '  make test-scheduling-executor Compare default Testkit executor/trap behavior' \
-	  '  make test-scheduling-retention Compare retained callbacks and dropped handles' \
-	  '  make test-scheduling-jobs-lifecycle Compare Jobs calendar, upgrade and downtime' \
-	  '  make test-scheduling-jobs-settlement Compare Jobs retry, reconciliation and completion' \
-	  '  make test-scheduling-uncertainty Compare lifetime custody and unresolved upgrades' \
-	  '  make test-scheduling-jobs-boundaries Compare initial deadlines and bounded catch-up' \
-	  '  make test-scheduling-completion-refusal Compare completion, diagnostics and refusal' \
-	  '  make test-scheduling-aggregate Compare the complete Once installed roster' \
-	  '  make test-scheduling-metrics Compare paired metrics feature behavior and observations' \
-	  '  make test-scheduling-consumer Scheduling rewrite source/graph admission and driver checks' \
+	  '  make test-scheduling-consumer Check locked rewrite graphs and host drivers' \
+	  '  make test-scheduling-installed Run Scheduling Once, executor and metrics checks (prepared server)' \
 	  '  make test-canic-consumer Local Canic retained-record admission' \
 	  '  make test-auth-consumer Historical Auth recipe (on hold)' \
 	  '  make test-owned-build  Stage 1 byte/custody/process/protocol and real Wasm acceptance' \
@@ -158,9 +145,12 @@ test-custody: toko-tooling-check
 test-backup-custody: toko-tooling-check
 	bash scripts/qualification/backup-consumer.sh
 
-.PHONY: test-scheduling-consumer
+.PHONY: test-scheduling-consumer test-scheduling-installed
 test-scheduling-consumer: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh
+	bash scripts/qualification/scheduling-consumer.sh admit
+
+test-scheduling-installed: toko-tooling-check
+	bash scripts/qualification/scheduling-consumer.sh installed
 
 .PHONY: test-auth-consumer
 test-auth-consumer: toko-tooling-check
@@ -235,61 +225,6 @@ test-canic-app-build: toko-tooling-check
 .PHONY: test-canic-build-metadata
 test-canic-build-metadata: toko-tooling-check
 	bash scripts/qualification/canic-build.sh metadata
-
-.PHONY: test-scheduling-held
-test-scheduling-held: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh held
-
-.PHONY: test-scheduling-replacement
-test-scheduling-replacement: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh replacement
-
-.PHONY: test-scheduling-pressure test-scheduling-pressure-baseline
-test-scheduling-pressure: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh replacement held-pressure
-
-test-scheduling-pressure-baseline: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh held held-pressure
-
-.PHONY: test-scheduling-lifecycle
-test-scheduling-lifecycle: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison lifecycle
-
-.PHONY: test-scheduling-executor
-test-scheduling-executor: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison executor
-
-.PHONY: test-scheduling-retention
-test-scheduling-retention: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison retention
-
-.PHONY: test-scheduling-jobs-lifecycle
-test-scheduling-jobs-lifecycle: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison jobs-lifecycle
-
-.PHONY: test-scheduling-jobs-settlement
-test-scheduling-jobs-settlement: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison jobs-settlement
-
-.PHONY: test-scheduling-uncertainty
-test-scheduling-uncertainty: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison uncertainty
-
-.PHONY: test-scheduling-jobs-boundaries
-test-scheduling-jobs-boundaries: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison jobs-boundaries
-
-.PHONY: test-scheduling-completion-refusal
-test-scheduling-completion-refusal: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison completion-refusal
-
-.PHONY: test-scheduling-aggregate
-test-scheduling-aggregate: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison aggregate
-
-.PHONY: test-scheduling-metrics
-test-scheduling-metrics: toko-tooling-check
-	bash scripts/qualification/scheduling-consumer.sh comparison metrics-cost
 
 .PHONY: test-testkit-catalog
 .PHONY: test-process test-process-terminal

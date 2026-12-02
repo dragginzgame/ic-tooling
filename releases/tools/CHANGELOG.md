@@ -8,8 +8,20 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ## [0.1.3] - Unreleased
 
+### 🩹 Fixed
+
+- Select current Canic observation, stored-fleet, slot-mapping and config tests
+  while retaining failure on missing exact selectors.
+  [#24 — Remove stale Canic host test selectors from consumer qualification](https://github.com/dragginzgame/ic-tooling/issues/24).
+
 ### 🔧 Changed
 
+- Adopt Toko Tooling 0.47.1 across both workspaces, the installed snapshot
+  and the pinned CI cache action.
+- Qualify Scheduling's locked registry Testkit through its own Once, executor
+  and metrics entrypoints. Remove the predecessor admission, migration patches
+  and comparison commands.
+  [#23 — Retire the historical Scheduling/Testkit comparison matrix](https://github.com/dragginzgame/ic-tooling/issues/23).
 - Honor caller-selected Cargo network mode across archive and consumer qualification, including CI. Declare the Text release group’s workspace alias. [#17](https://github.com/dragginzgame/ic-tooling/issues/17) and [#18](https://github.com/dragginzgame/ic-tooling/issues/18).
 - Use the shared compiler installer for the four CI job selections. [Tooling #15](https://github.com/dragginzgame/ic-tooling/issues/15).
 - Exercise current Canic build and metadata commands directly and retain the

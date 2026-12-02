@@ -29,8 +29,12 @@ See the [workload dispositions](../workloads.md#legacy-capability-disposition).
 
 ## Current dependency adoption
 
-Both workspaces, the installed snapshot and CI select Toko Tooling 0.47.0.
-Linux x86-64 and Apple Silicon are the host selections. The Sign CI job uses
+Both workspaces, the installed snapshot and CI select Toko Tooling 0.47.1.
+Snapshot admission, locked metadata, prepared-tool admission, formatting,
+workflow syntax and setup diagnostic tests passed. The selected executable
+and catalog bytes match 0.47.0. See `target/adopt-toko-0471/`.
+
+The 0.47.0 delivery selected Linux x86-64 and Apple Silicon. The Sign CI job uses
 the shared Make installer and receipt check for ICP CLI 1.9.0. Snapshot
 admission, prepared-tool checks, formatting, locked metadata, CI workflow
 syntax, disposable Linux keyring qualification and the installed Testkit
@@ -44,12 +48,9 @@ The old Canic signer patch refused the read-only capture at
 `target/canic-signer.ljXUCF6o/`. The current Canic source owns its stable ICP
 CLI version admission.
 
-The
-[Platform adoption](../qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption)
-qualifies Protocol 0.3.11 and Types 0.21.6 with Sign, held-reply fixtures and
-the Scheduling replacement drivers. The replacement verifies the captured
-consumer lock directly. The stale selector patch still blocks installed Once
-qualification.
+Protocol 0.3.11 and Types 0.21.6 were qualified with Sign, held-reply fixtures
+and the Scheduling drivers at the recorded adoption checkpoint. See the
+[Platform adoption record](../qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption).
 
 The Linux Sign provider now selects Secret Service 6.0.0. Clippy and disposable
 keyring signing, cancellation and locked refusal passed against the selected
@@ -75,6 +76,23 @@ pipe cases. The packaged tests also passed on native Apple Silicon. Evidence is 
 `target/issue-22/` and `target/build-release.RPczR4OQ/`.
 [#22 — Honor configured child stdout in ic-host-process run_foreground](https://github.com/dragginzgame/ic-tooling/issues/22).
 
+## Canic and Scheduling qualification
+
+Canic's current observation refusal, stored-fleet admission and slot-mapping
+tests replace stale selectors. Six config selectors now use Cargo's current
+`config::edit::tests` path. The captured Canic runtime passed 53 Host and three
+CLI cases, Wasm artifact publication and symlink refusal. A missing exact
+selector failed before execution. Evidence is in `target/issue-23-24/`,
+`target/canic-consumer.8o81UKmt/` and `target/canic-selector-refusal.0DTBOpUM/`.
+[#24 — Remove stale Canic host test selectors from consumer qualification](https://github.com/dragginzgame/ic-tooling/issues/24).
+
+Scheduling now runs the rewrite's Once, executor and metrics entrypoints
+directly. The locked graph and installed runtime passed with registry
+Testkit 0.111.0 and prepared PocketIC 16.0.0. The Once run included held-reply
+pressure, held-upgrade refusal and Jobs recovery. See the
+[Scheduling capture](../../qualification/scheduling/README.md).
+[#23 — Retire the historical Scheduling/Testkit comparison matrix](https://github.com/dragginzgame/ic-tooling/issues/23).
+
 ## PocketIC setup progress
 
 Setup reports download and verification activity on stderr and ends with one
@@ -86,6 +104,10 @@ and failure fixtures, and the managed run regression passed. Evidence is in
 [#19 — Show live progress while preparing PocketIC with ic-testkit-server setup](https://github.com/dragginzgame/ic-tooling/issues/19).
 
 ## Latest delivery
+
+Toko Tooling 0.47.1, the Canic selector fixes and Scheduling comparison
+retirement ship through Git. Package comparison found no public release
+required. See the [delivery receipt](../release-ownership.md#toko-0471-delivery).
 
 Process 0.81.7 shipped with configured foreground stdout. GitHub tag and
 crates.io archive verification passed. See the
@@ -188,7 +210,7 @@ refusals passed against local Artifacts, FS and Process.
 Canic owns its Store tests and filesystem publication code. The
 [Foundation runner](../../qualification/canic/README.md#current-foundation-qualification)
 now verifies local FS/Artifacts dependency edges and exact test outcomes.
-The Linux runtime selection passed 54 Host and three CLI tests plus actual Wasm
+The earlier Linux runtime selection passed 54 Host and three CLI tests plus actual Wasm
 publication and link refusal. The archive selection passed 39 Host cases.
 
 Producer acceptance has no outstanding blocker. Canic's thin Backup adapter and

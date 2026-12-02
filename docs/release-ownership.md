@@ -49,7 +49,7 @@ Its verified first-publication receipt is below.
 
 ## Development, CI and delivery entrypoints
 
-The selected Toko 0.47.0 snapshot supplies common setup, formatting and selection
+The selected Toko 0.47.1 snapshot supplies common setup, formatting and selection
 admission. Consumer-owned product checks remain in the Makefile and qualification
 runners. The current command boundaries are:
 
@@ -83,6 +83,23 @@ Archive runners and sibling qualification scripts inherit Cargo network policy f
 That audit handoff left product versions unchanged. The 2026-11-18 authorized
 delivery selected patches because the packaged sources and development-tool
 requirements differed from their published archives.
+
+### Toko 0.47.1 delivery
+
+Both Cargo workspaces, the managed snapshot and the six CI cache-action
+references select Toko Tooling 0.47.1. The Toko archive matches upstream
+commit `39bf820e4e8ba2417fdf857108232c51fcc1a59c` and the crates.io checksum.
+This Git delivery also includes the verified Canic selector fixes and
+Scheduling comparison retirement.
+
+Package comparison against the pre-delivery checkout and all nine verified
+registry archives found unchanged product file inventories and contents. This
+batch changes the Toko development dependency and associated packaged lock
+record. Build, Sign and Testkit already selected Process 0.81.7 on the
+integration branch. Their published requirements remain compatible with it.
+No public versions advance in this delivery. Evidence is retained under
+`target/deploy-toko-0471/`, `target/adopt-toko-0471/` and
+`target/issue-23-24/`.
 
 ### Process 0.81.7 release
 

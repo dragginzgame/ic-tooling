@@ -1,24 +1,42 @@
-# Scheduling rewrite: current consumer requirements
+# Scheduling rewrite qualification
 
-`make test-scheduling-consumer` snapshots `../ic-scheduling`, including tracked
-edits and non-ignored source. It verifies rewrite ancestry from
-`f382bacac5461ea965e5813b56f15bd4757bf596`, refuses capture drift and admits one
-registry Testkit 0.110.7 shared by the executor and Once drivers. No direct
-PocketIC dependency or historical-source fallback is admitted. Installed modes
-require explicit `TESTKIT_SERVER_CLI` and `SCHEDULING_SERVER_DIRECTORY`; see the
-[product command](../../docs/simulator-ownership.md). Tools are hashed before/after.
+`make test-scheduling-consumer` checks the locked Once and executor host-driver
+graphs and compiles both drivers. It captures the current `../ic-scheduling`
+working tree, including tracked edits and non-ignored new source, verifies the
+captured HEAD descends from rewrite checkpoint
+`f382bacac5461ea965e5813b56f15bd4757bf596` and refuses capture drift. Both
+drivers use the same registry Testkit through the consumer lock. Once enables
+held-reply fixtures. The executor uses the default Testkit dependency graph.
 
-The local replacement adapter switches only the Testkit dependency to this
-checkout's 0.111.0. Both drivers keep their client and held-reply-fixture boundary.
-The captured lock already selects Protocol 0.3.11, Types 0.21.6 and Runtime
-0.23.27. The replacement must preserve existing external identities, including
-the original source and checksum. The old Protocol lock exception is removed.
+Run `make test-scheduling-installed` with an absolute
+`SCHEDULING_POCKET_IC_BIN` path to Scheduling's prepared PocketIC server. The
+runner records the server version and hashes the server and both locks, then
+rechecks those hashes after running the captured Scheduling entrypoints.
 
-`bash scripts/qualification/scheduling-consumer.sh admit-replacement` passed
-source, graph and lock admission and Clippy for both drivers. See the
-[current Platform adoption record](../../docs/qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption).
-The installed Once selector patch no longer applies to the current capture.
-The installed runner refuses that patch before execution.
+| Scheduling entrypoint | Required behavior |
+| --- | --- |
+| `check-once` | Full Once roster, including held-reply pressure, held-upgrade refusal, retained callbacks, watchdog pressure, Jobs recovery, unresolved work, completion and diagnostics. |
+| `check-executor` | Initial and post-await trap handling, completion and invalid or unauthenticated ingress refusal. |
+| `check-metrics` | Paired metrics feature behavior and cost observations. |
+
+The drivers own their simulator instances and assertions. The installed
+entrypoints use Scheduling's supplied binary directly. Testkit supplies the
+client identity and held fixtures from the consumer's lock.
+
+## Current Linux capture
+
+Installed evidence at `target/scheduling-new.uFuJJSYd/` records rewrite HEAD
+`1eded00e1508344e1956d0372fb3482fcc77fa66` and source tar SHA-256
+`e836e82ef2c0682ce3aeb7c1815a2ea323f7ca53673b300234c72839fb295423`.
+The lock selected registry Testkit 0.111.0 and PocketIC client 16.1.0. All
+three installed entrypoints passed with the prepared PocketIC 16.0.0 server.
+The server and both lockfile hashes matched after the run. Graph admission
+and both host-driver checks passed in `target/scheduling-new.xOR1uNHy/`.
+
+## Historical captures
+
+The dated captures below retain their original commands, versions and limits.
+Their comparison entrypoints and migration patches are retired.
 
 ## Earlier runner acceptance — 2026-11-16
 
@@ -54,11 +72,6 @@ managed-server caller with prepared PocketIC 16.1.0 on Linux. Instance deletion
 and tool hashes pass independently. Evidence: `target/scheduling-new.dsY6YyGG/`,
 log `target/debt-scheduling-held.log`. This focused pass does not rerun all owner
 acceptance from Scheduling #2, test other hosts or change the sibling.
-
-## Historical captures
-
-The remaining dated captures retain their original versions, commands and limits.
-They are evidence, not current setup instructions or current blockers.
 
 ## Platform Runtime refresh — 2026-11-16
 
@@ -146,9 +159,9 @@ baseline for replacement work.
 located at `../ic-scheduling`. Their source IDs and results remain historical;
 they do not qualify this rewrite or justify its architecture. The executable
 historical lane, its exclusive patches and Jobs/Timers session helpers are removed
-under [#4](https://github.com/dragginzgame/ic-tooling/issues/4). There is no supported
-reproduction command or compatibility lane for that source. Current rewrite
-qualification retains its own selectors, patches and explicit prepared tools.
+under [#4](https://github.com/dragginzgame/ic-tooling/issues/4). The rewrite
+qualification at that checkpoint used selectors, patches and explicit prepared
+tools.
 
 ## Initial corrected-source evidence
 
@@ -169,13 +182,11 @@ ownership, bounded catalog/module admission, opaque request identity, exclusive
 release authority and uncertain-effect handling. It is an implementation contract,
 not a claim that the replacement runtime fixtures or all their failure tests exist.
 
-Run `make test-scheduling-held` with `SCHEDULING_POCKET_IC_BIN` set to an
-absolute executable path for a prepared local server. Set `SCHEDULING_TESTKIT_CLI`
-to an absolute executable path for the released 0.106.0 launcher. Both variables
-are required for installed selections; no tool is installed implicitly. Earlier
-runs located these assets through the old checkout's receipt. This recorded run
-uses server 16.1.0; the rewrite's earlier 16.0.0
-observations remain separate.
+The retired `make test-scheduling-held` command used absolute paths for a
+prepared local server and the released 0.106.0 launcher, supplied through
+`SCHEDULING_POCKET_IC_BIN` and `SCHEDULING_TESTKIT_CLI`. Earlier runs located
+these assets through the old checkout's receipt. This recorded run used server
+16.1.0. The rewrite's earlier 16.0.0 observations remain separate.
 
 `held-selection.patch` adds a private `--held-replies` driver selection in the
 export. It preserves Testkit imports and calls only the existing pressure and
@@ -280,7 +291,7 @@ watchdog trap/refusal cases. No broader shared Testkit API was needed.
 
 ## Single-capture watchdog and lifecycle comparison
 
-`make test-scheduling-lifecycle` selects `comparison lifecycle`: capture current
+`make test-scheduling-lifecycle` selected `comparison lifecycle`: capture current
 source once, run released Testkit, apply the replacement patch within that same
 export, then run Testkit 0.107.1. Each run has a separately owned server/instance
 and its own `baseline/` or `replacement/` evidence directory. The runner retains
@@ -309,7 +320,7 @@ source, retained registries and publication state remain unchanged.
 
 ## Default-feature executor comparison
 
-`make test-scheduling-executor` selects `comparison executor` in the same capture
+`make test-scheduling-executor` selected `comparison executor` in the same capture
 and server runner. `executor-endpoint.patch` changes only the qualification
 entrypoint's prepared-server selection to an explicit external endpoint; the
 original synchronous PocketIC client, three lifecycle cases, three admission
@@ -338,7 +349,7 @@ was required; this does not imply native macOS acceptance or production cutover.
 
 ## Retained callback and dropped-handle comparison
 
-`make test-scheduling-retention` selects `comparison retention` through the same
+`make test-scheduling-retention` selected `comparison retention` through the same
 capture/server runner. It calls the current consumer's unchanged `retention::check`
 and checks empty HTTP inventory before deleting the instance. Only the exported
 entrypoint and supplier bindings change; no Scheduling implementation is copied
@@ -365,7 +376,7 @@ or production cutover. The sibling source and product API remain unchanged.
 
 ## Jobs lifecycle and calendar comparison
 
-`make test-scheduling-jobs-lifecycle` selects `comparison jobs-lifecycle` in the
+`make test-scheduling-jobs-lifecycle` selected `comparison jobs-lifecycle` in the
 existing runner. The export calls unchanged `jobs::calendar`, `jobs::check`,
 `jobs::lifecycle` and `jobs::downtime`, checking empty HTTP inventory between
 subjects. It preserves the current consumer's focused retry selector. Neither
@@ -393,7 +404,7 @@ this evidence.
 
 ## Jobs retry, reconciliation and completion comparison
 
-`make test-scheduling-jobs-settlement` selects `comparison jobs-settlement`.
+`make test-scheduling-jobs-settlement` selected `comparison jobs-settlement`.
 It runs the unchanged `jobs_retry::check`, `jobs_retry::recovery` and
 `jobs_completion::check` subjects, with empty HTTP inventory between subjects.
 The export retains the consumer's newly added unresolved/lifetime selectors.
@@ -422,7 +433,7 @@ native macOS, aggregate-suite acceptance and production cutover remain separate.
 
 ## Lifetime custody and unresolved upgrade comparison
 
-`make test-scheduling-uncertainty` selects `comparison uncertainty`. The exported
+`make test-scheduling-uncertainty` selected `comparison uncertainty`. The exported
 entrypoint runs unchanged `lifetimes::check` and `jobs_unresolved::check`, with
 empty HTTP inventory between subjects. The consumer's current diagnostics
 selector remains intact. No consumer policy or implementation moves into Tooling.
@@ -449,7 +460,7 @@ aggregate suite, native macOS or production migration.
 
 ## Jobs deadline, progress and catch-up boundaries
 
-`make test-scheduling-jobs-boundaries` selects `comparison jobs-boundaries` in
+`make test-scheduling-jobs-boundaries` selected `comparison jobs-boundaries` in
 the existing runner. It calls unchanged `jobs_initial::check` for recurring and
 one-shot work, `jobs_boundaries::check`, `jobs_boundaries::ahead` and
 `jobs_catch_up::check`, checking empty HTTP inventory between subjects.
@@ -481,7 +492,7 @@ migration acceptance, nor do they refresh prior subjects against this capture.
 
 ## Completion cadence, diagnostics and delivery refusal
 
-`make test-scheduling-completion-refusal` selects `comparison completion-refusal`.
+`make test-scheduling-completion-refusal` selected `comparison completion-refusal`.
 It runs unchanged `after_completion::check`, `metrics::check` and `refusal::check`,
 with empty HTTP inventory between subjects. These are Scheduling-owned assertions;
 no diagnostics or scheduler product policy is added to Testkit.
@@ -513,7 +524,7 @@ native macOS and production migration remain separate gates.
 
 ## Complete Once aggregate comparison
 
-`make test-scheduling-aggregate` selects `comparison aggregate`. Its entrypoint
+`make test-scheduling-aggregate` selected `comparison aggregate`. Its entrypoint
 adapter selects the external server then falls through to the original complete
 Once roster, without changing assertions, ordering or consumer cleanup. This
 includes the six inline lifecycle/authentication cases, every subject in that
@@ -550,7 +561,7 @@ missing files clearly. Missing-launcher refusal is recorded in
 
 ## Paired metrics-feature comparison
 
-`make test-scheduling-metrics` selects `comparison metrics-cost`. Each supplier
+`make test-scheduling-metrics` selected `comparison metrics-cost`. Each supplier
 run builds the existing `metrics-probe` with metrics disabled and enabled in
 separate Cargo invocations, retaining both Wasm files before the next build.
 The original `metrics_cost::check` assertions run against an externally owned

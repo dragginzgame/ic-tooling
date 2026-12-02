@@ -1,6 +1,6 @@
 # IC Tooling
 
-The development and qualification workspaces select Toko Tooling 0.47.0.
+The development and qualification workspaces select Toko Tooling 0.47.1.
 Testkit 0.110.7 shipped with Toko Tooling 0.46.10. See the
 [release receipt](docs/release-ownership.md#testkit-01107-release).
 
@@ -147,9 +147,6 @@ with the original PocketIC type boundary, an owned bounded reply catalog and Was
 generation. `make test-testkit-catalog` checks admission and module validity;
 `make test-testkit-module` checks installed behavior on an externally owned server.
 `make test-testkit-control` checks exclusive release and identity/progress refusals.
-`make test-scheduling-replacement` qualifies a current Scheduling export against
-local Testkit 0.107.4; the current sibling selects registry 0.107.3. The
-adapter changes only the supplier dependency, preserving its migrated fixture calls.
 
 The optional [managed server capability](docs/testkit-server.md) is implemented
 for explicit pinned-archive preparation, offline checks and bounded server
@@ -167,29 +164,6 @@ for setup/check/run, replacing the private qualification caller. Build locally w
 `TESTKIT_SERVER_CLI` path and prepared server directory. The guide documents Toko
 installation of the published executable; consumer migration remains separate.
 Ordinary checks download nothing.
-`make test-scheduling-pressure` selects watchdog admission/pressure and Jobs
-pressure; `make test-scheduling-pressure-baseline` uses the released supplier.
-`make test-scheduling-lifecycle` compares released and replacement suppliers on
-one capture for watchdog traps/owner commands, refusal backoff and upgrade cases.
-`make test-scheduling-executor` compares the synchronous executor trap/admission
-cases and checks that its default Testkit graph excludes fixture dependencies.
-`make test-scheduling-retention` compares retained callback custody and settlement
-after public handles are dropped, using both suppliers on one source capture.
-`make test-scheduling-jobs-lifecycle` compares calendar results, owner precedence,
-upgrade reconstruction and downtime behavior on one current capture.
-`make test-scheduling-jobs-settlement` compares retry budgets, explicit
-reconciliation and completion-relative scheduling with both suppliers.
-`make test-scheduling-uncertainty` compares transient lifetime custody and
-unresolved-work reconstruction across actual upgrades.
-`make test-scheduling-jobs-boundaries` compares initial and one-shot deadlines,
-schedule/progress boundaries and bounded catch-up, including paused upgrades.
-`make test-scheduling-completion-refusal` compares completion cadence, diagnostics
-and low-cycle delivery refusal against the rewrite at its canonical path.
-`make test-scheduling-aggregate` compares the complete Once installed roster,
-including control/dispatch cost observations. Installed selections require explicit
-`SCHEDULING_SERVER_DIRECTORY` and an absolute `TESTKIT_SERVER_CLI` executable path.
-`make test-scheduling-metrics` compares the existing metrics-disabled/enabled
-probe with both Testkit suppliers, retaining exact Wasm bytes and observations.
 
 The [release ownership map](docs/release-ownership.md) declares foundation, build,
 HTTP, Process, Text, tools, Cargo metadata and Testkit groups. [Changelogs](CHANGELOG.md) live under `releases/`;
@@ -203,13 +177,11 @@ The [first-slice contract](docs/build-owned-artifact.md) defines acceptance and
 The [filesystem contract](docs/filesystem-custody.md) defines Stage 2. Run
 `make test-custody` for its focused tests and `make test-backup-custody` for the
 [local Backup migration](qualification/backup/README.md) in an isolated export.
-`make test-scheduling-consumer` admits the rewrite now at `../ic-scheduling`,
-its retained Testkit dependency graph, and focused host-driver compilation.
-See [current requirements](qualification/scheduling/README.md); this does not
-claim installed-runtime or replacement Testkit acceptance.
-`make test-scheduling-held` selects two installed held-reply scenarios with the
-released supplier and an explicitly prepared server. The [Testkit contract](docs/testkit-held-replies.md)
-records the shared implementation and its independent acceptance evidence.
+Use `make test-scheduling-consumer` to check the Scheduling rewrite's locked
+Testkit graph and host drivers. Use `make test-scheduling-installed` with an
+absolute `SCHEDULING_POCKET_IC_BIN` path to run Scheduling's Once, executor and
+metrics checks from the captured rewrite. See
+[Scheduling qualification](qualification/scheduling/README.md).
 The frozen `make test-auth-consumer` recipe reproduces historical [Auth's pinned package admission](qualification/auth/README.md)
 and checks exact archives on native and Wasm targets.
 
