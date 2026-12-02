@@ -146,6 +146,11 @@ and failure fixtures, and the managed run regression passed. Evidence is in
 
 ## Latest delivery
 
+Toko Tooling 0.47.3 and Testkit 0.111.1 shipped, with the metadata and
+Scheduling qualification fixes. The Linux archive passed and the registry
+readback matched. See the
+[release receipt](../release-ownership.md#toko-0473-and-testkit-01111-delivery).
+
 The Canic, Query and Scheduling cutovers and the Auth and Backup fixture
 retirements ship through Git. See the
 [delivery receipt](../release-ownership.md#consumer-qualification-hard-cut).

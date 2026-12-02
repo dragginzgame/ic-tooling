@@ -84,6 +84,22 @@ That audit handoff left product versions unchanged. The 2026-11-18 authorized
 delivery selected patches because the packaged sources and development-tool
 requirements differed from their published archives.
 
+### Toko 0.47.3 and Testkit 0.111.1 delivery
+
+[`b176dbf`](https://github.com/dragginzgame/ic-tooling/commit/b176dbf6d51331537d3fa9e496d0daafa4f08281)
+adopted Toko Tooling 0.47.3 and shipped Testkit 0.111.1. The managed snapshot
+and both workspaces select the verified Toko archive. The six cache action
+references select `5944f79a6b461cb01ae2aa3fbc227dbb05467ba3`.
+The qualification fixes for issues #30 and #31 delivered through Git.
+
+Linux archive qualification passed the packaged CLI setup and cleanup,
+installed held-reply and managed-server expiry checks. The
+`testkit-v0.111.1` tag resolves to the release commit. The published
+crate is byte-identical to the clean release preflight and its crates.io
+index SHA-256 is `5136072e13e97e9a2f0e8625bbb4d7c7974c809c7f3e70ec765c4bffb05638c9`. Evidence is in
+`target/library-release.UqfrzScj/`, `target/deploy-toko-0473/` and
+`target/adopt-toko-0473/`.
+
 ### Consumer qualification hard cut
 
 The fixes for [#25](https://github.com/dragginzgame/ic-tooling/issues/25),
