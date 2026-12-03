@@ -1,8 +1,10 @@
 # IC Tooling
 
 This repository adopts the installed [Toko Tooling baseline](TOKO-TOOLING.md).
-Read it, [README.md](README.md), [the current design](docs/DESIGN.md) and
-[the current handoff](docs/status/current.md) before work.
+Read it and [the current handoff](docs/status/current.md) before work. Use the
+[design index by tool family](docs/DESIGN.md#implementation-contracts) to read
+the design sections and contracts affected by the task. The [workspace README](README.md)
+introduces the tool families and development commands.
 
 - The maintainer accepted revision 2 of `docs/DESIGN.md` on 2026-11-15 and
   authorized restarting implementation. It replaces the preservation-first
@@ -18,9 +20,10 @@ Read it, [README.md](README.md), [the current design](docs/DESIGN.md) and
   Use the exact historical source identities in `docs/status/current.md` for
   read-only predecessor research; do not guess a sibling path or restore old
   architecture to satisfy obsolete commands. Preserve unrelated pending work.
-- The current handoff owns stage completion and historical migration evidence.
-  Every increment must name its concrete caller obligation or removed mechanism
-  and focused acceptance evidence.
+- The current handoff summarizes stage status and links to owner records for
+  completed qualification, release and migration evidence. Every increment must
+  name its concrete caller obligation or removed mechanism and focused acceptance
+  evidence.
 - The existing holds on Tooling-owned Auth, Storage, Observability and Wire
   migration work remain in force. They do not declare those repositories globally
   frozen or override their own maintainer-authorized work. Preserve completed
@@ -48,8 +51,7 @@ Read it, [README.md](README.md), [the current design](docs/DESIGN.md) and
   bounded bodies, with Reqwest/TLS policy in callers. Keep HTTP outside Build and
   portable bytes. Text owns presentation primitives, not output policy. Process
   owns execution/bounded observation; caller decoding and terminal policy stay local.
-- Read the affected contracts linked from [the current handoff](docs/status/current.md).
-  Keep archive qualification and release editing outside Build. Testkit preserves
+- Keep archive qualification and release editing outside Build. Testkit preserves
   original PocketIC types and bounded owned reply fixtures. Package or test counts
   do not establish migration; source-bound qualification stays with its owner.
 - Release ownership is declared in `ci/cargo-release-groups.json`; group ledgers

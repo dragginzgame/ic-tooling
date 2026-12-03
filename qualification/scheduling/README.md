@@ -32,6 +32,12 @@ three installed entrypoints passed with the prepared PocketIC 16.0.0 server.
 The server and both lockfile hashes matched after the run. Graph admission
 and both host-driver checks passed in `target/scheduling-new.xOR1uNHy/`.
 
+Later shallow captures passed graph admission and installed Once, executor and
+metrics checks in `target/scheduling-new.qukziWIN/` and
+`target/scheduling-new.Up1XErSB/`. Both captures matched the shallow source
+used for the [metadata editor qualification](../../docs/cargo-metadata.md#local-use-and-installation-boundary)
+byte for byte.
+
 ## Historical captures
 
 The dated captures below retain their original commands, versions and limits.

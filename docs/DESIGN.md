@@ -26,19 +26,21 @@ This is a standalone replacement design. It does not depend on access to the in-
 
 ## Implementation contracts
 
-Read the affected owner's contract before changing its implementation. These
-elaborate the accepted design; current work and blockers stay in the handoff.
+Use the rows for the affected families. Each row links to the applicable
+design section and the implementation contract. Current work and blockers stay
+in the [handoff](status/current.md).
 
-| Owner | Contract |
-| --- | --- |
-| Build | [Owned builds](build-owned-artifact.md) |
-| Cargo metadata command | [Release candidate rendering](cargo-metadata.md) |
-| Artifacts | [Producer commitments](byte-commitments.md) |
-| FS | [Preparation](directory-preparation.md), [publication](directory-publication.md), [locks](sidecar-locks.md), [custody](filesystem-custody.md) |
-| HTTP / Text | [Bounded bodies](http-body.md), [presentation](text-presentation.md) |
-| Process | [Execution](process-execution.md), [handoff/reaping](process-handoff.md) |
-| Sign integration | [External keyring signing](sign-only-integration.md), outside generic Process and the core byte/build/simulator graphs |
-| Testkit | [Held replies](testkit-held-replies.md), [managed server](testkit-server.md), [server command](simulator-ownership.md) |
+| Family | Design section | Implementation contracts |
+| --- | --- | --- |
+| Foundation | [Byte admission](#byte-admission), [Filesystem custody](#filesystem-custody) | [Producer commitments](byte-commitments.md), [custody](filesystem-custody.md), [preparation](directory-preparation.md), [publication](directory-publication.md), [locks](sidecar-locks.md) |
+| Build | [Build operation](#build-operation) | [Owned builds](build-owned-artifact.md) |
+| Process | [Process session](#process-session) | [Execution](process-execution.md), [handoff and reaping](process-handoff.md) |
+| HTTP | [Peripheral responsibilities](#reevaluate-peripheral-responsibilities) | [Bounded bodies](http-body.md) |
+| Text | [Peripheral responsibilities](#reevaluate-peripheral-responsibilities) | [Presentation](text-presentation.md) |
+| Sign | [Target ownership model](#target-ownership-model), [Process session](#process-session) | [External keyring signing](sign-only-integration.md) |
+| Testkit | [Simulator session](#simulator-session) | [Held replies](testkit-held-replies.md), [managed server](testkit-server.md), [server command](simulator-ownership.md) |
+| Cargo metadata | [Peripheral responsibilities](#reevaluate-peripheral-responsibilities) | [Release candidate rendering](cargo-metadata.md) |
+| Private tools | [Peripheral responsibilities](#reevaluate-peripheral-responsibilities) | [Release and qualification ownership](release-ownership.md#development-ci-and-delivery-entrypoints), [current-source snapshots](qualification/local-sources.md) |
 
 # Why the first plan produced a transplant
 

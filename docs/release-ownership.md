@@ -105,9 +105,15 @@ and both workspaces select the verified Toko archive. The six cache action
 references select `5944f79a6b461cb01ae2aa3fbc227dbb05467ba3`.
 The qualification fixes for issues #30 and #31 delivered through Git.
 
+Snapshot admission, locked metadata, prepared-tool admission, formatting,
+workflow syntax and setup diagnostics passed. The selected executable, catalog
+and cache action bytes matched Toko 0.47.2.
+
 Linux archive qualification passed the packaged CLI setup and cleanup,
-installed held-reply and managed-server expiry checks. The
-`testkit-v0.111.1` tag resolves to the release commit. The published
+installed held-reply and managed-server expiry checks. The extracted CLI from
+`target/issues-30-32/` included its ordinary `setup` module and passed the
+setup progress, status and refusal fixture. The `testkit-v0.111.1` tag resolves
+to the release commit. The published
 crate is byte-identical to the clean release preflight and its crates.io
 index SHA-256 is `5136072e13e97e9a2f0e8625bbb4d7c7974c809c7f3e70ec765c4bffb05638c9`. Evidence is in
 `target/library-release.UqfrzScj/`, `target/deploy-toko-0473/` and
@@ -128,6 +134,13 @@ match the verified Toko 0.47.1 delivery after excluding Git provenance. The
 batch needs no public version or registry upload. Packaging and final checks
 are recorded in `target/deploy-hard-cut-25-29/`. Focused Linux runtime and
 consumer evidence is in `target/issues-25-29/`.
+
+The captured Canic Process run passed 21 Host and 44 CLI cases with the local
+Process package in `target/canic-consumer.UvrJ5AFw/`. The Query capture
+`target/query-consumer.K09OSA9Z/` selected local Text, preserved the external
+lock and passed 22 presentation and topology cases. Scheduling's own editor
+setup and both group transactions passed alongside Toko's coordinated and
+multi-lock fixtures in `target/cargo-metadata-consumer.gj134Ocw/`.
 
 ### Toko 0.47.1 delivery
 
@@ -158,7 +171,7 @@ The GitHub tag `process-v0.81.7` resolves to the release commit.
 The crates.io archive matches the clean release archive and registry index.
 The SHA-256 is `92393f64a4b627e2365e9f5a32bfab21738465a4a704206613a085f215265414`.
 Evidence is in `target/deploy-process-0817/` and
-`target/build-release.RPczR4OQ/`.
+`target/build-release.RPczR4OQ/`. Linux source checks are in `target/issue-22/`.
 
 ### Process 0.81.6 release
 
@@ -172,7 +185,8 @@ The GitHub tag `process-v0.81.6` resolves to the release commit.
 The crates.io archive matches the clean release archive and registry index.
 The SHA-256 is `729e56f93d892a7de9e5acfb9dd2477d73b96cbf63ae634196bd48da7ca1d1c3`.
 Evidence is in `target/deploy-process-0816/` and
-`target/build-release.frdJ9FDq/`.
+`target/build-release.frdJ9FDq/`. Source and cross-Clippy logs are in
+`target/issue-21/`.
 
 ### Toko 0.47.0 release
 
@@ -188,6 +202,15 @@ drivers passed against local Testkit 0.111.0. Both registry downloads matched
 their qualified archives and the crates.io index checksums.
 Evidence is in `target/deploy-toko-0470/`. Native Apple Silicon validation
 runs asynchronously.
+
+Local tool adoption and signer qualification evidence is retained in
+`target/adopt-toko-0470/` and `target/sign-keyring.jNMmhCnI/`. The Sign
+fixture refused ICP CLI 1.7.0. The older Canic signer patch refused the
+read-only capture at `fab34358b50bc9039db3f5661e4f63ffdd82633d` in
+`target/canic-signer.ljXUCF6o/`. Canic owns stable ICP CLI version admission.
+The Linux Secret Service 6.0.0 provider passed Clippy and disposable signing,
+cancellation and locked refusal. The Linux test dependency retained Secret
+Service 5.2.0 through Keyring. See `target/ss.9zsVPp/target/sign-keyring.YAvAcGGk/`.
 
 The signer-provider jobs on `ab89df2` both installed and verified the catalog's
 ICP CLI 1.9.0, then passed the disposable credential-provider checks with
@@ -228,6 +251,11 @@ expiry fixture. Scheduling's current host drivers passed against local Testkit
 with SHA-256 `5463264da5b8f41e3074e337f995348e08e2d450a380538cd6d75e7e96925167`.
 Evidence is in `target/deploy-testkit-01107/`. Hosted macOS validation runs
 asynchronously.
+
+Linux source qualification passed Clippy, a fresh pinned download, setup
+progress and failure fixtures, and the managed-run regression
+(`target/issue-19/`).
+[#19 — Show live progress while preparing PocketIC with ic-testkit-server setup](https://github.com/dragginzgame/ic-tooling/issues/19).
 
 ### Toko 0.46.8 release
 

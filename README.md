@@ -35,8 +35,9 @@ Use `make help` to select a focused check. The dependency list reports workspace
 package versions and release groups. To list the separate qualification
 workspace, run `make deps-list DEPENDENCY_MANIFEST=qualification/Cargo.toml`.
 
-Read [AGENTS.md](AGENTS.md), [design revision 2](docs/DESIGN.md) and the
-[current handoff](docs/status/current.md) before implementation. Current consumer
+Before implementation, read [AGENTS.md](AGENTS.md) and the
+[current handoff](docs/status/current.md). Use the [design index](docs/DESIGN.md#implementation-contracts)
+for the affected tool families. Current consumer
 checks use [read-only sibling captures](docs/qualification/local-sources.md).
 The [workload register](docs/workloads.md) records migration scope and historical
 source identities.

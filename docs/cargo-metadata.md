@@ -110,6 +110,11 @@ its own pinned editor. The runner records both identities and hashes.
 Scheduling's setup can access the registry on a cold cache. The fixtures perform
 no delivery effects.
 
+The 0.1.4 workspace executable passed Toko's coordinated and multi-lock cases.
+The runner rejected wrong and unusable executables. The shallow Scheduling
+capture passed both group transactions with its separately identified and hashed
+0.1.0 editor. Evidence is in `target/cargo-metadata-consumer.yi15r6ax/`.
+
 For example, `group-manifest` accepts a selection file containing:
 
 ```json

@@ -10,6 +10,9 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 📚 Documentation
 
+- Consolidate the active handoff and link the applicable design and contracts
+  by tool family. Keep completed acceptance evidence with its owners.
+  [#34 — Consolidate the current handoff and scope the required design reading](https://github.com/dragginzgame/ic-tooling/issues/34).
 - List current package families in the README and put group ownership and
   the next release procedure ahead of the historical receipts.
   [#33 — Make release ownership easy to find from the workspace README](https://github.com/dragginzgame/ic-tooling/issues/33).
