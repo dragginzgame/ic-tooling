@@ -8,6 +8,12 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ## [0.1.3] - Unreleased
 
+### 📚 Documentation
+
+- List current package families in the README and put group ownership and
+  the next release procedure ahead of the historical receipts.
+  [#33 — Make release ownership easy to find from the workspace README](https://github.com/dragginzgame/ic-tooling/issues/33).
+
 ### 🩹 Fixed
 
 - Qualify the current workspace metadata editor through Toko's actual

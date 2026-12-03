@@ -1,88 +1,101 @@
-# Replacement release ownership
+# Release ownership
 
-The maintainer approved group ledgers on 2026-11-15. The executable ownership map
-is [ci/cargo-release-groups.json](../ci/cargo-release-groups.json); package manifests
-remain the version authority. [CHANGELOG.md](../CHANGELOG.md) is navigation only.
-The initial map did not change package versions or publication settings; Testkit
-now has its own group as its requirements-driven implementation begins.
+## Release groups
 
-| Group | Contract and reason for separate release |
-| --- | --- |
-| foundation | Byte admission and held filesystem custody share the existing 0.80 development line and capture/publication contracts. Build and the qualification executable consume them; they remain coordinated in this slice. |
-| build | Cargo execution and owned Wasm capture have distinct consumer migrations from storage/byte operations. A presentation or HTTP change must not force a Build version change. |
-| cargo-metadata | Installable read-only release metadata rendering serves Toko transactions; its command protocol and publication are independent of Build and the private external-lock checker. |
-| http | Complete response-body admission depends on Reqwest and has its own native consumer requirements. It stays outside Build and portable byte graphs. |
-| text | Pure escaping and table layout serve Query and DB independently of HTTP, process execution and filesystem authority. |
-| process | Native child/group execution and bounded communication serve Build and foreground tools without Cargo, IC or observation policy. |
-| sign | Existing native-keyring signing, protocol admission and cancellable external exchange serve Canic's Backup adapter. Platform/keyring dependencies stay outside generic Process, Build, portable bytes and Testkit. |
-| testkit | Shared PocketIC client identity, bounded generated fixtures and exclusive held-reply control serve test drivers independently of Build and product runtimes. |
-| tools | The external-lock executable has its own command contract. Its ledger also owns maintained repository qualification/setup workflows; these scripts are not executable library features or runtime dependencies. |
+Each group owns its packages and changelog. The
+[release-group catalog](../ci/cargo-release-groups.json) defines membership and
+Cargo manifests define versions. Use `make deps-list` to see the current
+selection. The [root changelog](../CHANGELOG.md) indexes the group ledgers.
 
-All product packages belong to exactly one group. `qualification/owned-wasm-probe`
-is a private fixture in the independent qualification workspace, not a product group.
-The server CLI belongs to Testkit's package and group; the private prototype is removed.
-The Testkit group owns an actual admitted package, not a future simulator wrapper.
-Frozen Wire work and absent packages receive no group. Root dependency aliases list only actual member usage; the policy's
-alias rosters reflect those declarations without adding display-only dependencies.
+| Group and ledger | Packages | Responsibility |
+| --- | --- | --- |
+| [foundation](../releases/foundation/CHANGELOG.md) | `ic-host-artifacts`, `ic-host-fs` | Bounded byte admission and held filesystem custody. |
+| [build](../releases/build/CHANGELOG.md) | `ic-build` | Cargo execution and owned Wasm capture. |
+| [process](../releases/process/CHANGELOG.md) | `ic-host-process` | Native execution, bounded observation and child cleanup. |
+| [http](../releases/http/CHANGELOG.md) | `ic-host-http` | Complete bounded HTTP bodies. Callers own Reqwest selection, requests and TLS. |
+| [text](../releases/text/CHANGELOG.md) | `ic-host-text` | Pure escaping and table layouts. |
+| [sign](../releases/sign/CHANGELOG.md) | `ic-host-sign` | Sign-only admission and the optional native keyring provider, `ic-sign`. |
+| [testkit](../releases/testkit/CHANGELOG.md) | `ic-testkit` | Original PocketIC client types, bounded held-reply fixtures, managed servers and the optional `ic-testkit-server` CLI. |
+| [cargo-metadata](../releases/cargo-metadata/CHANGELOG.md) | `ic-cargo-metadata` | Bounded manifest and lockfile rendering. Toko owns the release transaction. |
+| [tools](../releases/tools/CHANGELOG.md) | `ic-cargo-qualification` | Private external-lock admission and maintained repository setup and qualification workflows. |
 
-Pending headings describe unpublished development history or future candidates;
-admitted libraries have dated release entries. Breaking
-consumer migrations are explicit in the affected ledgers. Registry availability,
-version reconciliation and release admission remain required before publication.
-Existing development version increments were preserved by this organizational work.
+The product packages publish to crates.io. The private `tools` group ships
+through Git and its package has `publish = false`. The Wasm probe lives in the
+separate [qualification workspace](../qualification/Cargo.toml) as a fixture.
 
-Earlier Stage 1–2 notes are retained verbatim in
-[history](../releases/history.md), explicitly labelled unpublished. They are not
-retroactively assigned to individual groups. Later pending notes now live with
-their owners; detailed test results remain in the existing qualification records.
+## Next release
 
-`make deps-list` reports product ownership. Add
-`DEPENDENCY_MANIFEST=qualification/Cargo.toml` to include qualification packages.
-No release/publication entrypoint is introduced by this change; future release tooling must require an
-explicit group selection. Product library manifests permit only `crates-io`;
-the private qualification executable retains `publish = false`. The admitted
-libraries are published; publication permission in a manifest is not delivery.
-
-The new Sign package's Process 0.81.0 dependency, complete status admission,
-registry archive gate and real-provider native-host acceptance are qualified.
-Its verified first-publication receipt is below.
+1. **Select the affected groups.** Compare the candidate package payloads and
+   dependency requirements with the verified releases. For an authorized
+   publication, reconcile the selected versions and group changelogs with
+   crates.io and verify ownership, version availability and tag availability.
+   Git-only changes go through repository delivery.
+2. **Qualify the selected candidates.** Use the archive gate below and retain its
+   source identity, archive hashes, completion evidence and logs. Reuse matching
+   evidence for unchanged inputs. Hosted CI runs asynchronously unless branch
+   protection or a named qualification requires waiting. Resolve or explicitly
+   disposition known relevant failures.
+3. **Deliver from clean final source.** Use the manual Cargo publication path.
+   Review the final archives against the qualified inputs and publish selected
+   crates with `cargo publish` in dependency order. For example, if both
+   Foundation packages ship, publish Artifacts before FS. If Build also ships,
+   verify its Foundation and Process suppliers in the registry before publishing
+   Build. Associate each release tag with the exact release commit.
+4. **Verify delivery and record it.** Check the GitHub commit and tags, then
+   compare fresh registry archives and index checksums with the uploaded bytes.
+   Record source, versions and verification in [release history](#release-history).
+   If delivery stops partway, inspect the recorded attempt and GitHub and registry
+   state before retrying. Preserve original evidence and published versions.
+   Production consumer adoption remains a separate owner-side workflow.
 
 ## Development, CI and delivery entrypoints
 
-The selected Toko 0.47.3 snapshot supplies common setup, formatting and selection
-admission. Consumer-owned product checks remain in the Makefile and qualification
-runners. The current command boundaries are:
+Use `make install-tools` for explicit common-tool preparation, `make tools-check`
+to admit prepared tools, and `make check` for the root dependency selection and
+installed snapshot. Use `make help` for focused product checks. Cargo commands
+inherit the caller's network policy. Use `CARGO_NET_OFFLINE=true` to request
+offline execution.
 
-| Trigger and entrypoint | Owner, selected inputs and guarantee |
-| --- | --- |
-| Explicit setup: `make install-tools` | Shared installers prepare the pinned common catalogs. Prepare Rust/system prerequisites first; setup is separate from read-only admission. |
-| Tool use: `make tools-check` | Shared offline checkers admit prepared tool bytes and native fingerprints without installation. |
-| Snapshot adoption/use: `make check`; `PATH="$PWD/.tools/host/bin:$PATH" perl vendor/toko-tooling/scripts/dev/tooling-lock.pl qualification` | Shared selection checker admits each workspace's pins and lock selection; root `make check` also admits installed snapshot bytes. This is not product or publication acceptance. |
-| Changed source: focused targets from `make help` | Product owners select the affected package, features, runtime and refusal guarantees; use its linked implementation contract. |
-| Changed tooling: `make check`, `make tools-check`, `make fmt-check`, workflow validation | Consumer wiring admits the selected snapshot, actual Make callers, formatting inputs and CI syntax. Reuse unchanged helper/action evidence; generic tooling regressions stay upstream. |
-| Push/PR: `build-release-candidate.yml` repository and secrets jobs | Consumer CI admits snapshot/formatting and setup failure handling, then scans history once with redacted output. |
-| Push/PR: that workflow's native, libraries and signer-provider jobs | Consumer CI qualifies product archives, installed simulator fixtures and disposable native keyring behavior on Linux x86-64 and Apple Silicon. See [budgets and retained failure evidence](qualification/ci-setup.md). |
-| Selected release: `make test-build-release-candidate` or `make test-library-release-candidate RELEASE_GROUPS="…"` | Consumer runners admit captured source, extracted archives, selected dependency graphs, tests/docs and required prepared tools. Build's current runner checks all four core packages; library selection reaches leaf package/feature commands. |
-| Authorized publication: canonical `cargo publish`, source-bound tags and registry readback | Delivery admits clean final source, archive identity and destination, uploads in supplier order and compares fresh registry bytes. Reuse qualified unchanged product evidence; record changed provenance explicitly. |
-| Failed publication: inspect the selected `.git/release-state/` attempt and remote/registry state | Delivery resolves uncertain effects before retrying. Preserve original intent, status and archives; published versions/tags are immutable. |
+For **Foundation, Process or Build**, run `make test-build-release-candidate`.
+The retained gate qualifies all four core package archives and by default
+captures current Canic for its filesystem qualification, which includes real
+Wasm publication and link refusal. The
+[CI workflow](../.github/workflows/build-release-candidate.yml) selects
+`BUILD_RELEASE_CONSUMER=none` on hosted runners and runs native archive checks.
 
-No local release/publication engine or shared release adapter is enabled. The
-existing manual delivery path uses the archive gates and canonical Cargo command;
-it does not provide automatic cross-stage proof reuse. The full four-package Build
-gate is the retained fallback cost for a core release. A future shared-adapter
-cutover must qualify selected dispatch, changed-input rejection and failed-phase
-recovery before replacing that gate. The grouped-projection/timing improvements
-in Toko 0.45.0 do not establish a measured deployment speed-up in this repository.
-Hosted CI remains asynchronous under maintainer direction.
+For **HTTP, Text, Cargo metadata, Testkit or Sign**, pass the selected group names
+explicitly to the library gate. This command selects HTTP and Text.
 
-The local 2026-11-18 hygiene/adoption batch is recorded in the
-[audit report](reports/audits/2026/11/18/code-hygiene-and-tt-adoption/01/report.md).
-Ordinary Makefile Cargo commands keep their lock constraint and may retrieve
-locked dependencies; set `CARGO_NET_OFFLINE=true` for explicit offline execution.
-Archive runners and sibling qualification scripts inherit Cargo network policy from the caller.
-That audit handoff left product versions unchanged. The 2026-11-18 authorized
-delivery selected patches because the packaged sources and development-tool
-requirements differed from their published archives.
+```sh
+make test-library-release-candidate RELEASE_GROUPS="http text"
+```
+
+Testkit needs absolute paths in `TESTKIT_SERVER_CLI`,
+`TESTKIT_SERVER_DIRECTORY`, `TESTKIT_SERVER_ARCHIVE` and `TESTKIT_GZIP`. See the
+[server CLI preparation](simulator-ownership.md#installation-and-explicit-preparation)
+and [CI setup](../.github/workflows/build-release-candidate.yml) for how to retain
+the pinned archive during setup. Sign needs an absolute prepared ICP CLI 1.9.0
+or newer executable in `SIGNER_TEST_ICP`. The gate runs a disposable keyring
+check.
+
+The [CI workflow](../.github/workflows/build-release-candidate.yml) admits the
+repository, runs a single history secret scan, and qualifies native archives
+and signer providers on Linux x86-64 and Apple Silicon. See
+[CI budgets and retained failure evidence](qualification/ci-setup.md).
+
+## Release history
+
+The records below describe the sources, commands and hosts selected for each
+delivery. See the [initial independent library publication](#initial-independent-library-publication)
+and [first production cutover](#first-production-cutover-scope) for the first
+replacement releases. [Unpublished development checkpoints](../releases/history.md)
+preserve the earlier Stage 1–2 notes.
+
+The maintainer approved independent group ledgers on 2026-11-15. The
+[2026-11-18 hygiene and adoption audit](reports/audits/2026/11/18/code-hygiene-and-tt-adoption/01/report.md)
+records checks from the local batch. The authorized delivery selected product
+patches where packaged source or development-tool requirements differed from
+the published archives.
 
 ### Toko 0.47.3 and Testkit 0.111.1 delivery
 
@@ -534,9 +547,9 @@ updates are preserved separately from the delivered Toko selection and restored
 uncommitted. Recovery copies live under `.git/release-state/toko-0.45.0/`.
 The adoption's hosted CI runs asynchronously after the `main` push.
 
-## Independent library publication
+### Independent library publication
 
-### Signing cohort — Process 0.81.0 first
+#### Signing cohort — Process 0.81.0 first
 
 The maintainer authorized deployment on 2026-11-17 from `main`, selecting Process
 0.81.0, Build 0.87.4, Testkit 0.110.0 and initial Sign 0.1.0. Process's finite owned
@@ -612,7 +625,7 @@ This is a release disposition, not a permanent independent-core hold.
 Evidence and bounded recovery state live in `target/deploy-sign/` and
 `.git/release-state/sign-0.1.0/`. Other published groups are unchanged.
 
-### Testkit 0.109.0 delivery
+#### Testkit 0.109.0 delivery
 
 The maintainer authorized deployment on 2026-11-17 from this checkout's `main`.
 [IC Tooling #11 — Support bounded clock progression with held Testkit replies](https://github.com/dragginzgame/ic-tooling/issues/11)
@@ -649,7 +662,7 @@ recovery locks remain under `target/deploy-clock/`; unrelated lock updates are
 restored with Testkit 0.109.0 and remain uncommitted. Post-push review of the
 controller, uncertainty boundary and installed callers found no further defect.
 
-### Process 0.80.5 and Testkit 0.108.1 delivery
+#### Process 0.80.5 and Testkit 0.108.1 delivery
 
 The maintainer authorized deployment on 2026-11-17 from this checkout's `main`.
 Moving inline tests and the private fixture constructor changes both package
@@ -692,7 +705,7 @@ Toko installed the registry Testkit 0.108.1 CLI in release profile. Its version,
 offline prepared-tool receipt and prepared-server admission checks pass; the
 selected executable and verification output are retained in the same evidence root.
 
-### Foundation 0.80.3, Process 0.80.4 and Testkit 0.108.0 delivery
+#### Foundation 0.80.3, Process 0.80.4 and Testkit 0.108.0 delivery
 
 The maintainer authorized deployment on 2026-11-17 from this checkout's `main`
 to `origin/main` and crates.io. Foundation's module layout changes affect its
@@ -750,7 +763,7 @@ Pre-existing Clap/Nix lock updates are restored as uncommitted working changes
 after delivery, with the released member versions preserved; they are not part
 of the release commit or its qualification claim.
 
-### Process 0.80.3 and Cargo metadata 0.1.0 delivery
+#### Process 0.80.3 and Cargo metadata 0.1.0 delivery
 
 The maintainer authorized libproc adoption and deployment with Tooling #8's fix.
 The selected publishable groups are Process 0.80.3 and Cargo metadata 0.1.0,
@@ -800,7 +813,7 @@ refusals. Updating a supplier selection does not claim a new Canic migration;
 its earlier source-bound evidence remains historical. The archive gate now runs
 Clippy before its expensive runtime checks.
 
-### Testkit 0.107.4 publication
+#### Testkit 0.107.4 publication
 
 Published on 2026-11-16 from `67ac61f89a7311e278027bee3078de7e24a0a241`.
 `main` and annotated tag `testkit-v0.107.4` were pushed atomically and verified.
@@ -854,7 +867,7 @@ at `a00f69718564c323ac96812c6986a82c8a872533` passed on Linux and both native ma
 architectures. Every library lane passed actual setup, CLI cleanup and packaged
 library acceptance; the Build-stack lanes also passed. Tooling #10 is closed.
 
-### Testkit 0.107.3 publication
+#### Testkit 0.107.3 publication
 
 Published on 2026-11-16 from `3c3fd63a6c16f4f1c38eef7984d211791022ba37`.
 `main` and annotated tag `testkit-v0.107.3` were pushed atomically to the canonical
@@ -899,7 +912,7 @@ changing its value; ShellCheck and Actionlint pass on final wiring. Snapshot,
 metadata and formatting admission pass with Toko 0.44.11. Evidence is retained
 under `target/deploy-testkit/`; registry publication and readback are recorded above.
 
-### Initial independent library publication
+#### Initial independent library publication
 
 The maintainer authorized HTTP 0.80.0, Text 0.77.2 and Testkit 0.107.1 publication
 after preparation and the Platform/Toko adoption. All three were published on
@@ -931,7 +944,7 @@ under the maintainer's direction; the earlier matrix is not represented as new
 Protocol qualification. Publication logs, registry records, archives and provenance
 checks remain under `target/publication-libraries-2026-11-16/`.
 
-## Independent library readiness
+### Independent library readiness
 
 The initial preparation request selected HTTP, Text and Testkit independently;
 the later publication authorization and receipts are recorded above. Preparation
@@ -1014,9 +1027,9 @@ The refreshed Testkit publication dry run passes with verification enabled;
 its archive exactly matches the final qualified archive. These readiness checks
 performed no uploads; subsequent authorized publication is recorded above.
 
-## First production cutover scope
+### First production cutover scope
 
-### Foundation 0.80.2 follow-up
+#### Foundation 0.80.2 follow-up
 
 The maintainer authorized publication of foundation 0.80.2 on 2026-11-16,
 excluding Backup migration. Artifacts and FS remain one coordinated group;
@@ -1057,7 +1070,7 @@ Publication logs, downloaded archives, source/provenance checks and Linux CI
 evidence remain under `target/publication-foundation-0.80.2/`. Backup was not
 modified or migrated; the maintainer owns that next step.
 
-### Initial four-crate publication
+#### Initial four-crate publication
 
 The maintainer selected first production adoption as the next milestone, ahead
 of completing every legacy workload. The initial publication on 2026-11-16 consists
@@ -1099,7 +1112,7 @@ they are not dependencies of this first stack. The private qualification executa
 do not block this scoped build release. Publication is complete; consumer
 cutover remains separate. No sibling source or deployment was changed.
 
-## Candidate qualification and delivery boundary
+### Candidate qualification and delivery boundary
 
 The first four-crate stack passed readiness before publication. [Run 43841772100](https://github.com/dragginzgame/ic-tooling/actions/runs/43841772100)
 passed at `6541ba0d53bb4d99fc358fbed5850f0f5cc2df8b` on
