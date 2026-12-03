@@ -46,6 +46,6 @@ with warning-denied Clippy/Rustdoc, formatting and snapshot admission. Logs:
 `target/sidecar-lock-tests.log` and `target/sidecar-lock-check.log`. Current Canic
 Store/configuration lock migration now passes a 39-case combined comparison with
 both suppliers, including released-helper interoperability and original inode,
-mode and byte preservation. See [scoped evidence](../qualification/canic/README.md#store-and-configuration-sidecar-locks).
+mode and byte preservation. See [scoped evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md#store-and-configuration-sidecar-locks).
 Earlier publication comparisons retain their original lock supplier; native macOS
 and production migration remain open.

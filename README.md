@@ -17,7 +17,7 @@ PocketIC test support for Internet Computer projects.
 
 See [release ownership](docs/release-ownership.md) for package owners and the next
 release procedure, [group changelogs](CHANGELOG.md) for changes, and
-[release history](docs/release-ownership.md#release-history) for publication
+[release history](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#release-history) for publication
 receipts and completed cutovers.
 
 ## Development

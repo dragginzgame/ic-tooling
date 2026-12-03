@@ -4,7 +4,7 @@ Status: implemented independently in unpublished Process 0.80.2 after checkpoint
 `607ff8a`. Fourteen Process tests (six handoff), 19 Build tests, Clippy and Rustdoc
 pass on Linux. Current Canic 0.214.0 replacement viewer qualification also passes,
 including reaping after observer drop; native macOS remains unqualified. Evidence is in
-[the execution contract](process-execution.md#remaining-desktop-opener-boundary).
+[the execution contract](process-execution.md#desktop-opener-boundary-before-process-0802).
 
 ## Required outcome and ownership
 

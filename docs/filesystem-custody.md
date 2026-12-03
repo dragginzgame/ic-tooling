@@ -87,7 +87,7 @@ macOS artifact logs confirm all six new cases and the original source identity,
 completing the native producer qualification required by
 [#2 — Support publication of original retained files after reopen](https://github.com/dragginzgame/ic-tooling/issues/2).
 Backup migration and current-consumer qualification remain separate work.
-Foundation 0.80.2 is now published; [release receipts](release-ownership.md#foundation-0802-follow-up)
+Foundation 0.80.2 is now published; [release receipts](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#foundation-0802-follow-up)
 record final versioned native acceptance and verified registry bytes.
 
 [Explicit directory preparation](directory-preparation.md) extends this owner

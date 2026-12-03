@@ -2,13 +2,13 @@
 
 Published Testkit 0.109.0 adds [bounded manual clock progression](#bounded-manual-clock-progression)
 through the exclusive controller. Its new `ControlError` variants require
-exhaustive callers to update their matches. See the [release receipt](release-ownership.md#testkit-01090-delivery).
+exhaustive callers to update their matches. See the [release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#testkit-01090-delivery).
 
 Earlier Testkit 0.108.0 selects Protocol `>=0.3.2, <0.4.0`. That release
 changes the public `CompileError::Encoding` payload to Protocol
 0.3's type identity; callers naming it must align their dependency. The HTTP
 encoder source and Types selection are unchanged. See the current
-[adoption evidence](qualification/platform-adoption.md#local-protocol-032-adoption).
+[adoption evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/qualification/platform-adoption.md#local-protocol-032-adoption).
 
 Earlier Testkit 0.107.4 selected Protocol `>=0.2.7, <0.3.0`.
 The [compatibility correction](qualification/testkit-types-compatibility.md)
@@ -22,7 +22,7 @@ captures with both suppliers. Current and historical evidence is separated in
 [Scheduling qualification](../qualification/scheduling/README.md).
 Other consumer migrations remain open. Package native
 acceptance and the later Protocol migration's local checks are distinguished in
-the [release receipts](release-ownership.md#independent-library-publication). This
+the [release receipts](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#independent-library-publication). This
 defines the acceptance contract. The active rewrite is now `../ic-scheduling`.
 Its source selection and focused baseline live in
 [Scheduling qualification](../qualification/scheduling/README.md). Earlier
@@ -49,7 +49,7 @@ PocketIC retains its separate [client/server constraint](testkit-server.md#pocke
 The compatible Protocol requirement now starts at 0.2.7, with only `http-request`.
 This removes the exact-patch conflict from Tooling #9 without adding an adapter;
 the encoder source is unchanged. Fresh package and installed-fixture evidence is
-recorded in the [release receipt](release-ownership.md#testkit-01074-publication).
+recorded in the [release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#testkit-01074-publication).
 
 ### Earlier published Protocol 0.2.6 selection
 
@@ -59,7 +59,7 @@ management-snapshot features remain disabled. Six fixture unit tests, all-featur
 Clippy and graph admission pass. The [adoption record](qualification/platform-adoption.md)
 binds the verified archive and focused evidence, retaining earlier installed
 acceptance for the unchanged encoder. This update is published in Testkit 0.107.3;
-the [release receipt](release-ownership.md#testkit-01073-publication) adds fresh
+the [release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#testkit-01073-publication) adds fresh
 archive acceptance and verified registry provenance.
 
 ### Earlier Protocol 0.2.5 dependency refresh
@@ -430,7 +430,7 @@ controller refusing `pending`, `release` and further clock changes with
 and use its caller-owned teardown. A completed operation alone clears that state.
 As with existing release cancellation, refusal is not remote rollback or cleanup.
 New public `ControlError` variants require Testkit 0.109.0 for exhaustive matches.
-Publication status is recorded in the [release receipt](release-ownership.md#testkit-01090-delivery).
+Publication status is recorded in the [release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#testkit-01090-delivery).
 
 Focused acceptance uses `make test-testkit-control` within an explicitly owned
 server session. The new installed case verifies the 31-second continuation,
@@ -450,5 +450,5 @@ reports five deleted instances. Logs and tool/server evidence are retained under
 `installed/instances-after.json` and `installed-runtime/`). The initial boundary
 probes remain there too; only the final wired run qualifies the final source.
 The later release archive gate and publication admission are recorded in the
-[release receipt](release-ownership.md#testkit-01090-delivery). No new macOS or
+[release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#testkit-01090-delivery). No new macOS or
 Canic execution is claimed by these focused checks.

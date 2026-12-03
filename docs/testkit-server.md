@@ -1,6 +1,6 @@
 # Explicit prepared simulator and server ownership
 
-Published in Testkit 0.107.3; [release and registry evidence](release-ownership.md#testkit-01073-publication)
+Published in Testkit 0.107.3; [release and registry evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#testkit-01073-publication)
 records the verified archive and the additional release-time installed checks.
 
 Published Testkit 0.107.4 adds the optional `cli` feature and installable

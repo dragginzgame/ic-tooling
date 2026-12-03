@@ -8,7 +8,7 @@ are explicitly cloneable and no longer `Copy`; Debug omits input contents.
 The [Sign contract and focused evidence](sign-only-integration.md) separate this
 process prerequisite from authenticated update/status signing. Sign 0.1.0 and
 its disposable real-provider acceptance are delivered on Linux and both macOS
-architectures; see the [cohort receipt](release-ownership.md#signing-cohort--process-0810-first).
+architectures; see the [cohort receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#signing-cohort--process-0810-first).
 Consumer adoption remains with its owner.
 
 The earlier `ic-host-process` 0.80.2 release on 2026-11-16 starts the [handoff design](process-handoff.md).
@@ -17,7 +17,7 @@ described below; earlier evidence predates that correction. The following 0.80.1
 by Build, with current Canic artifact/metadata, foreground-client and signer
 version/principal capture qualification. The four-crate release candidate now
 passes native Linux and both macOS architectures, including Darwin cleanup and
-foreground-terminal tests; see [release evidence](release-ownership.md#candidate-qualification-and-delivery-boundary).
+foreground-terminal tests; see [release evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#candidate-qualification-and-delivery-boundary).
 Native macOS qualification of the broader Canic consumer flows remains open.
 
 Darwin can return `EPERM` for a group containing only zombies: its
@@ -158,7 +158,7 @@ also cover redirected stderr, exact newline bytes, nonzero exit and reaping on
 observer failure. Linux source and extracted archive tests passed. Apple
 Silicon all-target Clippy passed by cross-compilation. The packaged tests
 also passed on native Apple Silicon. See the
-[release receipt](release-ownership.md#process-0816-release).
+[release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#process-0816-release).
 [#21 — Support interactive child stderr capture with inherited foreground input](https://github.com/dragginzgame/ic-tooling/issues/21).
 
 Process 0.81.7 preserves the caller's configured stdout destination, so Canic
@@ -276,7 +276,7 @@ and complete Report remain available on refusal. The product Process API did not
 need to grow. The fixture exercises argument custody and unchanged decoding,
 exact/over bounds, nonzero/invalid replies, single invocation and real PTY input.
 Source identity and Linux evidence are recorded in the
-[Canic qualification](../qualification/canic/README.md#foreground-client-migration).
+[Canic qualification](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md#foreground-client-migration).
 This does not migrate Canic's group-capture signer checks or qualify macOS.
 
 ## Process 0.80.1: signer capture

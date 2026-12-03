@@ -48,7 +48,7 @@ tests, warning-denied Clippy/Rustdoc, formatting and snapshot admission pass.
 Linux execution and native macOS execution are separate evidence.
 Current Canic starter/fleet adapters now pass the same 16 exact tests with both
 suppliers, plus warning-denied Clippy and dependency admission. See the
-[source-bound evidence](../qualification/canic/README.md#starter-and-fleet-directory-publication).
+[source-bound evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md#starter-and-fleet-directory-publication).
 This qualifies the namespace transition; tree creation/writing and consumer
 recovery decisions still use their retained protocols. Production migration and
 native macOS acceptance remain open.
@@ -59,7 +59,7 @@ allocation in its export. A private, bounded naming loop uses the existing
 publication, removing the later staging-path reopen. This requires no additional
 public API or generic allocation policy. The 41 paired consumer cases and two
 replacement-only collision/identity cases pass on the source recorded in the
-[Canic recipe](../qualification/canic/README.md#held-staging-allocation).
+[Canic recipe](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md#held-staging-allocation).
 Starter member writers now prepare parents relative to the held staging directory
 and publish through the returned leaf. Fleet staging similarly retains prepared
 root/child handles for member writes. Content verification still uses paths;

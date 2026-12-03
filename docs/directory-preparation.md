@@ -42,13 +42,13 @@ Independent acceptance covers invalid later names before effects, permissions,
 symlink/file refusal, preserved partial creation, held-root rename, leaf custody,
 and child/parent sync failures. Current Canic artifact-output qualification now
 passes, as do six configuration comparisons with the original lock protocol; see
-[scoped evidence](../qualification/canic/README.md#held-parent-artifact-publication).
+[scoped evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md#held-parent-artifact-publication).
 Other Canic writers and native macOS execution remain separate gates.
 
 Current Canic Store/plan preparation now passes a 41-case composed comparison.
 Store locks through the prepared directory; plan publication retains that directory
 for both member writes. Existing modes, private creation, traversal/link refusal,
-record bounds and serialization order remain checked. See [consumer evidence](../qualification/canic/README.md#store-and-plan-directory-preparation).
+record bounds and serialization order remain checked. See [consumer evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md#store-and-plan-directory-preparation).
 Starter members also use held staging as their preparation root, publishing each
 file directly through the returned leaf. This removes their released parent
 helper and pathname reopening without a new public operation. Staging allocation

@@ -3,7 +3,7 @@
 [Tooling #12](https://github.com/dragginzgame/ic-tooling/issues/12) owns the native
 integration for Canic's Backup adapter. Sign's archive and actual provider
 qualification pass on Linux and native Intel/ARM macOS. Sign 0.1.0 is published;
-see the [verified receipt](release-ownership.md#signing-cohort--process-0810-first).
+see the [verified receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#signing-cohort--process-0810-first).
 Consumer adoption belongs to [Canic #5](https://github.com/dragginzgame/canic/issues/5).
 
 ## Ownership and selected provider

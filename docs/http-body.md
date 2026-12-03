@@ -17,7 +17,7 @@ both native body tests passed. See `target/toko-04518/http-unguarded/check.log`.
 Reqwest's optional browser stream API is a different feature/platform contract;
 there is no current browser or IC HTTP caller admitted by this workload.
 The incompatible version increment is from the observed 0.79.0 supplier.
-Version 0.80.0 is published; [release receipts](release-ownership.md#independent-library-publication)
+Version 0.80.0 is published; [release receipts](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#independent-library-publication)
 record registry provenance and native package acceptance separately from consumer migration.
 
 An available content length above the ceiling refuses before polling the body.

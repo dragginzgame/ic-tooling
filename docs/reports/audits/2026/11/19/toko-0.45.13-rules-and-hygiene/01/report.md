@@ -108,5 +108,5 @@ native macOS, current sibling execution, archive release gates, hosted CI and
 publication were not run. Earlier receipts retain their original source/host
 identities. At the audit handoff product versions were unchanged and maintenance
 notes were pending. Subsequent authorized delivery is recorded in the
-[cohort receipt](../../../../../../../release-ownership.md#toko-04513-ruleshygiene-cohort--2026-11-19);
+[cohort receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#toko-04513-ruleshygiene-cohort--2026-11-19);
 its additional checks do not change this audit's execution scope.

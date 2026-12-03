@@ -10,6 +10,8 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 📚 Documentation
 
+- Keep current release and qualification procedures in the guides and link
+  earlier receipts and source-bound evidence at their recorded revisions.
 - Consolidate the active handoff and link the applicable design and contracts
   by tool family. Keep completed acceptance evidence with its owners.
   [#34 — Consolidate the current handoff and scope the required design reading](https://github.com/dragginzgame/ic-tooling/issues/34).

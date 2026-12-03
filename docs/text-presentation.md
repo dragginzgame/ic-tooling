@@ -22,7 +22,7 @@ No legacy source or test tree is imported. Allocation follows ordinary String/Ve
 semantics; callers bound inputs and output. No memory/performance gain is claimed.
 
 Published 0.77.2 breaks from the observed 0.76.0 line; see
-[release receipts](release-ownership.md#independent-library-publication).
+[release receipts](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#independent-library-publication).
 Other Text callers and operations remain unqualified; this does not retire them.
 
 Current DB’s local console is a second caller of the same two operations. Its

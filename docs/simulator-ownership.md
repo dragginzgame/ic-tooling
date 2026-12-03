@@ -41,7 +41,7 @@ Tooling developers can build the local candidate explicitly with
 `make prepare-testkit-server-cli` and select
 `TESTKIT_SERVER_CLI="$PWD/target/debug/ic-testkit-server"`. This is development
 qualification, not registry installation or permission for consumers to depend on
-a mutable sibling executable. The [release receipt](release-ownership.md#testkit-01074-publication)
+a mutable sibling executable. The [release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#testkit-01074-publication)
 records registry publication and installation evidence separately from development.
 
 With the selected CLI and prepared absolute curl/gzip executables:
@@ -147,7 +147,7 @@ or native macOS evidence.
 
 This preceding development evidence used Protocol 0.2.6. The final published
 0.107.4 with Protocol 0.2.7 passed the complete archive gate separately; see its
-[release receipt](release-ownership.md#testkit-01074-publication).
+[release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#testkit-01074-publication).
 
 The corrected local Testkit 0.107.4 archive is
 `target/issue-10/repackaging/package/ic-testkit-0.107.4.crate`, SHA-256
@@ -172,8 +172,8 @@ those unchanged sources. Default/managed-only/held-only graphs exclude CLI
 dependencies; the CLI graph excludes fixture WAT and Platform dependencies.
 Formatting, baseline admission, ShellCheck and actionlint pass.
 
-The current [Scheduling capture](../qualification/scheduling/README.md#current-runner-acceptance--2026-11-16)
-passes real pressure/held-upgrade checks through the product command. This removes
+The [2026-11-16 Scheduling capture](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/scheduling/README.md#earlier-runner-acceptance--2026-11-16)
+passed real pressure/held-upgrade checks through the product command. This removed
 the private launcher package without moving the consumer's client or assertions.
 At that checkpoint, Toko installer `--describe` accepted the package/bin/features
 selection, while registry installation, publication and native macOS acceptance

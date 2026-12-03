@@ -3,15 +3,14 @@
 ## Active work
 
 - Producer acceptance has no outstanding blocker. Private Tools 0.1.3 remains
-  pending and its workflow changes ship through Git. Check Git status before
-  delivery or recovery. The working tree may contain unrelated Cargo.lock edits.
+  pending and its workflow changes ship through Git.
 - Canic owns its Backup signer adapter and installed acceptance.
   [Canic #5 — Backup signer integration](https://github.com/dragginzgame/canic/issues/5)
   tracks that work. Backup adoption remains user-owned. Canic also owns its
   Platform adoption and same-receiver Testkit clock progression.
-- Use the next Platform dependency update to evaluate Protocol 0.3.12. The
-  [qualified Testkit release](../release-ownership.md#toko-0473-and-testkit-01111-delivery)
-  retains Protocol 0.3.11. Scheduling's own lock selects Testkit 0.111.0 for
+- The [workspace lock](../release-ownership.md#workspace-lock-and-documentation-refresh)
+  selects Platform 0.35.2 and Protocol 0.3.12. The published Testkit 0.111.1
+  archive retains Protocol 0.3.11. Scheduling's own lock selects Testkit 0.111.0 for
   [rewrite qualification](../../qualification/scheduling/README.md).
 - Require a demonstrated current caller obligation before expanding the
   product. A shared snapshot-set or cache needs a current unfrozen owner
@@ -46,12 +45,12 @@ observations are at `cd9f453ee66565a4feeea10e034f3dd5cb9d61e3` under
   determine its obligations. Earlier comparisons are historical.
 - Canic owns its tests and publication code. Use the captured
   [Foundation](../../qualification/canic/README.md#current-foundation-qualification),
-  [Build and metadata](../../qualification/canic/README.md#current-build-and-metadata)
+  [Build and metadata](../../qualification/canic/README.md#current-build-metadata-and-presentation-checks)
   and [Process](../../qualification/canic/README.md#current-process-qualification)
   checks for their respective caller boundaries.
 - Both workspaces, the installed snapshot and CI select [Toko Tooling 0.47.5](../release-ownership.md#toko-tooling-0475-adoption).
-  [Release receipts](../release-ownership.md#release-history) hold verified
-  archive and delivery evidence. [Platform adoption](../qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption)
+  [Release receipts](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#release-history) hold verified
+  archive and delivery evidence. [Platform adoption](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption)
   and [CI diagnostics](../qualification/ci-setup.md) hold their qualification
   records. The [prior handoff](https://github.com/dragginzgame/ic-tooling/blob/d154bcba57aeff275e1703f9a325bac2ee172fe5/docs/status/current.md)
   retains the detailed historical checkpoints.

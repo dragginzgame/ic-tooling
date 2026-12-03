@@ -129,5 +129,5 @@ rerun. Their earlier receipts remain evidence for their original source/host
 identities, not new executions in this audit. No runtime owner contract changed
 outside the private CLI parsing surface. No performance improvement is claimed.
 At the audit handoff all changes were uncommitted. Subsequent authorized delivery
-is recorded in the [release receipt](../../../../../../../release-ownership.md#hygiene-cohort--2026-11-18);
+is recorded in the [release receipt](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#hygiene-cohort--2026-11-18);
 its additional checks do not turn this audit's skipped checks into executions.
