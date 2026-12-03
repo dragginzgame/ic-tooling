@@ -83,6 +83,22 @@ repository, runs a single history secret scan, and qualifies native archives
 and signer providers on Linux x86-64 and Apple Silicon. See
 [CI budgets and retained failure evidence](qualification/ci-setup.md).
 
+## Toko Tooling 0.47.5 adoption
+
+Both Cargo workspaces and the installed snapshot select the non-yanked
+[Toko Tooling 0.47.5 archive](https://crates.io/crates/toko-tooling/0.47.5).
+Its source matches the [upstream release commit](https://github.com/dragginzgame/toko-tooling/commit/d7a8a006fe42cac7a38a65724d550affb909b93d).
+The CI cache-action references select that commit and its action bytes match
+0.47.3. The exporter updated the installed baseline and the two LOC scripts.
+
+Snapshot and prepared-tool admission, locked metadata for both workspaces,
+workflow linting and `toko-cloc --docs` passed. Comparison with the nine
+checksum-verified crates.io archives found identical product files, excluding
+generated Git provenance. Normalized manifests and locks differ only in Toko's
+development pin and the compatible Process selections for Build and Sign already
+present on main. This adoption ships through Git. Evidence is in
+`target/adopt-latest-toko/`.
+
 ## Release history
 
 The records below describe the sources, commands and hosts selected for each

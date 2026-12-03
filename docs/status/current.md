@@ -49,7 +49,7 @@ observations are at `cd9f453ee66565a4feeea10e034f3dd5cb9d61e3` under
   [Build and metadata](../../qualification/canic/README.md#current-build-and-metadata)
   and [Process](../../qualification/canic/README.md#current-process-qualification)
   checks for their respective caller boundaries.
-- Both workspaces, the installed snapshot and CI select Toko Tooling 0.47.3.
+- Both workspaces, the installed snapshot and CI select [Toko Tooling 0.47.5](../release-ownership.md#toko-tooling-0475-adoption).
   [Release receipts](../release-ownership.md#release-history) hold verified
   archive and delivery evidence. [Platform adoption](../qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption)
   and [CI diagnostics](../qualification/ci-setup.md) hold their qualification

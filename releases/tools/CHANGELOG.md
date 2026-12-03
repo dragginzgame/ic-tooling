@@ -36,6 +36,8 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 🔧 Changed
 
+- Adopt Toko Tooling 0.47.5 in both workspaces, the managed snapshot and CI.
+  The installed LOC reporter can rank tracked Markdown files.
 - Adopt Toko Tooling 0.47.3 in both workspaces, the installed snapshot and CI.
 - Run Canic's current Process checks and retire the injected fixtures and old
   migration paths.
