@@ -89,12 +89,14 @@ from local implementation evidence.
 
 ## Preparation and use
 
-Enable `managed-server` in the consumer's Testkit dependency. Preparation is an
-explicit setup step; ordinary tests only call `PreparedServer::check`. The example
-prints the current host's URL and archive hash:
+For executable setup and managed command execution, use the
+[server CLI guide](simulator-ownership.md#installation-and-explicit-preparation).
+For library-owned preparation, enable `managed-server`. Ordinary tests use
+`PreparedServer::check` against explicitly prepared assets. From this workspace,
+the example prints the current host's URL and archive hash.
 
 ```sh
-cargo run -p ic-testkit --features managed-server --example prepare_server -- --asset
+cargo run --locked -p ic-testkit --features managed-server --example prepare_server -- --asset
 ```
 
 For Linux x86-64, an explicit download and offline preparation can be run as below.
@@ -108,7 +110,7 @@ mkdir -p target/prepared-pocketic
 curl --fail --location --max-time 120 --max-filesize 67108864 \
   --output target/pocket-ic.gz \
   https://github.com/dfinity/pocketic/releases/download/16.1.0/pocket-ic-x86_64-linux.gz
-cargo run -p ic-testkit --features managed-server --example prepare_server -- \
+cargo run --locked -p ic-testkit --features managed-server --example prepare_server -- \
   target/pocket-ic.gz target/prepared-pocketic /usr/bin/gzip
 ```
 
@@ -116,7 +118,7 @@ The caller chooses limits and owns the runtime. Startup and stop are synchronous
 do them outside latency-sensitive runtime workers. The complete
 [`Server` lifecycle example](../crates/ic-testkit/src/server/mod.rs) lives with
 its API documentation and is compiled by
-`cargo test -p ic-testkit --features managed-server --doc`. The guide links to
+`cargo test --locked -p ic-testkit --features managed-server --doc`. The guide links to
 that checked source instead of maintaining another copy.
 
 `Deletion::Attempted` is insufficient for a consumer claiming observed deletion.

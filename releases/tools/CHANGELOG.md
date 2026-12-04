@@ -10,6 +10,8 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 📚 Documentation
 
+- Update Text, Foundation and Sign guidance, lock Testkit preparation examples,
+  and document GitHub-first delivery for prepared releases.
 - Clarify active migration scope and predecessor sources. Keep Process and
   Testkit commands in current guides and link retired qualification recipes
   to their original revisions.
@@ -41,6 +43,8 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 🔧 Changed
 
+- Adopt Toko Tooling 0.47.7 in both workspaces, the managed snapshot and CI.
+  Its baseline clarifies deployment of prepared versions.
 - Adopt Toko Tooling 0.47.6 in both workspaces, the managed snapshot and CI.
   The baseline now directs current guides to retire superseded instructions.
 - Adopt Toko Tooling 0.47.5 in both workspaces, the managed snapshot and CI.

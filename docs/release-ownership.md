@@ -35,18 +35,19 @@ separate [qualification workspace](../qualification/Cargo.toml) as a fixture.
    evidence for unchanged inputs. Hosted CI runs asynchronously unless branch
    protection or a named qualification requires waiting. Resolve or explicitly
    disposition known relevant failures.
-3. **Deliver from clean final source.** Use the manual Cargo publication path.
-   Review the final archives against the qualified inputs and publish selected
-   crates with `cargo publish` in dependency order. For example, if both
-   Foundation packages ship, publish Artifacts before FS. If Build also ships,
-   verify its Foundation and Process suppliers in the registry before publishing
-   Build. Associate each release tag with the exact release commit.
-4. **Verify delivery and record it.** Check the GitHub commit and tags, then
-   compare fresh registry archives and index checksums with the uploaded bytes.
+3. **Deliver the prepared version to GitHub.** Push the reviewed release
+   commit and its selected release tags, then verify that the remote refs point
+   to that commit. Use the prepared version throughout delivery.
+4. **Publish eligible selected crates.** Review the final archives against
+   the qualified inputs and use `cargo publish` for the same versions in
+   dependency order. Publish Artifacts before FS when both are selected.
+   Verify the Foundation and Process suppliers in the registry before publishing
+   Build. Compare fresh registry archives and index checksums with the upload.
    Record source, versions and verification in this guide.
    If delivery stops partway, inspect the recorded attempt and GitHub and registry
    state before retrying. Preserve original evidence and published versions.
    Production consumer adoption remains a separate owner-side workflow.
+   See the [Toko delivery contract](https://github.com/dragginzgame/toko-tooling/blob/52f51d71962b98f6fd2e4b01892288ad4a78159b/docs/releases/releases.md#required-workflow).
 
 ## Development, CI and delivery entrypoints
 
@@ -120,18 +121,18 @@ Evidence is in `target/deploy-pending/` and `target/sign-keyring.LFKp4m7t/`.
 
 ## Current workspace qualification
 
-Toko Tooling 0.47.6 is selected in both workspaces, the managed snapshot and
+Toko Tooling 0.47.7 is selected in both workspaces, the managed snapshot and
 CI. Snapshot and prepared-tool admission, formatting and workflow lint passed.
-The workspace also selects Platform 0.35.3. The Platform patch retains the
-previous supplier source and requirements. The additional asynchronous
-dependency updates enter Sign through its keyring test dependencies.
+All nine candidate inventories and product files match the previously
+qualified candidates. The packaged manifests and locks differ only in Toko's
+development selection. This batch uses Git delivery. Comparisons are in
+`target/deploy-toko-0477/`.
 
-All nine candidate inventories and product files match the previous packaged
-candidates. Normalized manifest changes are limited to Toko's development pin.
-Packaged locks additionally change Sign's Platform and keyring test selections.
-Delivery is through Git. Existing registry archives retain their release locks.
-On Linux, all 12 Sign library tests and the disposable keyring checks passed.
-Comparisons and focused qualification logs are in `target/deploy-toko-0476/`.
+The locked Testkit example printed the pinned asset and prepared it from a
+verified archive. The lifecycle doctest and documentation link checks passed.
+
+The [previous Sign qualification](https://github.com/dragginzgame/ic-tooling/blob/ac237229817aca2bf7cde0a04e79bf3088e4c782/docs/release-ownership.md#current-workspace-qualification)
+records Platform 0.35.3, the keyring fixture selections and their Linux checks.
 
 ## Earlier releases
 

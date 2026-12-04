@@ -46,7 +46,7 @@ observations are at `cd9f453ee66565a4feeea10e034f3dd5cb9d61e3` under
   and [Process](../../qualification/canic/README.md#current-process-qualification)
   checks for their respective caller boundaries.
 - Both workspaces, the installed snapshot and CI select
-  [Toko Tooling 0.47.6](https://github.com/dragginzgame/toko-tooling/tree/d6681c993a565b20946e522dc5a32020f6d2e6f0).
+  [Toko Tooling 0.47.7](https://github.com/dragginzgame/toko-tooling/tree/52f51d71962b98f6fd2e4b01892288ad4a78159b).
   [Release receipts](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#release-history) hold verified
   archive and delivery evidence. [Platform adoption](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/qualification/platform-adoption.md#protocol-0311-and-types-0216-adoption)
   and [CI diagnostics](../qualification/ci-setup.md) hold their qualification

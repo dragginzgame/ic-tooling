@@ -1,9 +1,8 @@
-# Stage 2: Backup filesystem custody
+# Held filesystem custody
 
-The initial consumer oracle was Backup `d8955cf1e34f24934027f448ef16ee6841eafbb0`.
-That pinned run is historical; active qualification snapshots current local
-working trees as specified in [source selection](qualification/local-sources.md).
-Original store/payload/capture tests remain in that export, not copied into products.
+`ic-host-fs` owns descriptor-relative access, staging, synchronization and
+publication evidence. Callers own data formats, journal interpretation and
+recovery decisions.
 
 ## Required behavior and selected boundary
 
@@ -68,72 +67,28 @@ through commit; borrowing an original descriptor cannot revoke their authority.
 This is not recovery of a visible-but-unconfirmed destination, which must first
 be reconciled by the consumer.
 
-Reuse decision: extend this rewrite's publication owner with independently
-written admission; reuse its `Directory::open_file`, `FileId`, bounded byte copy
-to a sink, and `Written`/`Sealed` lifecycle. No legacy exports, Backup code or
-recovery framework are imported. This removes the caller's need to recreate a
-retained stage or implement pathname publication syscalls.
+## Directory preparation and retained file removal
 
-Local Linux qualification on 2026-11-16: all 29 FS library tests pass, including
-six new retained-publication cases. They cover drop/reopen and original inode,
-mode and bytes; parent rename; short/excess/mismatched content; invalid names,
-permissions, aliases, links and substituted identities; occupied destinations;
-explicit abort; and file-sync, cleanup and parent-sync failures. FS Clippy
-(`--all-targets -- -D warnings`) and Rustdoc (`-D warnings`) pass. These changes
-were first qualified by [hosted run 43858083308](https://github.com/dragginzgame/ic-tooling/actions/runs/43858083308)
-at `a66eae8d500451aff613fa8819598c2257f4ffb5` also passes the packaged tests,
-Clippy and Rustdoc on Linux, Apple Silicon macOS and Intel macOS. Retained
-macOS artifact logs confirm all six new cases and the original source identity,
-completing the native producer qualification required by
-[#2 — Support publication of original retained files after reopen](https://github.com/dragginzgame/ic-tooling/issues/2).
-Backup migration and current-consumer qualification remain separate work.
-Foundation 0.80.2 is now published; [release receipts](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#foundation-0802-follow-up)
-record final versioned native acceptance and verified registry bytes.
+[Directory preparation](directory-preparation.md) creates explicitly named
+children through a held root and returns the held leaf. Partial effects remain
+visible on failure. File publication leaves parent preparation to its caller.
 
-[Explicit directory preparation](directory-preparation.md) extends this owner
-with held-root traversal and creation of named children. It returns the held leaf
-and retains partial effects on failure; file publication never creates parents
-implicitly. Current Canic artifact-output qualification passes; other writers remain pending.
+`Directory::remove_file(child, expected)` checks the named entry against the
+caller-held file before descriptor-relative unlink. It refuses observed
+replacement and links. The caller owns parent synchronization and excludes
+concurrent namespace writers. Identity admission and unlink are separate
+operations.
 
-## Byte and package ownership
+## Qualification
 
-Build and filesystem publication now share the independently useful byte owner,
-`ic-host-artifacts` 0.80.1: length policy, bounded read/copy and exact SHA-256
-identity. No paths, processes, codecs, HTTP or legacy digest wrapper family enters.
-`ic-host-fs` owns native custody/publication. These replacement lines followed
-registry 0.79.0 observed on 2026-11-15; foundation 0.80.2 is now published.
-Rustix and standard File own native primitives; no legacy subsystem is imported.
+`make test-custody` checks byte admission and disk effects independently,
+including parent rename, create-only races, substituted staging entries,
+partial writes and visible-but-unconfirmed publication. Private test seams
+exercise file-sync, cleanup and parent-sync refusal.
 
-The isolated Backup migration switches its filesystem supplier completely. Its
-initial Stage 2 qualification kept 0.79 byte/digest and HTTP suppliers outside this
-filesystem slice. Later [Backup qualification](../qualification/backup/README.md)
-migrates stream admission and HTTP bodies; legacy digest values/in-memory hashing
-remain explicit. None of those legacy suppliers enters the new filesystem/build
-products. This is not full Backup supplier cutover or archive/host acceptance.
-
-## Acceptance
-
-New tests independently inspect disk effects for parent rename, create-only races,
-foreign stage substitution, partial/short/growing writes, before-publication refusal,
-and visible-but-unconfirmed publication. File-sync and parent-sync failures are
-injected only at the owning private syscall seam; no public mock backend is added.
-Actual Backup store/payload and capture tests qualify retained recovery behavior,
-file/child identity, permissions, exact persisted bytes and cooperative locking.
-Native Linux evidence is distinct from pending native macOS and packaged consumers.
-
-## Jobs recovery-file cleanup
-
-The Stage 3 Scheduling capture migration requires removing an optimizer producer
-only after its independent retained copy is committed. `Directory::remove_file`
-compares the named entry with the caller's still-held file before descriptor-relative
-unlink. It refuses observed replacement or links; it does not synchronize the
-parent implicitly. Publication reuses that same identity/removal owner and retains
-its existing phase-specific parent synchronization. The caller excludes concurrent
-namespace writers; no atomic compare-and-unlink guarantee is added.
-
-Jobs owns optimizer flags, log/producer names, retained `.capture.pending` recovery,
-and when a failed publication may be retried after explicit reconciliation. These
-policies do not enter Build or a generic producer callback API. Capture replaces
-only the selected destination entry and preserves independent complete staging
-bytes if publication fails. Root paths passed to the external optimizer remain
-stable caller-owned inputs during that invocation.
+Use the [Canic Foundation qualification guide](../qualification/canic/README.md#current-foundation-qualification)
+for current capture and test selection. The
+[Backup qualification guide](../qualification/backup/README.md) links the
+recorded consumer runs. The [earlier filesystem record](https://github.com/dragginzgame/ic-tooling/blob/ac237229817aca2bf7cde0a04e79bf3088e4c782/docs/filesystem-custody.md)
+preserves the Stage 2 checkpoint, released Foundation follow-up and the
+historical Jobs recovery example.
