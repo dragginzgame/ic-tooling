@@ -2,6 +2,8 @@ Revision 2 — 15 November 2026. Accepted implementation contract.
 
 The maintainer accepted this revision on 2026-11-15. Current implementation and
 qualification boundaries are recorded in [the handoff](status/current.md).
+Use the handoff for active scope and consumer ownership. The
+original stage plan records restart decisions and historical acceptance gates.
 
 Scope update, 2026-11-16: the maintainer confirmed Profiler is retired. Its
 historical observation imports no longer require a replacement owner or native
@@ -42,29 +44,6 @@ in the [handoff](status/current.md).
 | Cargo metadata | [Peripheral responsibilities](#reevaluate-peripheral-responsibilities) | [Release candidate rendering](cargo-metadata.md) |
 | Private tools | [Peripheral responsibilities](#reevaluate-peripheral-responsibilities) | [Release and qualification ownership](release-ownership.md#development-ci-and-delivery-entrypoints), [current-source snapshots](qualification/local-sources.md) |
 
-# Why the first plan produced a transplant
-
-The previous plan combined “greenfield” with four preservation defaults: keep eight package identities, retain unresolved exports, keep current signatures and import proven primitives with their tests. Those defaults made whole-crate adoption the easiest compliant action. They also made downstream compilation the main evidence of progress.
-
-That was the wrong optimization for this task. Compatibility can validate a migration without demonstrating that the destination architecture is better.
-
-The supplied LOC report shows 11,554 application/library lines and 19,304 test lines across six crates. It establishes scale, not architectural quality or unnecessary-test count. It does not establish a reduction against a matched old baseline. The replacement must earn its design through fewer obligations, clearer ownership and demonstrably removed mechanisms.
-
-| Previous default | Replacement rule |
-| - | - |
-| Preserve eight crates | Derive packaging from completed workflows and dependency isolation |
-| Preserve existing public exports | Start with no admitted public exports; add only requirements-backed capabilities |
-| Keep signatures unless removal is proved safe | Design new signatures; migrate supported callers explicitly |
-| Import a crate, then simplify | Specify behavior, implement a vertical slice, then evaluate narrowly scoped reuse |
-| Copy tests to preserve safety | Extract invariants and independent failure cases; implement tests against the new contract |
-| Treat all current consumers as architectural constraints | Preserve required workload outcomes; allow consumer code and dependency graphs to change |
-| Optimize release orchestration first | Establish the product architecture first; keep development and release tooling subordinate |
-| Passing old tests demonstrates progress | Passing new acceptance tests plus a recorded structural improvement demonstrates progress |
-
-Unknown exports stay in the old release, not automatically in the new system. An unresolved *required workload* blocks its migration; it does not justify importing an entire module. Old versions remain available while the replacement is developed.
-
-The old code is neither presumed good nor presumed bad. “Already tested” establishes useful evidence; it does not establish that its abstraction belongs in the new architecture.
-
 # Scope and nonnegotiable outcomes
 
 The product exists to support these workflows. Every included capability must trace to at least one of them.
@@ -84,7 +63,7 @@ Preserve persisted application formats, exact hash inputs, application Wire sche
 
 Required host behavior remains Linux x86-64 and Apple Silicon for launch. Portable code must not acquire native dependencies accidentally. Do not add a PocketIC transport fork, handwritten cryptography, general plugin framework, universal operation executor, lifecycle registry or generic transaction framework.
 
-The first launch scope includes the required behaviors of the previously observed Backup, Scheduling, Canic, Auth, Storage and DB consumers, subject to the maintainer's current hold/freeze directions. Profiler was explicitly retired on 2026-11-16. This is a workload list, not a commitment to reproduce all of their current imports. Resolve the Platform/Query evidence gaps and any additional supported callers during contract freeze. Moving a capability to a different owner requires its own migration; omission from the new tree is not proof that the workload has been retired.
+Use the [workload register](workloads.md) for supported workflows. Any proposed extension needs a demonstrated current caller and an explicit owner.
 
 # Target ownership model
 
@@ -112,8 +91,7 @@ Start with no release-group inheritance. Coordinate packages that exchange tight
 The maintainer confirmed that existing crates.io names may be reused. Prefer an
 existing name when it still describes the selected owner, with an incremented
 version based on the published line. Incompatible 0.x APIs require a new minor;
-keeping the name grants no legacy export or implementation admission. The first
-build owner uses `ic-build` 0.87.1 and remains unpublished during development.
+keeping the name grants no legacy export or implementation admission. Package versions and publication status live in [release ownership](release-ownership.md).
 
 # New operation contracts
 
@@ -236,7 +214,7 @@ Keep snapshot sets, install policy and simulated progression as separate operati
 
 Do not introduce CachedBaseline, StandaloneFixture or pool layers by default. First implement the workflow using session, instance and snapshot-set ownership. Add a wrapper only when two real consumers demonstrate the same invariant that the wrapper can enforce. A tuple of values is not automatically a new public lifecycle type.
 
-Wire remains a narrow adapter: encode once, call once, decode once, with explicit caller and per-direction budgets. Decode refusal after update may follow a committed mutation; the adapter never retries. Upstream reply allocation and transport panic behavior must remain accurately described.
+The [historical Wire design](https://github.com/dragginzgame/ic-tooling/blob/356baf529cf82ae86d25b38c55e5b27ef6fe67d9/docs/DESIGN.md#simulator-session) records its encode, call and decode obligations, including committed effects after decode refusal. Any future Wire work requires its own authorization and current caller evidence.
 
 # Reevaluate peripheral responsibilities
 
@@ -245,16 +223,16 @@ Wire remains a narrow adapter: encode once, call once, decode once, with explici
 | HTTP body reader | Small adapter over the selected upstream client | Required consumer needs complete bounded body semantics; preserve type identity/TLS isolation |
 | Terminal text/tables | Small pure presentation adapter or consumer-local utility | Actual consumers need identical escaping/width/output semantics; no framework |
 | Process sampling/procfs/macOS observation | Outside ProcessSession; no admitted replacement | Profiler is retired by maintainer direction; any future consumer must demonstrate its own measurement contract |
-| Cargo manifest/lock release editor | Development-plane tool, outside the core build-to-artifact operation | Use an admitted released editor initially; transfer to Toko or implement a separately scoped tool only against a specified protocol |
+| Cargo manifest/lock release editor | Development-plane tool, outside the core build-to-artifact operation | [Cargo metadata](cargo-metadata.md) renders candidates for release transactions owned by Toko |
 | Archive and external-lock checks | Qualification capability, not ordinary application-build API | Auth/release consumers still need them; expose a focused separate boundary if public use is required |
 | Generic runner, receipts, release transaction | Selected Toko supplier | Verify its real supported interface; no local fork or assumed future feature |
 | Managed downloads and tool installation | Explicit preparation plane | Authenticated asset/source selection and no implicit install during use |
 | Test support | Local helpers or dedicated private qualification | No public test-support surface merely to preserve old tests |
 | Old aliases, pools, caches, fork transports and historical interfaces | Excluded | A newly approved requirement would need a new design; history is not a requirement |
 
-“Outside the core” is an ownership decision, not authorization to drop an active workload. For example, an Auth external-lock checker must keep working after migration even if it no longer lives in the Build library. Choose its destination and qualify it before switching Auth.
+Keep external-lock admission and archive acceptance in the development plane. Auth and Storage own their package admission.
 
-Reusing the old release editor as an explicitly pinned development executable does not make the old product library part of the new runtime architecture. It is a temporary bootstrap dependency with an owner and removal/retention decision, not a compatibility facade in the replacement.
+Keep the release renderer and archive qualification outside Build. Validate their integration through the owner’s actual transaction or qualification entrypoint.
 
 Dependency selection starts from the admitted operation, target and features. Carry forward neither the entire root manifest nor a pruned copy of its lockfile as a design decision. Cargo generates the replacement graph from chosen requirements; compare it with the baseline to catch unintended drift. Maintain separate locked product and qualification contexts where needed. Reuse upstream libraries for cryptography, capability I/O, parsing, HTTP and simulation where appropriate; minimizing dependency count is subordinate to eliminating duplicate mechanisms.
 
@@ -339,57 +317,12 @@ Source inspection is not execution evidence. Distinguish compile-only, unit, rea
 
 # Implementation sequence and hard gates
 
-The following sequence replaces “Artifacts crate, then FS crate, then Process crate…” as the implementation plan. Every stage produces a usable vertical result, not a collection of imported packages.
-
-## Stage 0 Freeze the requirements and reset the implementation contract
-
-Deliver a workload register with required success/effect/refusal behavior and a migration destination for each supported consumer. Classify every old capability as needed in the new core, needed elsewhere, retired, or unresolved. An unresolved required capability blocks its cutover; other independent slices proceed.
-
-Preserve an identifiable reference snapshot and any useful evidence before a user-directed reset. Do not delete original production code, histories, release receipts or consumer data. The new workspace starts with selected tooling, contracts and tests only. Existing in-progress code receives no privileged status.
-
-**Gate:** no old crate structure is treated as mandatory; every first-slice capability has an owner and observable acceptance contract.
-
-## Stage 1 Prove build to owned artifact
-
-Implement the minimum byte, custody and process operations required to compile one real Wasm target and return an owned captured artifact. Use a private target directory initially. Add zero filesystem/observation/snapshot utilities merely because they existed before.
-
-Exercise cancellation, malformed Cargo output, ambiguous output, sink failure and capture cleanup. Demonstrate that the consumer cannot accidentally consume the ordinary mutable Cargo output after another build.
-
-**Gate:** one real end-to-end flow passes; no entire old crate imported; Build owns lease/select/capture ordering; new API has no independent unchecked success results. Review the module dependency graph and choose initial physical package boundaries before Stage 2.
-
-## Stage 2 Prove durable publication and Backup custody
-
-Extend the Filesystem owner with explicit staging/sealing/commit and required held-directory reads/locks. Migrate the needed Backup flow to the new API in an isolated consumer checkout. Parent creation and destination policy become explicit.
-
-Prove exact bytes, root rename behavior, create-only races, foreign staging replacement, partial write and visible-but-unsynced failure. Preserve Backup's persisted format and original I/O causes where its recovery needs them.
-
-**Gate:** Backup behavior passes using new interfaces; no legacy path-helper family added merely to compile the caller.
-
-## Stage 3 Prove shared build reuse and actual consumers
-
-Add an explicitly leased shared incremental target only if measured workloads justify it. Migrate Scheduling's build workflow to the owned-artifact API and qualify its installed behavior, not just its host helper tests. Handle Auth/Storage package and external-lock needs through the chosen development-plane boundary. Migrate Canic's required host behavior.
-
-**Gate:** each supported caller has a real workflow result; old supplier references are absent from the migrated path; any remaining public extension is justified by a concrete requirement. Cold/private versus warm/shared measurements are reported separately.
-
-## Stage 4 Prove simulator ownership
-
-Implement explicit prepared-server attach/start, instance lifetime and close behavior around upstream PocketIC. Add snapshots only through the DB/Platform acceptance workflow. Add Wire adapter behavior with the committed-update oracle.
-
-**Gate:** no transport fork, pool or baseline convenience layer imported; external servers survive client cleanup; partial effects and upstream limits are accurately exposed; portable dependency isolation passes.
-
-## Stage 5 Resolve leaf and displaced capabilities
-
-Evaluate HTTP/Text reuse individually. Profiler observation and native acceptance are no longer required after its explicit retirement. Finish any required CLI/editor/qualification capability that moved out of the core. Do not merge supplier work into this repository merely because it is easier to edit.
-
-**Gate:** no required workload is silently lost; no unneeded peripheral surface has entered the product; final export/package/release graph is documented.
-
-## Stage 6 Qualify and cut over
-
-Use one product qualification roster through the selected Toko runner. Until focused equivalence is demonstrated, release gates use complete required validation. Package artifacts, remove path overrides and execute actual consumers against the candidate archives. Run Linux x86-64 and native Apple Silicon.
-
-Select new incompatible release lines where API changes require them. Publish dependency-ordered packages through one canonical authority, verify registry readback and only then switch the supported consumer cohort. Explicitly handle partially published cohorts; publication is not atomic.
-
-**Gate:** complete candidate/consumer/host evidence, no old runtime implementation or aliases in the replacement, migration ledger complete and rollback rehearsed.
+The [original stage plan](https://github.com/dragginzgame/ic-tooling/blob/356baf529cf82ae86d25b38c55e5b27ef6fe67d9/docs/DESIGN.md#implementation-sequence-and-hard-gates)
+records the restart sequence and acceptance gates. Use the
+[current handoff](status/current.md) for current implementation and qualification scope.
+The [workload register](workloads.md) identifies the current owners and remaining
+obligations. Use [release ownership](release-ownership.md) for archive, native-host
+and delivery acceptance.
 
 # Compatibility and cutover
 
@@ -399,7 +332,7 @@ Preserve consumer data formats and protocol bytes unless separately versioned. T
 
 During development, old and new may run in separate comparison processes/workspaces. They must not coexist as selectable production implementations inside the replacement. No dual-write or retry-through-legacy fallback.
 
-All replacement packages remain unpublished until packaging and authority are decided. Do not inherit old versions or six release groups simply because files were copied. Incompatible 0.x changes need an incompatible version boundary; new package identities may be appropriate if ownership has materially changed. Registry availability is checked at implementation/release time.
+Publication requires an admitted package and an authorized delivery. Do not inherit old versions or six release groups simply because files were copied. Incompatible 0.x changes need an incompatible version boundary; new package identities may be appropriate if ownership has materially changed. Registry availability is checked at implementation/release time.
 
 Rollback before publication abandons the candidate. After publication, old immutable releases remain available, and consumers can restore the previous qualified cohort where persisted-state compatibility permits. Rollback does not undo external effects or erase published versions.
 
@@ -447,6 +380,6 @@ This revision uses the previously reviewed public Tooling baseline a00369fc29fa8
 
 Verified baseline facts relevant to this redesign: Build exposes separate execution/message/facts results and delegates communication to Host; filesystem publication already distinguishes pre/post-publication errors; Wire already has one encode/call/decode path; native Testkit selects upstream PocketIC; Profiler consumes process observations. Those existing safety facts are obligations to understand, not instructions to reproduce the same APIs.
 
-Sources: [Build execution](https://github.com/dragginzgame/ic-tooling/blob/a00369fc29fa837c6deb022cceb7e09aa447292c/crates/ic-build/src/cargo/execution/invocation.rs), [filesystem publication errors](https://github.com/dragginzgame/ic-tooling/blob/a00369fc29fa837c6deb022cceb7e09aa447292c/crates/ic-host-fs/src/durable/named/mod.rs), [Wire adapter](https://github.com/dragginzgame/ic-tooling/blob/a00369fc29fa837c6deb022cceb7e09aa447292c/crates/ic-testkit-wire/src/lib.rs), [Testkit identity](https://github.com/dragginzgame/ic-tooling/blob/a00369fc29fa837c6deb022cceb7e09aa447292c/crates/ic-testkit/src/lib.rs), [Profiler consumer](https://github.com/dragginzgame/ic-profiler/blob/e4c165b28c4450bfd4fbda6dbc3f9c513b313753/profiler/system/src/host.rs).
+Sources: [Build execution](https://github.com/dragginzgame/ic-tooling-legacy/blob/a00369fc29fa837c6deb022cceb7e09aa447292c/crates/ic-build/src/cargo/execution/invocation.rs), [filesystem publication errors](https://github.com/dragginzgame/ic-tooling-legacy/blob/a00369fc29fa837c6deb022cceb7e09aa447292c/crates/ic-host-fs/src/durable/named/mod.rs), [Wire adapter](https://github.com/dragginzgame/ic-tooling-legacy/blob/a00369fc29fa837c6deb022cceb7e09aa447292c/crates/ic-testkit-wire/src/lib.rs), [Testkit identity](https://github.com/dragginzgame/ic-tooling-legacy/blob/a00369fc29fa837c6deb022cceb7e09aa447292c/crates/ic-testkit/src/lib.rs), [Profiler consumer](https://github.com/dragginzgame/ic-profiler/blob/e4c165b28c4450bfd4fbda6dbc3f9c513b313753/profiler/system/src/host.rs).
 
 The operation interfaces, ownership split, packaging gates and implementation rules were proposed by this revision and subsequently accepted by the maintainer. The source review above is historical evidence, not qualification of later work. See the current handoff for executed acceptance tests and remaining boundaries.

@@ -51,7 +51,7 @@ suppliers, plus warning-denied Clippy and dependency admission. See the
 [source-bound evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md#starter-and-fleet-directory-publication).
 This qualifies the namespace transition; tree creation/writing and consumer
 recovery decisions still use their retained protocols. Production migration and
-native macOS acceptance remain open.
+native macOS acceptance belong to separate qualification.
 
 The composed parent-preparation recipe additionally replaces Canic's staging
 allocation in its export. A private, bounded naming loop uses the existing

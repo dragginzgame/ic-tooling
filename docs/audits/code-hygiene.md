@@ -12,7 +12,7 @@ Review product crates, their tests and commands; review the independent
 `qualification/owned-wasm-probe` workspace separately. Include CI/scripts and
 source-bound qualification interfaces where they select product behavior.
 Treat frozen/historical migration adapters as retained evidence, not current
-consumer implementations. Respect the migration holds in the handoff.
+consumer implementations. Use the handoff for current scope and ownership.
 
 Trace byte admission, held filesystem custody, bounded process observation,
 complete Cargo/HTTP/Sign input admission, original PocketIC type identity and

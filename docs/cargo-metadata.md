@@ -50,10 +50,10 @@ stale/duplicate/bounded input refusal and ambiguous external/local identities.
 This removes the caller's dependency on the old Build CLI feature graph; Toko's
 existing transaction and independent Cargo admission mechanisms remain its own.
 
-Current read-only Scheduling capture: HEAD
+Historical read-only Scheduling capture: HEAD
 `df5d14a482973e427ea79cae022bd38971b39fa7`, tar SHA-256
 `35181357d57eb68d42af60567d795bc08c958930efe99d26c8b56ace8e0376c2`.
-Current Toko capture: HEAD `08d63df7661910554ef72980037f55edd914aba0`, tar SHA-256
+The paired Toko capture used HEAD `08d63df7661910554ef72980037f55edd914aba0`, tar SHA-256
 `8047f6a37f0b2946d42a82ebf651b81ee1648c7e9fbf791c6f92335a2587220f`.
 Both include current tracked edits and non-ignored files, with repeated capture
 agreement. That historical runner verified Scheduling's captured rewrite ancestry

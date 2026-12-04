@@ -1,6 +1,6 @@
 # Testkit server command
 
-Testkit 0.107.4 adds `ic-testkit-server` behind the optional `cli` feature for
+Testkit first shipped `ic-testkit-server` in 0.107.4 behind the optional `cli` feature for
 [Tooling #10](https://github.com/dragginzgame/ic-tooling/issues/10). This version is
 published on crates.io. The command owns setup/check/run policy;
 the [managed-server library](testkit-server.md) owns asset selection, byte admission
@@ -26,13 +26,13 @@ The command syntax below is a new supported contract, not a promise of legacy
 
 ## Installation and explicit preparation
 
-Use the existing reviewed Toko installer to select 0.109.0 from the
-consumer checkout. Installation is an explicit setup step; ordinary execution
+Use the reviewed Toko installer from the consumer checkout. This example
+selects Testkit 0.111.1, the release recorded in [release ownership](release-ownership.md#workspace-lock-and-documentation-refresh). Installation is an explicit setup step; ordinary execution
 adds `--check` to this selection to admit an already installed executable offline:
 
 ```sh
 TESTKIT_SERVER_CLI="$(bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh \
-  --consumer "$PWD" --package ic-testkit --version 0.109.0 \
+  --consumer "$PWD" --package ic-testkit --version 0.111.1 \
   --bin ic-testkit-server --features cli --profile release)"
 export TESTKIT_SERVER_CLI
 ```
@@ -179,20 +179,9 @@ At that checkpoint, Toko installer `--describe` accepted the package/bin/feature
 selection, while registry installation, publication and native macOS acceptance
 were outstanding. No hosted run or DB migration is claimed by those local results.
 
-## DB adoption boundary and historical requirements
+## Consumer ownership
 
-DB's migration is thin: select this executable through Toko, invoke setup explicitly,
-use offline check for ordinary admission, and make `scripts/with-pocketic.sh` invoke
-`run` with its prepared directory, a unique evidence directory and original command.
-An existing externally supplied endpoint can still execute the DB command directly.
-Keep DB's runtime, direct PocketIC client, missing/invalid endpoint test, raw-memory
-rollback oracle and console assertions. Its standalone console test removes the
-endpoint and exercises that command wrapper; piped input/output must still work.
-The original evidence from DB #3 is retained in [Tooling #10](https://github.com/dragginzgame/ic-tooling/issues/10).
-No DB source or adoption is changed by this supplier implementation.
-
-[Earlier DB/Platform/Scheduling observations](https://github.com/dragginzgame/ic-tooling/blob/10e7d64e3103af84c18e433be434e4527dee75d6/docs/simulator-ownership.md)
-retain their exact historical scope. Current inspected callers do not justify a
-shared multi-canister snapshot-set abstraction. Such an operation needs an unfrozen
-consumer's controller identity, ordering and partial-effect recovery contract;
-this command does not introduce cached baselines or claim snapshot atomicity.
+Consumers own their simulator wrappers, instances and tests. DB owns its
+[external-endpoint, rollback and console checks](../qualification/db/README.md).
+The [earlier integration record](https://github.com/dragginzgame/ic-tooling/blob/356baf529cf82ae86d25b38c55e5b27ef6fe67d9/docs/simulator-ownership.md#db-adoption-boundary-and-historical-requirements)
+preserves the original DB wrapper requirements.

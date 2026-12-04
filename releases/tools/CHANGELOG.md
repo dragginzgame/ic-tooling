@@ -10,6 +10,9 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 📚 Documentation
 
+- Clarify active migration scope and predecessor sources. Keep Process and
+  Testkit commands in current guides and link retired qualification recipes
+  to their original revisions.
 - Keep current release and qualification procedures in the guides and link
   earlier receipts and source-bound evidence at their recorded revisions.
 - Consolidate the active handoff and link the applicable design and contracts
@@ -38,6 +41,8 @@ in [checkpoint history](../history.md), not a prior release of this group.
 
 ### 🔧 Changed
 
+- Adopt Toko Tooling 0.47.6 in both workspaces, the managed snapshot and CI.
+  The baseline now directs current guides to retire superseded instructions.
 - Adopt Toko Tooling 0.47.5 in both workspaces, the managed snapshot and CI.
   The installed LOC reporter can rank tracked Markdown files.
 - Adopt Toko Tooling 0.47.3 in both workspaces, the installed snapshot and CI.

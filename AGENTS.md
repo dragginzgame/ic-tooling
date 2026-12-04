@@ -24,10 +24,10 @@ introduces the tool families and development commands.
   completed qualification, release and migration evidence. Every increment must
   name its concrete caller obligation or removed mechanism and focused acceptance
   evidence.
-- The existing holds on Tooling-owned Auth, Storage, Observability and Wire
-  migration work remain in force. They do not declare those repositories globally
-  frozen or override their own maintainer-authorized work. Preserve completed
-  evidence and do not expand these migration lanes without authorization.
+- IC Tooling has no active migration program. Auth, Storage, Observability and
+  Wire were set aside during the rewrite. Any Tooling work to revisit
+  those historical lanes requires explicit authorization. Each repository owns
+  its own adoption and maintainer-authorized work.
 - Qualify against current local sibling working trees, including tracked edits
   and non-ignored new source, using read-only snapshots under `target/`. Record
   source identity, refuse changes during capture and stale migration patches;

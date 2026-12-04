@@ -118,6 +118,21 @@ checks and all three installed Testkit fixture checks. The simulator reported
 all five fixture instances deleted. The documentation link check passed.
 Evidence is in `target/deploy-pending/` and `target/sign-keyring.LFKp4m7t/`.
 
+## Current workspace qualification
+
+Toko Tooling 0.47.6 is selected in both workspaces, the managed snapshot and
+CI. Snapshot and prepared-tool admission, formatting and workflow lint passed.
+The workspace also selects Platform 0.35.3. The Platform patch retains the
+previous supplier source and requirements. The additional asynchronous
+dependency updates enter Sign through its keyring test dependencies.
+
+All nine candidate inventories and product files match the previous packaged
+candidates. Normalized manifest changes are limited to Toko's development pin.
+Packaged locks additionally change Sign's Platform and keyring test selections.
+Delivery is through Git. Existing registry archives retain their release locks.
+On Linux, all 12 Sign library tests and the disposable keyring checks passed.
+Comparisons and focused qualification logs are in `target/deploy-toko-0476/`.
+
 ## Earlier releases
 
 The [release history through Toko Tooling 0.47.3](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/docs/release-ownership.md#release-history)

@@ -39,5 +39,4 @@ Before implementation, read [AGENTS.md](AGENTS.md) and the
 [current handoff](docs/status/current.md). Use the [design index](docs/DESIGN.md#implementation-contracts)
 for the affected tool families. Current consumer
 checks use [read-only sibling captures](docs/qualification/local-sources.md).
-The [workload register](docs/workloads.md) records migration scope and historical
-source identities.
+The [workload register](docs/workloads.md) records supported workflows, owners and source evidence.

@@ -52,38 +52,3 @@ runs Canic-owned presentation and configuration tests.
 
 The [earlier qualification record](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md)
 preserves the source identities, results and migration experiments.
-
-## Module layout maintenance — 2026-11-17
-
-Qualification runners place modules with fixture children in `foo/mod.rs`,
-including Store, app-build, signer capture and staging. Lock and retained-read
-fixtures use ordinary child-module discovery without path overrides. Store/app-build
-patch paths follow these export-only moves; migration logic and stale-context
-checks are unchanged. This layout cleanup does not renew the historical consumer
-acceptance below or make obsolete migration patches applicable to the rewritten
-consumer.
-
-## Current source review — 2026-11-16
-
-The current Canic working tree has already adopted the published host foundation.
-A read-only capture at HEAD `37270cb30f840d45592781a4fd957e823c39c895`, including
-working-tree changes, is retained at `target/canic-next-review.iDdmNsEk` with
-source-tar SHA-256
-`ec5e50fcaa60fa7218db1d56ee079d6ccd1e68ca6150c12e9a387b2c98eb0503`.
-Its product lock selects registry Artifacts/FS 0.80.2 and Process 0.80.2; Text
-remains 0.76.0. Its current root catalog has no `ic-build` dependency.
-
-The CLI calls `canic_host::save_fleet_report`. Host's `fleet/report.rs` prepares
-the report parent, uses `staging_directory::allocate` to obtain a held directory,
-then publishes `index.html` through `output_publication::publish_in`. Naming,
-collision budget and report policy remain Canic-owned; FS owns custody and
-publication. The old automatic-report-allocation migration obligation is removed:
-this path already uses the replacement API without a new Tooling mechanism.
-
-`git apply --check` of `report-publication.patch` refuses the captured CLI's
-changed `fleet/mod.rs`, as required. Do not replay this historical patch or repair
-it to recreate an already-adopted implementation. Reassess each old runner against
-the current workflow before selecting it; further product changes belong in Canic.
-This is source and lock inspection plus stale-patch refusal, not new runtime,
-archive or native-host qualification. Canic's own
-`docs/qualification/history.md` records its adoption acceptance separately.

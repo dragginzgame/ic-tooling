@@ -1,14 +1,13 @@
 # Current local consumer sources
 
-Active Canic, Query, Scheduling and DB qualification uses current local sibling
-working trees. Scheduling's rewrite moved from `../ic-scheduling-new` to
+Tooling captures current local working trees for its Canic, Query and
+Scheduling qualification. [DB owns its qualification](../../qualification/db/README.md). Scheduling's rewrite moved from `../ic-scheduling-new` to
 `../ic-scheduling`. Both Scheduling runners also accept `SCHEDULING_SOURCE`
 and qualify the captured tree, including shallow checkouts.
-`../ic-scheduling-legacy` is excluded as a consumer source. Historical pinned exports
-remain historical evidence, not the
-source selection for new runs. Auth remains on hold; Storage, Observability and
-Wire remain frozen. Reading a current consumer's existing supplier selection does
-not authorize modifying those suppliers.
+`../ic-scheduling-legacy` is excluded as a consumer source. Use historical exports
+only for evidence about their recorded runs. The [current handoff](../status/current.md#scope-and-source-selection)
+records current qualification scope. Supplier and consumer source changes belong
+to their owners.
 
 `scripts/qualification/local-source.sh` owns capture for the active runners.
 It copies tracked files as they currently exist plus non-ignored untracked files,
@@ -27,14 +26,13 @@ than falling back to an old commit. Qualification adapters belong here; consumer
 implementation remains owned by the sibling. Never extend Tooling merely to recreate
 an obsolete consumer mechanism. Current consumer contracts must justify new APIs.
 
-Changing a runner to current-source selection does not qualify all current source.
-Canic’s [Foundation runner](../../qualification/canic/README.md#current-foundation-qualification) uses the captured consumer’s own tests and verifies direct edges to the selected supplier manifests. Scheduling's
-rewrite target admits its Testkit graph and host-driver compilation without old
-migration patches; installed replacement acceptance remains open. Backup’s refreshed
-patch preserves current metadata/transfer additions and passes
-65 selected tests with the new filesystem supplier; see its
-[qualification evidence](../../qualification/backup/README.md). Future source changes
-still require patch admission and relevant qualification.
+Each result applies to the captured source. Canic's
+[Foundation runner](../../qualification/canic/README.md#current-foundation-qualification)
+selects the supplier manifests and executes Canic's own tests. The
+[Scheduling rewrite runner](../../qualification/scheduling/README.md)
+qualifies its locked Testkit graph and its own installed entrypoints when a
+prepared server is supplied. Tooling's retired Backup recipes remain linked
+from the [Backup qualification guide](../../qualification/backup/README.md).
 
 Run `bash scripts/qualification/test-local-source.sh` for the capture fixture:
 modified binary bytes, new files, deleted tracked files, executable mode, symlinks,

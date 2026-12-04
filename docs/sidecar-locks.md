@@ -43,9 +43,9 @@ and configuration edits). The read-only legacy helper was reviewed at
 
 Four new lock tests pass on Linux; all 23 filesystem and 19 Build tests pass,
 with warning-denied Clippy/Rustdoc, formatting and snapshot admission. Logs:
-`target/sidecar-lock-tests.log` and `target/sidecar-lock-check.log`. Current Canic
-Store/configuration lock migration now passes a 39-case combined comparison with
+`target/sidecar-lock-tests.log` and `target/sidecar-lock-check.log`. The recorded Canic
+Store/configuration lock comparison passed 39 cases with
 both suppliers, including released-helper interoperability and original inode,
 mode and byte preservation. See [scoped evidence](https://github.com/dragginzgame/ic-tooling/blob/da6b92a06607ada64fda9910c05a3d731e116d61/qualification/canic/README.md#store-and-configuration-sidecar-locks).
-Earlier publication comparisons retain their original lock supplier; native macOS
-and production migration remain open.
+The comparison belongs to its recorded Linux capture. Use the
+[current Canic qualification guide](../qualification/canic/README.md) for active checks.

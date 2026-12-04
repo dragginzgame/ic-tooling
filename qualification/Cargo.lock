@@ -11,6 +11,6 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.47.5"
+version = "0.47.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4"
+checksum = "25655b7f0c4df7ed13f27ad1df581f249c904e3de6346101051e48c27d7dfa49"
